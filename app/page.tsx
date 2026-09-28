@@ -1,6 +1,7 @@
 import { portfolio as p } from './content';
 import { ThemeControls } from './theme-controls';
 import { FooterClock } from './footer-clock';
+import { HeaderEmailButton } from './header-email-button';
 import type { ReactNode } from 'react';
 
 function ContactLink({
@@ -106,7 +107,7 @@ export default function Home() {
     <div className="page-shell">
       <header className="header">
         <ThemeControls />
-        <Button href={`mailto:${p.email}`}>Say hi</Button>
+        <HeaderEmailButton email={p.email} />
       </header>
       <img
         className="home-cat"

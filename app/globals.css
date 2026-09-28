@@ -188,6 +188,19 @@ button:focus-visible {
 .say-hi {
   font-size: 0.875rem;
 }
+.header-email-button {
+  position: relative;
+}
+.header-email-button-size {
+  visibility: hidden;
+}
+.header-email-button-label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  white-space: nowrap;
+}
 .inline-link {
   height: 28px;
   padding: 3px 6px;
