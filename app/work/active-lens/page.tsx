@@ -10,6 +10,20 @@ import {
   SectionHeading,
 } from '../case-study-layout';
 
+const activeLensSections = [
+  ['overview', 'Overview'],
+  ['what-i-did', 'What I did'],
+  ['process', 'Process'],
+  ['discovery-audit', 'Discovery & Audit'],
+  ['competitive-research', 'Competitive Research'],
+  ['user-jobs', 'User Jobs'],
+  ['design-principles', 'Design Principles'],
+  ['key-decisions', 'Key Product Decisions'],
+  ['design-system', 'Design System'],
+  ['validation', 'Reviews & Handoff'],
+  ['final-experience', 'Final Experience'],
+] as const;
+
 const activeLensImages = {
   overview: '/assets/active-lens-overview.png',
   process: '/assets/active-lens-process.png',
@@ -33,7 +47,7 @@ export default function ActiveLensCaseStudy() {
       <CaseStudyHeader />
 
       <div className="case-sidebar-positioner">
-        <SidebarNavigation />
+        <SidebarNavigation sections={activeLensSections} />
       </div>
 
       <main className="case-sections">
@@ -47,11 +61,12 @@ export default function ActiveLensCaseStudy() {
               </p>
             </div>
             <p>
-              Active Lens is a desktop AI meeting assistant that records and
-              transcribes calls, generates notes, and turns conversations into
-              actionable next steps. I redesigned the existing product
-              experience and explored how AI could become useful during the
-              conversation, and not only after it.
+              Active Lens is a desktop AI meeting assistant. It records and
+              transcribes calls, writes notes and suggests follow-up actions.
+              In early 2026 I worked on it as a Product Designer at the agency
+              Qream. I redesigned the existing app and designed AI features
+              that help during the call, not only after it. The founder and a
+              Design Lead approved the design decisions.
             </p>
             <div className="case-metadata">
               <div className="metadata-row">
@@ -59,6 +74,12 @@ export default function ActiveLensCaseStudy() {
                   <span>Role</span>
                   <p>Product Designer</p>
                 </div>
+                <div>
+                  <span>Duration</span>
+                  <p>~1 month of design, early 2026</p>
+                </div>
+              </div>
+              <div className="metadata-row">
                 <div>
                   <span>Live</span>
                   <a
@@ -81,8 +102,8 @@ export default function ActiveLensCaseStudy() {
                 <div>
                   <span>Team</span>
                   <p>
-                    Product Owner, Product Designer, Developer, Brand Designer,
-                    Motion Designer
+                    Founder (Product Owner), Design Lead, Developer, Brand
+                    Designer, Motion Designer
                   </p>
                 </div>
               </div>
@@ -97,43 +118,31 @@ export default function ActiveLensCaseStudy() {
         <section className="case-section" id="what-i-did">
           <SectionHeading title="What I did">
             <p>
-              I worked across the core product experience, from fixing
-              foundational UX issues to designing new AI-powered interactions.
+              I proposed design solutions. The founder approved them or asked
+              for changes, and the Design Lead approved them too.
             </p>
             <ul>
+              <li>Audited the desktop app and its main flows</li>
               <li>
-                Audited the existing desktop experience and identified key UX
-                issues;
+                Rebuilt the navigation and made screen behavior consistent
               </li>
               <li>
-                Restructured navigation and simplified core product flows;
+                Designed AI features for live calls: participant recognition,
+                detection of companies, events and dates, action suggestions
+                and a voice assistant
               </li>
+              <li>Created a design system</li>
               <li>
-                Redesigned the desktop application and established consistent
-                interaction patterns;
-              </li>
-              <li>Designed new real-time AI experiences for live meetings;</li>
-              <li>
-                Explored participant recognition, contextual intelligence, and
-                AI-powered actions;
-              </li>
-              <li>
-                Built a scalable design system for existing and future product
-                features.
+                Checked with the developer that the designs could be built
+                before handoff
               </li>
             </ul>
           </SectionHeading>
           <div className="info-grid">
-            <InfoCard title="1 month" body="Project timeline" />
-            <InfoCard
-              title="1 Product Designer"
-              body="End-to-end design ownership"
-            />
-            <InfoCard title="2-3 core flows" body="Substantially redesigned" />
-            <InfoCard
-              title="4 AI capabilities"
-              body="Designed for live meetings"
-            />
+            <InfoCard title="~1 month" body="Of design work, early 2026" />
+            <InfoCard title="2-3" body="Core flows redesigned" />
+            <InfoCard title="4" body="AI features for live calls" />
+            <InfoCard title="1" body="Design system" />
           </div>
         </section>
 
@@ -155,10 +164,10 @@ export default function ActiveLensCaseStudy() {
         <section className="case-section" id="discovery-audit">
           <SectionHeading title="Discovery & Audit">
             <p>
-              I started with stakeholder interviews, an audit of the existing
-              desktop app, and a review of the main product flows. The goal was
-              to understand the underlying UX problems before changing the
-              interface.
+              The app had no clear design direction. I started with
+              conversations with the founder, an audit of the desktop app and
+              a review of its main flows. The biggest problems were navigation
+              and how screens behaved.
             </p>
           </SectionHeading>
           <div className="info-grid info-grid-tall">
@@ -208,9 +217,10 @@ export default function ActiveLensCaseStudy() {
         <section className="case-section" id="user-jobs">
           <SectionHeading title="User Jobs & Experience Map">
             <p>
-              Instead of treating individual screens as separate experiences, I
-              mapped the product around three key moments and the main job users
-              need to accomplish in each one.
+              I mapped the product around three moments: before, during and
+              after a meeting. For each one I wrote down the main job a user
+              has. The map was based on the founder conversations, the audit
+              and the competitor review. I did not talk to users directly.
             </p>
           </SectionHeading>
           <div className="info-stack">
@@ -252,7 +262,7 @@ export default function ActiveLensCaseStudy() {
             />
             <InfoCard
               title="Keep users in control"
-              body="AI can suggest and automate, but important actions should remain understandable and reviewable."
+              body="AI can suggest actions, but the user confirms, edits or rejects each one."
             />
           </div>
         </section>
@@ -281,12 +291,13 @@ export default function ActiveLensCaseStudy() {
           <div className="decision-block">
             <h3>Bringing AI into the live call</h3>
             <p>
-              Active Lens was already useful after meetings. The bigger
-              opportunity was making that intelligence available while the
-              conversation was happening.
+              Active Lens was already useful after meetings. The next step was
+              to make it useful while the conversation was still happening. I
+              designed four features for live calls. All of them were
+              released.
             </p>
             <ul>
-              <li>Voice-controlled AI assistance</li>
+              <li>Voice assistant (paid plan only)</li>
               <li>Participant recognition using CRM and web context</li>
               <li>Entity detection for companies, events, and dates</li>
               <li>Real-time action suggestions</li>
@@ -297,13 +308,20 @@ export default function ActiveLensCaseStudy() {
             />
           </div>
           <div className="decision-block">
-            <h3>Turning context into action</h3>
+            <h3>AI suggests, the user decides</h3>
             <p>
-              The goal was not only to surface information, but to make it
-              useful. Active Lens could recognize important moments during a
-              conversation and turn them into actions users could review - from
-              updating CRM information and creating tasks to scheduling
-              follow-ups or working with AI-generated content.
+              During a call the AI listens for intent. For example, when
+              someone says "send the contract by Friday", it suggests an
+              action: update the CRM, create a task or plan a follow-up.
+            </p>
+            <p>
+              The product rule was clear: the user stays in control, and
+              nothing runs automatically. My job was to design how that
+              control works. During the call, a person does not want to be
+              distracted, so the call widget only shows a small indicator.
+              After the call, the main window shows the full list of
+              suggested actions. The user can confirm, edit or reject each
+              one.
             </p>
             <CaseStudyImage
               src={activeLensImages.actions}
@@ -338,18 +356,17 @@ export default function ActiveLensCaseStudy() {
         </section>
 
         <section className="case-section" id="validation">
-          <SectionHeading title="Validation & Iteration">
+          <SectionHeading title="Reviews & Handoff">
             <p>
               I reviewed the main flows and design decisions with the founder
-              and Design Lead throughout the project. Their feedback helped
-              refine product logic, interaction details, and how the new AI
-              functionality fit into the existing experience.
+              and the Design Lead during the project. Their feedback changed
+              product logic and interaction details. I did not test the
+              designs with users.
             </p>
             <p>
-              I also worked closely with development to make sure the proposed
-              interactions were technically feasible before final handoff. The
-              redesigned experience was then implemented and shipped to
-              production.
+              Before handoff I checked with the developer that the
+              interactions could be built. The redesign and all four AI
+              features were released to production.
             </p>
           </SectionHeading>
         </section>
@@ -383,12 +400,12 @@ export default function ActiveLensCaseStudy() {
               body="Core product flows restructured and streamlined"
             />
             <InfoCard
-              title="Scalable foundation"
-              body="New design system built from scratch"
+              title="Design system"
+              body="Shared components and rules for current and new features"
             />
             <InfoCard
               title="Shipped product"
-              body="Redesign and new AI capabilities released to production"
+              body="Redesign and all four AI features released to production"
             />
           </div>
           <ImageSlider
