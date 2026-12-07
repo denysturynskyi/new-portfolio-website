@@ -18,7 +18,7 @@ export const portfolio = {
       slug: 'active-lens',
       title: 'Active Lens. AI meeting assistant',
       description:
-        'AI-powered meeting assistant that records conversations, generates transcripts, summarises meetings, and suggests follow-up tasks.',
+        'AI-powered meeting assistant that records conversations, generates transcripts, summarises meetings, and helps teams automate follow-up tasks.',
       image: '/assets/portfolio-active-lens.png',
       alt: 'Active Lens meeting assistant interface on a desktop display',
       href: '/work/active-lens',
