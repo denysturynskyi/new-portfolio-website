@@ -5,7 +5,7 @@
 ## Факти
 - **Продукт:** десктопний AI-асистент для зустрічей: запис і транскрипт дзвінків, нотатки, наступні кроки після розмови.
 - **Роль:** Product Designer. Єдиний дизайнер на продукті (end-to-end design ownership).
-- **Команда:** Product Owner (founder), Product Designer (я), Design Lead, developer, brand designer, motion designer.
+- **Команда:** Product Owner (founder), Design Lead, developer, brand designer, motion designer.
 - **Таймлайн:** 1 місяць.
 - **Обсяг:** редизайн продукту, UX-архітектура, AI-функції, interaction design, design system.
 
