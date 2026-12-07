@@ -16,13 +16,14 @@ const fairoSections = [
   ['starting-point', 'Starting Point'],
   ['product-research', 'Product Research'],
   ['product-scope', 'Product Scope'],
+  ['navigation', 'Navigation'],
   ['onboarding', 'Onboarding'],
   ['invoicing', 'Invoicing'],
   ['bookkeeping', 'Bookkeeping'],
   ['tax-reporting', 'Tax Reporting'],
   ['edge-cases', 'Edge Cases'],
   ['design-system', 'Design System'],
-  ['launch-results', 'Launch & Results'],
+  ['results', 'Results'],
 ] as const;
 
 const fairoImages = {
@@ -75,19 +76,18 @@ export default function FairoCaseStudy() {
             <div className="case-title">
               <h1>Fairo</h1>
               <p>
-                Designing the first version of an all-in-one financial platform
-                for freelancers - from onboarding and invoicing to bookkeeping
-                and tax reporting.
+                A mobile app for freelancers in Ukraine to send invoices, keep
+                books and file tax reports.
               </p>
             </div>
             <p>
-              Fairo was built to help freelancers and self-employed
-              professionals manage the administrative side of their business
-              from one mobile app. I joined when an early version already
-              existed, but it consisted of only a handful of fragmented screens.
-              Over roughly six months, I helped rebuild the experience almost
-              from scratch, created the design system, and designed the core
-              product flows through the launch of P1.
+              Fairo was a mobile app for freelancers and sole proprietors. It
+              was owned by Raiffeisen Bank International and built by Creative
+              Dock. I worked on it in 2020 as a Product Designer at the agency
+              Qream, together with a Design Lead. When I joined, the product
+              was only a set of mockups. Over about six months I created the
+              design system and designed onboarding, invoicing, bookkeeping and
+              tax reporting.
             </p>
             <div className="case-metadata">
               <div className="metadata-row">
@@ -97,19 +97,19 @@ export default function FairoCaseStudy() {
                 </div>
                 <div>
                   <span>Duration</span>
-                  <p>~6 months</p>
+                  <p>~6 months, 2020</p>
                 </div>
               </div>
               <div className="metadata-row">
                 <div>
                   <span>Scope</span>
                   <p>
-                    Product design, UX/UI, Design system, Competitor research
+                    Product design, UX/UI, Design system
                   </p>
                 </div>
                 <div>
                   <span>Collaboration</span>
-                  <p>Design Lead, Product Owner, Product Managers, Developer</p>
+                  <p>Design Lead, Product Owner, Product Managers, Developers</p>
                 </div>
               </div>
             </div>
@@ -123,37 +123,31 @@ export default function FairoCaseStudy() {
         <section className="case-section" id="what-i-did">
           <SectionHeading title="What I did">
             <p>
-              I worked across the core product areas sequentially, collaborating
-              with a dedicated Product Manager for each domain and a Product
-              Owner responsible for the overall product.
+              I worked on one product area at a time. Each area had its own
+              Product Manager, and a Product Owner was responsible for the
+              whole product. The Design Lead made the final design decisions.
             </p>
             <ul>
+              <li>Created the design system and a new visual style</li>
               <li>
-                Redesigned an early fragmented product into a complete mobile
-                experience
+                Moved the existing mockups into the new style and designed new
+                screens with it
               </li>
               <li>
-                Designed onboarding, invoicing, bookkeeping, and tax reporting
-                flows
+                Designed onboarding, profile, settings, bank account
+                connection and invoicing for the first version
               </li>
               <li>
-                Worked through complex validation, error, loading, and status
-                scenarios
+                Then designed bookkeeping and tax reporting, and updated the
+                navigation each time
               </li>
-              <li>
-                Conducted competitor research and translated business and
-                regulatory requirements into product flows
-              </li>
-              <li>Built the design system alongside the product</li>
-              <li>
-                Worked closely with Product Managers, developers, and
-                stakeholders through refinement and delivery
-              </li>
+              <li>Designed empty, error and loading states</li>
+              <li>Had regular calls with the Product Manager of each area</li>
             </ul>
           </SectionHeading>
           <div className="info-grid fairo-three-column-grid fairo-metric-grid">
             <InfoCard title="4" body="Core product areas" />
-            <InfoCard title="~6 months" body="From design to launch" />
+            <InfoCard title="~6 months" body="In 2020" />
             <InfoCard title="1" body="Design system" />
           </div>
         </section>
@@ -161,20 +155,15 @@ export default function FairoCaseStudy() {
         <section className="case-section" id="starting-point">
           <SectionHeading title="Starting Point">
             <p>
-              When I joined, Fairo already had an early version of the app, but
-              it contained only a small number of screens and lacked a
-              consistent product structure or design language.
+              When I joined, Fairo was only mockups. There were a few
+              separate screens in an old UI, and some existed only as
+              wireframes. The screens did not follow one structure or one
+              design language.
             </p>
             <p>
-              What started as a redesign quickly became closer to a ground-up
-              product build. We had to establish the foundations of the
-              experience while simultaneously designing the core features for
-              the first product release.
-            </p>
-            <p>
-              Product decisions were informed by competitor research, business
-              and regulatory requirements, and continuous collaboration with
-              Product Managers and stakeholders.
+              So the work was closer to building the product from the start
+              than to a redesign. We set up the foundations while designing
+              the features for the first release.
             </p>
           </SectionHeading>
           <ImageSlider
@@ -186,32 +175,32 @@ export default function FairoCaseStudy() {
         <section className="case-section" id="product-research">
           <SectionHeading title="Product Research">
             <p>
-              Before moving into the redesign, I reviewed the existing Fairo
-              experience and compared it with competing financial and accounting
-              products.
+              Research was based on three things: an audit of the existing
+              mockups, a review of competing financial and accounting apps, and
+              feedback from stakeholders.
             </p>
             <p>
-              The audit helped identify inconsistencies in navigation,
-              interaction patterns, visual hierarchy, and reusable UI.
-              Competitor research helped us understand established patterns
-              around invoicing, bookkeeping, and financial administration, and
-              where Fairo needed to stay familiar versus simplify the
-              experience.
+              The audit showed where navigation, patterns and visual hierarchy
+              were inconsistent. The competitor review showed how similar
+              products handle invoicing and bookkeeping.
             </p>
-            <p>Key areas I focused on:</p>
+            <p>
+              We did not run user interviews or usability tests during my
+              time on the project.
+            </p>
           </SectionHeading>
           <div className="info-grid fairo-three-column-grid fairo-research-grid">
             <InfoCard
-              title="Existing UX"
-              body="Navigation, flows, hierarchy, consistency and usability issues."
+              title="Audit"
+              body="Navigation, flows, hierarchy and consistency of the existing mockups."
             />
             <InfoCard
-              title="Competitor patterns"
-              body="How similar products structured invoicing, bookkeeping and financial tasks."
+              title="Competitors"
+              body="How similar apps structure invoicing, bookkeeping and tax tasks."
             />
             <InfoCard
-              title="Design opportunities"
-              body="Simplify complex workflows and create a more consistent product foundation."
+              title="Stakeholders"
+              body="Feedback from stakeholders during the work."
             />
           </div>
           <ImageSlider
@@ -223,15 +212,15 @@ export default function FairoCaseStudy() {
         <section className="case-section" id="product-scope">
           <SectionHeading title="Product Scope">
             <p>
-              Fairo brought several complex business tasks into one product.
-              Each area had its own flows and requirements, but they needed to
-              feel like parts of the same system.
+              Fairo brought several business tasks into one app. Each area had
+              its own flows and requirements, but they had to work as one
+              product.
             </p>
           </SectionHeading>
           <div className="info-grid fairo-scope-grid">
             <InfoCard
               title="01 Onboarding"
-              body="Identity, business verification, AML, e-signature and contracts."
+              body="Registration, ID and business verification, e-signature and contract."
             />
             <InfoCard
               title="02 Invoicing"
@@ -248,18 +237,41 @@ export default function FairoCaseStudy() {
           </div>
         </section>
 
+        <section className="case-section" id="navigation">
+          <SectionHeading title="Navigation that grew with the product">
+            <p>
+              The product was released in parts, so the navigation had to
+              change as new areas were added. We changed it twice.
+            </p>
+          </SectionHeading>
+          <div className="info-grid fairo-three-column-grid fairo-research-grid">
+            <InfoCard
+              title="1. Invoicing only"
+              body="Home, Get paid, My Profile. Invoicing was the only feature, so Get paid was the main action."
+            />
+            <InfoCard
+              title="2. + Bookkeeping"
+              body="Invoices, Bookkeeping, Settings. We moved to a structure by function: Home became Invoices and the profile moved into Settings. We dropped the separate Get paid button."
+            />
+            <InfoCard
+              title="3. + Reporting"
+              body="Invoices, Bookkeeping, Reporting, Settings. The new area fit into the same structure without changes."
+            />
+          </div>
+        </section>
+
         <section className="case-section" id="onboarding">
           <SectionHeading title="Onboarding">
             <p>
-              Onboarding had to collect and verify much more information than a
-              typical consumer app.
+              Onboarding had to collect and verify much more information than
+              in a typical consumer app.
             </p>
             <p>
-              The flow covered registration, identity and business verification,
-              AML requirements, electronic signatures, contracts, and multiple
-              verification scenarios. My focus was to break this long process
-              into understandable steps and keep users oriented even when
-              additional checks or system processing were required.
+              The flow covered registration, identity and business
+              verification, an AML step, an electronic signature and a
+              contract. I split this long process into short steps and showed
+              users where they were, including when extra checks or processing
+              were needed.
             </p>
             <p>
               Registration → ID verification → Business data → AML → E-Signature
@@ -275,8 +287,8 @@ export default function FairoCaseStudy() {
         <section className="case-section" id="invoicing">
           <SectionHeading title="Invoicing">
             <p>
-              Creating an invoice needed to feel lightweight, while real
-              business scenarios introduced much more complexity.
+              Creating an invoice had to stay simple, but real cases added a
+              lot of detail.
             </p>
             <p>
               The experience had to support new and existing clients,
@@ -285,8 +297,8 @@ export default function FairoCaseStudy() {
               and supporting documents such as Acts of Completion.
             </p>
             <p>
-              I designed the common path to stay fast while keeping advanced
-              options available when they were needed.
+              I kept the common path short and put the extra options where
+              users could find them when needed.
             </p>
           </SectionHeading>
           <ImageSlider
@@ -308,9 +320,9 @@ export default function FairoCaseStudy() {
               the supporting flows around managing financial records.
             </p>
             <p>
-              The goal was to connect bookkeeping with the activity users were
-              already creating elsewhere in Fairo rather than make it feel like
-              a separate accounting tool.
+              The goal was to connect bookkeeping with what users already did
+              in Fairo, such as invoices, so it did not feel like a separate
+              accounting tool.
             </p>
           </SectionHeading>
           <ImageSlider
@@ -327,14 +339,13 @@ export default function FairoCaseStudy() {
               systems.
             </p>
             <p>
-              The experience guided users from understanding an upcoming
-              obligation through reviewing their data, submitting a report, and
-              tracking what happened afterwards.
+              The flow took users from an upcoming deadline, through checking
+              their data and submitting a report, to tracking its status.
             </p>
             <p>
-              I designed tax and ESV reporting flows, including upcoming and
-              past events, summaries, payments, deadlines, and different
-              submission states.
+              I designed flows for tax reports and ESV (the Ukrainian social
+              contribution): upcoming and past events, summaries, payments,
+              deadlines and submission states.
             </p>
           </SectionHeading>
           <ImageSlider
@@ -346,7 +357,7 @@ export default function FairoCaseStudy() {
         <section className="case-section" id="edge-cases">
           <SectionHeading title="Edge Cases">
             <p>
-              A significant part of the work happened outside the primary flows.
+              A large part of the work was outside the main flows.
             </p>
             <p>
               The product had to account for invalid data, failed verification,
@@ -354,9 +365,8 @@ export default function FairoCaseStudy() {
               information, empty states, and recovery scenarios.
             </p>
             <p>
-              Designing these states alongside the main journeys helped make
-              complex financial processes more predictable when something went
-              wrong.
+              I designed these states together with the main flows, so users
+              knew what to do when something went wrong.
             </p>
           </SectionHeading>
           <CaseStudyImage
@@ -368,16 +378,15 @@ export default function FairoCaseStudy() {
         <section className="case-section" id="design-system">
           <SectionHeading title="Design System">
             <p>
-              The early product did not have a scalable UI foundation, so I
-              worked on the design system alongside feature development.
+              The mockups had no shared UI foundation, so I built the design
+              system while designing the features.
             </p>
             <p>
-              I established reusable patterns for typography, colors,
-              navigation, buttons, inputs, financial records, and common
-              components. The system also supported localization and recurring
-              interaction patterns across different parts of the product. This
-              helped keep a rapidly growing number of screens and states
-              consistent across the experience.
+              It covered typography, colors, navigation, buttons, inputs,
+              financial records and other common components, and it supported
+              localization. It kept the growing number of screens and states
+              consistent. Other designers on the team kept using the system
+              later.
             </p>
           </SectionHeading>
           <CaseStudyImage
@@ -386,24 +395,38 @@ export default function FairoCaseStudy() {
           />
         </section>
 
-        <section className="case-section" id="launch-results">
-          <SectionHeading title="Launch & Results">
+        <section className="case-section" id="results">
+          <SectionHeading title="Results">
             <p>
-              I completed my work on Fairo around the launch of P1. The product
-              continued evolving after my involvement and later expanded into
-              banking before eventually being discontinued.
-            </p>
-            <p>
-              For me, Fairo remains one of the strongest examples of designing a
-              complex financial product from early foundations through launch -
-              across multiple interconnected domains, regulatory constraints,
-              and a large number of real product states.
+              These are results of the product, not of my work alone. They
+              come from public sources, which do not give the exact period.
             </p>
           </SectionHeading>
           <div className="info-grid fairo-three-column-grid fairo-metric-grid">
             <InfoCard title="158K" body="Logins in Ukraine" />
-            <InfoCard title="3,500" body="Tax reports submitted" />
-            <InfoCard title="~60 sec" body="To create an invoice" />
+            <InfoCard title="51K" body="Logins in Romania" />
+            <InfoCard title="3,500" body="Tax reports submitted in Ukraine" />
+          </div>
+          <div className="case-body">
+            <p>
+              Source:{' '}
+              <a
+                href="https://www.creativedock.com/case-study/fairo"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Creative Dock case study
+              </a>
+              . In September 2021,{' '}
+              <a
+                href="https://business-review.eu/tech/it/fairo-the-mobile-banking-app-designed-for-romanian-freelancers-and-their-business-needs-223080"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Business Review
+              </a>{' '}
+              reported more than 30,000 registered users in Ukraine.
+            </p>
           </div>
         </section>
       </main>
