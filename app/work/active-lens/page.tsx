@@ -65,8 +65,8 @@ export default function ActiveLensCaseStudy() {
               transcribes calls, writes notes and suggests follow-up actions.
               In early 2026 I worked on it as a Product Designer at the agency
               Qream. I redesigned the existing app and designed AI features
-              that help during the call, not only after it. The founder and a
-              Design Lead approved the design decisions.
+              that help during the call, not only after it. The founder
+              approved the design decisions.
             </p>
             <div className="case-metadata">
               <div className="metadata-row">
@@ -102,8 +102,8 @@ export default function ActiveLensCaseStudy() {
                 <div>
                   <span>Team</span>
                   <p>
-                    Founder (Product Owner), Design Lead, Developer, Brand
-                    Designer, Motion Designer
+                    Founder (Product Owner), Developer, Brand Designer, Motion
+                    Designer
                   </p>
                 </div>
               </div>
@@ -119,7 +119,7 @@ export default function ActiveLensCaseStudy() {
           <SectionHeading title="What I did">
             <p>
               I proposed design solutions. The founder approved them or asked
-              for changes, and the Design Lead approved them too.
+              for changes.
             </p>
             <ul>
               <li>Audited the desktop app and its main flows</li>
@@ -359,7 +359,7 @@ export default function ActiveLensCaseStudy() {
           <SectionHeading title="Reviews & Handoff">
             <p>
               I reviewed the main flows and design decisions with the founder
-              and the Design Lead during the project. Their feedback changed
+              during the project. The founder's feedback changed
               product logic and interaction details. I did not test the
               designs with users.
             </p>
