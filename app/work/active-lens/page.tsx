@@ -81,8 +81,8 @@ export default function ActiveLensCaseStudy() {
                 <div>
                   <span>Team</span>
                   <p>
-                    Product Owner, Product Designer, Developer, Brand Designer,
-                    Motion Designer
+                    Product Owner, Design Lead, Developer, Brand Designer, Motion
+                    Designer
                   </p>
                 </div>
               </div>
