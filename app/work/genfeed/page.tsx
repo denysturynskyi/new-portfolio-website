@@ -13,21 +13,20 @@ import {
 const genFeedSections = [
   ['overview', 'Overview'],
   ['what-i-did', 'What I did'],
-  ['product-discovery', 'Product Discovery'],
-  ['user-research', 'User Research'],
-  ['product-opportunities', 'Product Opportunities'],
-  ['experience-strategy', 'Experience Strategy'],
-  ['key-product-decisions', 'Key Product Decisions'],
-  ['design-v2', 'Design V2'],
-  ['experiment-measurement', 'Experiment & Measurement'],
-  ['growth-collaboration', 'Growth Collaboration'],
+  ['research', 'Research'],
+  ['creator-flows', 'Creator Flows'],
+  ['design-v2', 'Web Redesign'],
+  ['key-decision', 'Key Decision'],
+  ['experiment', 'Experiment'],
+  ['design-system', 'Design System'],
+  ['partner-integration', 'Partner Integration'],
+  ['mobile-app', 'Mobile App V1'],
   ['current-status', 'Current Status'],
 ] as const;
 
 const genFeedImages = {
   overview: '/assets/genfeed-overview.png',
   userResearch: '/assets/genfeed-user-research.png',
-  baselineData: '/assets/genfeed-baseline-data.png',
   userFlows: '/assets/genfeed-user-flows.png',
   architecture: '/assets/genfeed-architecture.png',
   homepage: [
@@ -45,7 +44,6 @@ const genFeedImages = {
     '/assets/genfeed-design-v2-2.png',
     '/assets/genfeed-design-v2-3.png',
   ],
-  experiment: '/assets/genfeed-experiment.png',
 };
 
 function DetailCard({
@@ -81,24 +79,44 @@ export default function GenFeedCaseStudy() {
             <div className="case-title">
               <h1>genFEED</h1>
               <p>
-                Designing a creator platform through research, product strategy,
-                rapid iteration, and live experimentation.
+                A platform where AI video creators publish their work, build a
+                profile and get discovered.
               </p>
             </div>
             <p>
-              genFEED is a platform for AI video creators to publish their work,
-              build a recognizable creator identity, and get discovered. I
-              initially joined the product for a four-week design trial and
-              continued working with the team after it. My work evolved from
-              product discovery and UX research into a broader redesign that is
-              now running as a live A/B experiment against the existing product.
+              genFEED is an early-stage startup. I joined in June 2026 for a
+              four-week design trial, and the contract continued after it. I
+              am the only Product Designer and work directly with the founder,
+              about five hours a week. I started with discovery and a redesign
+              of the web product. Later I worked on the design system, a
+              partner integration, and the first version of the iOS and
+              Android app.
             </p>
             <div className="case-metadata">
               <div className="metadata-row">
                 <div>
                   <span>Role</span>
-                  <p>Product Designer</p>
+                  <p>Product Designer (only designer)</p>
                 </div>
+                <div>
+                  <span>Duration</span>
+                  <p>June 2026 – now, contract</p>
+                </div>
+              </div>
+              <div className="metadata-row">
+                <div>
+                  <span>Scope</span>
+                  <p>
+                    Discovery, User research, Web redesign, Design system,
+                    Mobile app
+                  </p>
+                </div>
+                <div>
+                  <span>Collaboration</span>
+                  <p>Founder, Developer, Growth</p>
+                </div>
+              </div>
+              <div className="metadata-row">
                 <div>
                   <span>Live</span>
                   <a
@@ -108,19 +126,6 @@ export default function GenFeedCaseStudy() {
                   >
                     View Live
                   </a>
-                </div>
-              </div>
-              <div className="metadata-row">
-                <div>
-                  <span>Scope</span>
-                  <p>
-                    Product discovery, User research, UX strategy, Product
-                    redesign, Experiments
-                  </p>
-                </div>
-                <div>
-                  <span>Collaboration</span>
-                  <p>Founder, Developer, Growth</p>
                 </div>
               </div>
             </div>
@@ -134,158 +139,89 @@ export default function GenFeedCaseStudy() {
         <section className="case-section" id="what-i-did">
           <SectionHeading title="What I did">
             <p>
-              I worked across the product from early discovery to live
-              experimentation, connecting research, product strategy, UX
-              decisions, and execution.
+              The founder has many ideas, and they change often. A large part
+              of my work is turning them into one prioritized list of tasks
+              and keeping the scope small enough to ship.
             </p>
             <ul>
               <li>
-                Mapped the business model, creator ecosystem, ICP, and value
-                proposition
+                Discovery: business model, target users, market and
+                competitors, product analytics, UX audit
               </li>
-              <li>Audited the existing product and analyzed product data</li>
-              <li>Researched competitors and interviewed AI video creators</li>
+              <li>Interviewed 3 AI video creators</li>
               <li>
-                Mapped the end-to-end creator journey and prioritized product
-                opportunities
-              </li>
-              <li>
-                Redesigned the product architecture, homepage, creator profile,
-                and sharing experience
+                Mapped what creators do on the platform: create, curate, share
+                and grow
               </li>
               <li>
-                Redesigned 44 screens, including states and edge cases, plus
-                mobile and logged-in / logged-out experiences
+                Redesigned the web product: 44 screens, including the
+                structure, homepage, creator profile, sharing, states and
+                mobile layouts
               </li>
+              <li>Built design system V3.2 and brand guidelines</li>
+              <li>Designed the &quot;Share on genFEED&quot; partner flow</li>
               <li>
-                Worked closely with the founder and developer through fast
-                iterations and ongoing Growth discussions
+                Defined and designed the first version of the iOS and Android
+                app, then adapted the new screens for desktop
               </li>
             </ul>
           </SectionHeading>
           <div className="info-grid genfeed-three-column-grid">
-            <InfoCard title="44" body="Screens redesigned" />
-            <InfoCard title="2" body="Product ver. compared" />
-            <InfoCard title="1" body="Live experiment" />
+            <InfoCard title="44" body="Web screens redesigned" />
+            <InfoCard title="3" body="Creator interviews" />
+            <InfoCard title="5" body="Sections in app V1" />
           </div>
         </section>
 
-        <section className="case-section" id="product-discovery">
-          <SectionHeading title="Product Discovery">
+        <section className="case-section" id="research">
+          <SectionHeading title="Research">
             <p>
-              I started by understanding the product beyond its interface: who
-              genFEED was for, how creators currently share AI video work, where
-              the product sat in the broader creator ecosystem, and where the
-              existing experience was losing value. I combined business-model
-              work, ICP definition, market and competitor research, product
-              analytics, and an early UX/UI audit before moving into solutions.
+              Before designing, I looked at who genFEED is for and how it
+              makes money. I defined the target users, reviewed the market and
+              competitors, looked at product analytics and audited the
+              existing UX.
             </p>
-          </SectionHeading>
-          <div
-            className="genfeed-process"
-            aria-label="Product discovery process"
-          >
-            {[
-              'Business model',
-              'ICP',
-              'Market & Competitors',
-              'Product Data',
-              'UX Audit',
-              'User Research',
-            ].map((step, index) => (
-              <div className="genfeed-process-item" key={step}>
-                {index > 0 ? <span aria-hidden="true">→</span> : null}
-                <p>{step}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="case-section" id="user-research">
-          <SectionHeading title="User Research">
             <p>
-              I interviewed AI video creators to challenge the assumptions from
-              the initial research and better understand what they needed from a
-              creator-focused platform.
+              Then I interviewed 3 AI video creators to check these early
+              assumptions. Three interviews is a small sample, so I used them
+              to guide the direction, not to prove it.
             </p>
           </SectionHeading>
           <div className="info-grid genfeed-detail-grid">
             <DetailCard
-              eyebrow="Insight 1"
-              title="A place to own their identity"
-              body="Creators wanted more than another feed - they needed a permanent home for their AI video work."
+              eyebrow="What we heard"
+              title="A home for their work"
+              body="Creators wanted one place for their AI videos, not another feed."
             />
             <DetailCard
-              eyebrow="Insight 2"
-              title="Better discovery"
-              body="Generic platforms made it difficult for AI creators and their work to stand out."
+              eyebrow="What we heard"
+              title="Being found"
+              body="On general platforms, AI work gets lost and reaches the wrong audience."
             />
             <DetailCard
-              eyebrow="Insight 3"
-              title="Context around the work matters"
-              body="Tools, models, workflows, and creative process are part of how AI creators present themselves."
+              eyebrow="What we heard"
+              title="Context matters"
+              body="Tools, models and workflow are part of how AI creators present their work."
             />
             <DetailCard
-              eyebrow="Insight 4"
-              title="Recognition creates value"
-              body="Visibility, feedback, community, potential clients, and future monetisation all mattered."
+              eyebrow="What we heard"
+              title="Recognition"
+              body="Followers, feedback, community and possible clients all mattered."
             />
           </div>
           <CaseStudyImage
             src={genFeedImages.userResearch}
-            alt="genFEED user research"
+            alt="genFEED value proposition canvas and interview notes"
           />
         </section>
 
-        <section className="case-section" id="product-opportunities">
-          <SectionHeading title="Product Opportunities">
+        <section className="case-section" id="creator-flows">
+          <SectionHeading title="Creator Flows">
             <p>
-              Research and product data pointed to a larger problem than
-              individual UI issues: genFEED was already attracting attention,
-              but the experience was not converting that reach into a strong
-              creator relationship.
-            </p>
-          </SectionHeading>
-          <div className="info-grid genfeed-detail-grid">
-            <DetailCard
-              eyebrow="Opportunity 1"
-              title="Activation"
-              body="Turn anonymous traffic into registered users and creators."
-            />
-            <DetailCard
-              eyebrow="Opportunity 2"
-              title="Creator identity"
-              body="Make the profile valuable enough to become a creator's permanent AI-video home."
-            />
-            <DetailCard
-              eyebrow="Opportunity 3"
-              title="Discovery"
-              body="Build browsing around AI-specific creators, tools, and content rather than generic social patterns."
-            />
-            <DetailCard
-              eyebrow="Opportunity 4"
-              title="Engagement & retention"
-              body="Create stronger reasons to interact, follow creators, and return."
-            />
-          </div>
-          <CaseStudyImage
-            src={genFeedImages.baselineData}
-            alt="genFEED baseline product data"
-          />
-        </section>
-
-        <section className="case-section" id="experience-strategy">
-          <SectionHeading title="Experience Strategy">
-            <p>
-              Instead of redesigning screens independently, I mapped the key
-              creator flows across the product to understand how people create,
-              curate, share, and grow their presence.
-            </p>
-            <p>
-              This helped me connect onboarding, publishing, profile building,
-              sharing, and engagement into one clearer product system — and
-              identify where the experience needed simplification, stronger
-              continuity, and better growth loops.
+              Instead of fixing screens one by one, I mapped the main things a
+              creator does: create, curate, share and grow. This showed how
+              onboarding, uploading, the profile and sharing connect, and
+              where the experience was too complex.
             </p>
           </SectionHeading>
           <CaseStudyImage
@@ -294,130 +230,196 @@ export default function GenFeedCaseStudy() {
           />
         </section>
 
-        <section className="case-section" id="key-product-decisions">
-          <SectionHeading title="Key Product Decisions">
+        <section className="case-section" id="design-v2">
+          <SectionHeading title="Web Redesign (Design V2)">
             <p>
-              The redesign focused on simplifying the product around stronger
-              creator journeys while testing how discovery, identity, and
-              sharing could drive deeper engagement.
+              From June to September I redesigned the web product: 44 screens,
+              with states, mobile layouts and versions for logged-in and
+              logged-out users.
             </p>
           </SectionHeading>
           <div className="decision-block">
-            <h3>Simplifying the product architecture</h3>
+            <h3>Simpler structure</h3>
             <p>
-              The existing experience had grown across multiple destinations and
-              overlapping paths. In Design V2, I simplified the sitemap and
-              reduced the number of pages so the product could revolve around
-              fewer, stronger destinations.
+              The product had many pages with overlapping paths. I reduced the
+              number of pages so the product is built around a few main
+              places: the homepage, the creator profile and the video page.
             </p>
             <CaseStudyImage
               src={genFeedImages.architecture}
-              alt="Simplified genFEED product architecture"
+              alt="Simplified genFEED product structure"
             />
           </div>
           <div className="decision-block">
-            <h3>Reworking the homepage around discovery</h3>
+            <h3>The profile as a portfolio</h3>
             <p>
-              The homepage became less about simply presenting a feed and more
-              about helping users understand what genFEED offers, discover
-              relevant work, and move deeper into the creator ecosystem.
-            </p>
-            <ImageSlider
-              images={genFeedImages.homepage}
-              alt="genFEED discovery homepage"
-            />
-          </div>
-          <div className="decision-block">
-            <h3>Turning the profile into a shareable creator home</h3>
-            <p>
-              The profile became one of the central product bets. Instead of
-              treating it as an account page, I designed it as a creator
-              portfolio that could be shared outside genFEED — a persistent home
-              for a creator&apos;s AI video identity. The Share experience
-              became the Superfeature: the profile itself could help bring new
-              viewers back into the product.
+              The profile became a portfolio a creator can share outside
+              genFEED, not just an account page. When creators share it, new
+              people can come to the platform.
             </p>
             <ImageSlider
               images={genFeedImages.profile}
-              alt="genFEED shareable creator profile"
+              alt="genFEED creator profile"
             />
+          </div>
+          <ImageSlider
+            images={genFeedImages.designV2}
+            alt="genFEED Design V2 screens"
+          />
+        </section>
+
+        <section className="case-section" id="key-decision">
+          <SectionHeading title="Key Decision: the web homepage">
+            <p>
+              The homepage changed three times, and each change had a
+              different reason.
+            </p>
+          </SectionHeading>
+          <div className="info-grid genfeed-three-column-grid">
+            <InfoCard
+              title="1. Feed → landing"
+              body="My proposal. New visitors who landed on a feed did not understand what the product was."
+            />
+            <InfoCard
+              title="2. Back to the feed?"
+              body="The founder wanted to bring the feed back. I worked his ideas into one prioritized list."
+            />
+            <InfoCard
+              title="3. One full screen"
+              body="Visual, headline, short text and an email sign-up form. The goal right now is fundraising, and investors liked a Coming Soon page with this look."
+            />
+          </div>
+          <div className="decision-block">
+            <p>
+              In the mobile app, the home screen is still the feed. What I
+              learned: the right homepage depends on who visits it most right
+              now. Investors and new people need to understand the product and
+              leave an email. Active users in the app need content.
+            </p>
+          </div>
+          <ImageSlider
+            images={genFeedImages.homepage}
+            alt="genFEED homepage designs"
+          />
+        </section>
+
+        <section className="case-section" id="experiment">
+          <SectionHeading title="Experiment">
+            <p>
+              Since 31 August 2026 the redesign has been running as an A/B
+              test against the old version. 33% of visitors see the redesign
+              (new homepage, profile and structure together), and 67% see the
+              old version.
+            </p>
+            <p>
+              The first internal results showed positive signals in browsing
+              and uploads in the first week. There is no clear winner, and
+              there is not enough data on retention yet. Because of this, the
+              redesign is being rolled out step by step.
+            </p>
+          </SectionHeading>
+          <div className="info-grid genfeed-three-column-grid">
+            <InfoCard title="33%" body="Of visitors see the redesign" />
+            <InfoCard title="Since Aug 2026" body="Test is still running" />
+            <InfoCard title="No winner yet" body="Results are early signals" />
           </div>
         </section>
 
-        <section className="case-section" id="design-v2">
-          <SectionHeading title="Design V2">
+        <section className="case-section" id="design-system">
+          <SectionHeading title="Design System and Brand">
             <p>
-              The redesign expanded beyond the initial concepts into a full
-              product pass. I redesigned 44 screens, worked through states and
-              edge cases, adapted V2 for mobile, and designed web experiences
-              for both logged-in and logged-out users.
+              In November I built design system V3.2: a dark UI with an
+              orange-red accent, and a component library with buttons, chips,
+              inputs, navigation, notifications and toasts. I also wrote brand
+              guidelines for the visual style, called &quot;Ember Glow&quot;.
             </p>
             <p>
-              The process is intentionally fast and iterative: I work closely
-              with the founder and developer several times a week, often moving
-              from rough product ideas to implemented iterations without
-              over-polishing early concepts.
+              With the new system I redesigned the waitlist page. It is
+              mobile-first, asks for the email first and the invite code
+              after, and has shorter text.
             </p>
           </SectionHeading>
-          <ImageSlider
-            images={genFeedImages.designV2}
-            alt="genFEED Design V2"
-          />
         </section>
 
-        <section className="case-section" id="experiment-measurement">
-          <SectionHeading title="Experiment & Measurement">
+        <section className="case-section" id="partner-integration">
+          <SectionHeading title="Partner Integration: Share on genFEED">
             <p>
-              Design V2 is currently running against Design V1 as a live product
-              experiment. The treatment bundles the new homepage, simplified
-              navigation / architecture, and redesigned creator profiles, so the
-              test measures the combined experience.
+              genFEED partnered with CWC TV, so their users can send a video
+              to genFEED. I designed this flow based on the partner&apos;s API.
+            </p>
+            <p>
+              Button in CWC TV → sign up or log in → allow the transfer →
+              confirm email → preview and confirm rights → moderation →
+              published
+            </p>
+            <p>
+              I also designed all error states: the transfer was interrupted,
+              expired, already in use, linked to another account, or not
+              supported. Each one has its own notification.
             </p>
           </SectionHeading>
-          <CaseStudyImage
-            src={genFeedImages.experiment}
-            alt="genFEED live experiment measurement"
-          />
         </section>
 
-        <section className="case-section" id="growth-collaboration">
-          <SectionHeading title="Growth Collaboration">
+        <section className="case-section" id="mobile-app">
+          <SectionHeading title="Mobile App V1">
             <p>
-              My role also extends into Growth discussions and experiments
-              around how creators discover and enter the product. One
-              creator-outreach experiment tested four different messages across
-              400 recipients. 382 emails were delivered and five verified
-              accounts were matched to the campaign; one of those creators
-              reached READY uploads. Monetisation produced three observed
-              signups and One home two, but the groups were not randomized, so
-              the result is useful as a signal rather than proof of a winning
-              message.
+              At the end of November the founder decided to launch native iOS
+              and Android apps: a beta for the first ~1,000 users at Christmas
+              and a public launch in February 2027. My task was to define and
+              design the first version before a fixed design freeze.
             </p>
           </SectionHeading>
+          <div className="info-grid genfeed-detail-grid">
+            <DetailCard
+              eyebrow="Scope"
+              title="5 sections"
+              body="Home, Community, Upload, Grow and Profile, with a clear line between what goes into V1 and what waits for V2."
+            />
+            <DetailCard
+              eyebrow="Grow"
+              title="A dashboard for creator growth"
+              body="Followers, impressions and earnings with charts, periods, milestones and next actions. It supports the loop: publish, share, grow, see progress, take the next step."
+            />
+            <DetailCard
+              eyebrow="Notifications"
+              title="Clear rules"
+              body="Six formats, from a banner to a full-screen offer. For each event I set the format and where a tap leads, so users are not overloaded."
+            />
+            <DetailCard
+              eyebrow="Community"
+              title="Renamed from Creators"
+              body="Not every user is a creator. Tabs: Featured, Following, Popular, New."
+            />
+          </div>
+          <div className="decision-block">
+            <p>
+              Navigation uses a bottom bar with labels and a raised Upload
+              button. I kept account deletion inside the app because Apple
+              requires it, and I extended existing components instead of
+              creating new ones.
+            </p>
+            <p>
+              The app design was handed off before the design freeze on 27
+              November, and development started on 30 November. In early
+              December I adapted the new screens for desktop: Grow, Settings,
+              pop-ups, notifications and Community.
+            </p>
+          </div>
         </section>
 
         <section className="case-section" id="current-status">
           <SectionHeading title="Current Status">
             <p>
-              Design V2 is still a live learning experiment. The early data
-              suggests stronger browsing and a larger role for creator profiles,
-              but the sample is still small and there is no demonstrated
-              retention uplift yet. I am continuing to iterate with the founder
-              and developer while using the experiment to understand what
-              actually changes creator behavior rather than treating the
-              redesign itself as the outcome.
+              I still work on genFEED. The app is in development, and the web
+              A/B test is still running with no clear winner. Next in the
+              backlog for V2: milestone animations, a small game for empty,
+              offline and 404 screens, Liked and Saved videos, and a Following
+              list.
             </p>
           </SectionHeading>
-          <div className="info-grid genfeed-three-column-grid">
-            <InfoCard title="Shipped to experiment" body="Design V2 is live" />
-            <InfoCard title="33%" body="Live treatment" />
-            <InfoCard
-              title="Learning in progress"
-              body="Results are directional"
-            />
-          </div>
         </section>
       </main>
+
 
       <CaseStudyFooter />
     </div>
