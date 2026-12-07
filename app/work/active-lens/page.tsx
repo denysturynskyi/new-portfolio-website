@@ -341,7 +341,7 @@ export default function ActiveLensCaseStudy() {
           <SectionHeading title="Validation & Iteration">
             <p>
               I reviewed the main flows and design decisions with the founder
-              throughout the project. The founder's feedback helped
+              and Design Lead throughout the project. Their feedback helped
               refine product logic, interaction details, and how the new AI
               functionality fit into the existing experience.
             </p>
