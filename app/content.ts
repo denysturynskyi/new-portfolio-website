@@ -62,6 +62,12 @@ export const portfolio = {
   ],
   experience: [
     {
+      title: 'Product Designer at genFEED',
+      dates: '2026 - Present',
+      description:
+        'Sole product designer at an early-stage platform for AI video creators, working directly with the founder. I lead the design process, from research and the web redesign to the design system, a partner integration, and the first mobile app.',
+    },
+    {
       title: 'Product Designer at Qream',
       dates: '2020 - 2026',
       description:
