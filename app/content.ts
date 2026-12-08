@@ -50,6 +50,15 @@ export const portfolio = {
       alt: 'Fairo financial app on a phone held in a hand',
       href: '/work/fairo',
     },
+    {
+      slug: 'cryptobiz',
+      title: 'CryptoBiz. Crypto news app',
+      description:
+        'Web and mobile app that brings crypto news from many sources, coin prices and market trends into one feed.',
+      image: '/assets/portfolio-cryptobiz.png',
+      alt: 'CryptoBiz portfolio page on a tablet',
+      href: '/work/cryptobiz',
+    },
   ],
   experience: [
     {
