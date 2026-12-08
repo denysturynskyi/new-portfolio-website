@@ -1301,7 +1301,8 @@ html {
   }
 }
 
-.fairo-case-page .case-body a {
+.fairo-case-page .case-body a,
+.cryptobiz-case-page .case-body a {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
