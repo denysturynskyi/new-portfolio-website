@@ -1,10 +1,8 @@
 // Animated icons from Gentleface (line-round, 16 px), MIT. https://gentleface.com
-// sun-moon: https://gentleface.com/icons/sun · arrow-left-whip: https://gentleface.com/icons/arrow-left
+// sun-moon: https://gentleface.com/icons/sun · reply-cast: https://gentleface.com/icons/reply
 import { forwardRef, type SVGProps } from 'react';
 
 const SPLINE_RAYS = '0 0 1 1;.6 0 .9 .4;0 0 1 1;.15 .75 .25 1;0 0 1 1';
-const SPLINE_ARROW = '0 0 1 1;.37 0 .63 1;.6 0 .9 .4;0 0 1 1;.15 .75 .25 1;.37 0 .63 1;0 0 1 1';
-const ARROW_TIMES = '0;0.104;0.175;0.308;0.313;0.55;0.625;1';
 
 /* Each ray: [ray path, retracted path, keyTimes for d, keyTimes for visibility]. */
 const RAYS: Array<[string, string, string, string]> = [
@@ -80,56 +78,105 @@ export const SunMoonIcon = forwardRef<SVGSVGElement, SVGProps<SVGSVGElement>>(
   },
 );
 
-/** Plays on hover: 0.25–1.6 s. */
-export const ARROW_LEFT_TIMES = [0.25, 1.6] as const;
+/** reply-cast plays on hover: 0.2–1.9 s. */
+export const BACK_ARROW_TIMES = [0.2, 1.9] as const;
 
-const arrowLine = [
-  'M12.5 7.5L2.5 7.5',
-  'M12.5 7.5L2.5 7.5',
-  'M12.5 7.5L3.2 7.5',
-  'M-1.01 7.5L-5.01 7.5',
-  'M30.01 7.5L21.01 7.5',
-  'M12.5 7.5L1.7 7.5',
-  'M12.5 7.5L2.5 7.5',
-  'M12.5 7.5L2.5 7.5',
-].join(';');
-const arrowHead = [
-  'M6.5 3.5L2.5 7.5L6.5 11.5',
-  'M6.5 3.5L2.5 7.5L6.5 11.5',
-  'M7.2 3.5L3.2 7.5L7.2 11.5',
-  'M-1.01 3.5L-5.01 7.5L-1.01 11.5',
-  'M25.01 3.5L21.01 7.5L25.01 11.5',
-  'M5.7 3.5L1.7 7.5L5.7 11.5',
-  'M6.5 3.5L2.5 7.5L6.5 11.5',
-  'M6.5 3.5L2.5 7.5L6.5 11.5',
-].join(';');
+const DASH_TIMES =
+  '0;0.104;0.25;0.254;0.3;0.321;0.342;0.363;0.383;0.404;0.425;0.446;0.467;0.488;0.508;0.529;0.55;0.571;0.592;0.613;0.624;0.633;0.654;0.675;0.75;1';
+const DASH_SPLINES =
+  '0 0 1 1;.6 0 .9 .4;' + Array(21).fill('0 0 1 1').join(';') + ';.37 0 .63 1;0 0 1 1';
 
-export const ArrowLeftWhipIcon = forwardRef<SVGSVGElement, SVGProps<SVGSVGElement>>(
-  function ArrowLeftWhipIcon(props, ref) {
+export const ReplyCastIcon = forwardRef<SVGSVGElement, SVGProps<SVGSVGElement>>(
+  function ReplyCastIcon(props, ref) {
     return (
       <svg ref={ref} {...svgBase} {...props}>
-        <path d="M12.5 7.5L2.5 7.5">
+        <path
+          d="M12.5 12.5L12.5 9.5C12.5 7.291 10.709 5.5 8.5 5.5L2.5 5.5L1.7 5.5"
+          strokeDasharray="15.294 99"
+        >
           <animate
-            attributeName="d"
+            attributeName="stroke-dasharray"
             dur="2.4s"
             repeatCount="indefinite"
-            keyTimes={ARROW_TIMES}
-            values={arrowLine}
+            keyTimes={DASH_TIMES}
+            values="15.284 99;15.284 99;0 99;0 99;0 99;.143 99;.552 99;1.191 99;2.03 99;3.034 99;4.17 99;5.405 99;6.707 99;8.042 99;9.377 99;10.679 99;11.914 99;13.05 99;14.054 99;14.893 99;15.284 99;15.532 99;15.941 99;16.084 99;15.284 99;15.284 99"
             calcMode="spline"
-            keySplines={SPLINE_ARROW}
+            keySplines={DASH_SPLINES}
           />
-        </path>
-        <path d="M6.5 3.5L2.5 7.5L6.5 11.5">
           <animate
-            attributeName="d"
+            attributeName="stroke-dashoffset"
             dur="2.4s"
             repeatCount="indefinite"
-            keyTimes={ARROW_TIMES}
-            values={arrowHead}
+            keyTimes={DASH_TIMES}
+            values="0;0;-15.284;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0"
             calcMode="spline"
-            keySplines={SPLINE_ARROW}
+            keySplines={DASH_SPLINES}
+          />
+          <animate
+            attributeName="visibility"
+            calcMode="discrete"
+            dur="2.4s"
+            repeatCount="indefinite"
+            keyTimes="0;0.25;0.3"
+            values="visible;hidden;visible"
           />
         </path>
+        <g>
+          <animate
+            attributeName="visibility"
+            calcMode="discrete"
+            dur="2.4s"
+            repeatCount="indefinite"
+            keyTimes="0;0.25;0.313"
+            values="visible;hidden;visible"
+          />
+          <g>
+            <animateTransform
+              attributeName="transform"
+              type="translate"
+              dur="2.4s"
+              repeatCount="indefinite"
+              keyTimes="0;0.3;0.624;0.633;0.654;0.675;0.75;1"
+              values="0 0;0 0;0 0;-.248 0;-.657 0;-.8 0;0 0;0 0"
+              calcMode="spline"
+              keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;.37 0 .63 1;0 0 1 1"
+            />
+            <g transform="translate(2.5 5.5)">
+              <g>
+                <animateMotion
+                  path="M10 7L10 4C10 1.791 8.209 0 6 0L0 0"
+                  dur="2.4s"
+                  repeatCount="indefinite"
+                  keyTimes="0;0.25;0.254;0.3;0.321;0.342;0.363;0.383;0.404;0.425;0.446;0.467;0.488;0.508;0.529;0.55;0.571;0.592;0.613;0.624;0.633;0.654;0.675;1"
+                  keyPoints="1;1;0;0;0.009383;0.036089;0.077951;0.132806;0.198487;0.272829;0.353668;0.438837;0.526171;0.613505;0.698674;0.779513;0.853855;0.919536;0.974391;1;1;1;1;1"
+                  calcMode="linear"
+                  rotate="auto"
+                />
+                <g>
+                  <animateTransform
+                    attributeName="transform"
+                    type="rotate"
+                    dur="2.4s"
+                    repeatCount="indefinite"
+                    keyTimes="0;1"
+                    values="-180;-180"
+                  />
+                  <path d="M3 -3L0 0L3 3">
+                    <animate
+                      attributeName="d"
+                      dur="2.4s"
+                      repeatCount="indefinite"
+                      keyTimes="0;0.175;0.25;0.3;0.404;0.557;0.675;1"
+                      values="M3 -3L0 0L3 3;M3 -3L0 0L3 3;M.01 -.01L0 0L.01 .01;M.01 -.01L0 0L.01 .01;M1.6 -1.6L0 0L1.6 1.6;M2.2 -2.2L0 0L2.2 2.2;M3 -3L0 0L3 3;M3 -3L0 0L3 3"
+                      calcMode="spline"
+                      keySplines="0 0 1 1;.6 0 .9 .4;0 0 1 1;0 0 1 1;0 0 1 1;.15 .75 .25 1;0 0 1 1"
+                    />
+                  </path>
+                </g>
+              </g>
+            </g>
+          </g>
+        </g>
       </svg>
     );
   },

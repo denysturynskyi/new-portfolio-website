@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { ARROW_LEFT_TIMES, ArrowLeftWhipIcon, playRange, restAt } from '../animated-icons';
+import { BACK_ARROW_TIMES, ReplyCastIcon, playRange, restAt } from '../animated-icons';
 
 export function BackButton() {
   const iconRef = useRef<SVGSVGElement>(null);
@@ -15,10 +15,10 @@ export function BackButton() {
       className="back-button"
       href="/"
       aria-label="Back to portfolio homepage"
-      onPointerEnter={() => playRange(iconRef.current, ARROW_LEFT_TIMES, 0)}
-      onFocus={() => playRange(iconRef.current, ARROW_LEFT_TIMES, 0)}
+      onPointerEnter={() => playRange(iconRef.current, BACK_ARROW_TIMES, 0)}
+      onFocus={() => playRange(iconRef.current, BACK_ARROW_TIMES, 0)}
     >
-      <ArrowLeftWhipIcon ref={iconRef} className="back-icon" />
+      <ReplyCastIcon ref={iconRef} className="back-icon" />
     </Link>
   );
 }
