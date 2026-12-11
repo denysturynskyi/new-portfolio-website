@@ -56,6 +56,7 @@
   --button-hover-text: #666;
   --sidebar-muted: #808080;
   --diagram-card: #fff;
+  --body-text: #525252; /* Grey 650 */
   --input: #f0f0f0;
   --input-text: #141414;
   --input-border: #e6e6e6;
@@ -73,6 +74,7 @@
   --button-hover-text: #808080;
   --sidebar-muted: #666;
   --diagram-card: #141414;
+  --body-text: #a6a6a6; /* Grey 400 */
   /* Dark input colours are not in Figma yet; picked from the dark palette. */
   --input: #1a1a1a;
   --input-text: #f0f0f0;
@@ -485,6 +487,13 @@ h2 {
   line-height: 1.5rem;
   font-weight: 600;
   letter-spacing: -0.02em;
+}
+/* Body text (reading paragraphs and lists): Grey 650 light, Grey 400 dark. */
+.intro-copy,
+.case-intro p,
+.case-body,
+.decision-block p {
+  color: var(--body-text);
 }
 .intro-copy {
   display: flex;
