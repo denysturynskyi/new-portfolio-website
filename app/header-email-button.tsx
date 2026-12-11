@@ -3,11 +3,24 @@
 import { useEffect, useRef, useState, type SyntheticEvent } from 'react';
 import { HoverIcon } from './hover-icon';
 
+/* Web3Forms public access key (safe to ship in client code); messages go to Denys's inbox. */
+const WEB3FORMS_KEY = '7d5bf069-9181-432f-86f8-18f3119aecea';
+
+type Status = 'idle' | 'sending' | 'sent' | 'error';
+const SEND_LABEL: Record<Status, string> = {
+  idle: 'Send',
+  sending: 'Sending...',
+  sent: 'Sent!',
+  error: 'Try again',
+};
+
 /* "Say hi" opens a small contact popup (Figma: Portfolio - 2026, node 877:742).
-   There is no backend: Send opens the visitor's mail app with the message filled in. */
-export function HeaderEmailButton({ email }: { email: string }) {
+   Send posts the message through Web3Forms; it arrives in Denys's email. */
+export function HeaderEmailButton() {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const closeTimer = useRef<number | null>(null);
   const [open, setOpen] = useState(false);
+  const [status, setStatus] = useState<Status>('idle');
 
   // A click on the blurred backdrop (the dialog element itself) closes the popup.
   useEffect(() => {
@@ -17,7 +30,10 @@ export function HeaderEmailButton({ email }: { email: string }) {
       if (event.target === dialog) dialog.close();
     };
     dialog.addEventListener('click', onClick);
-    return () => dialog.removeEventListener('click', onClick);
+    return () => {
+      dialog.removeEventListener('click', onClick);
+      if (closeTimer.current !== null) window.clearTimeout(closeTimer.current);
+    };
   }, []);
 
   function show() {
@@ -29,19 +45,42 @@ export function HeaderEmailButton({ email }: { email: string }) {
     dialogRef.current?.close();
   }
 
-  function send(event: SyntheticEvent<HTMLFormElement>) {
+  async function send(event: SyntheticEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (status === 'sending') return;
     const form = event.currentTarget;
     const field = (name: string) =>
       (form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement).value.trim();
     const name = field('name');
-    const from = field('email');
-    const message = field('message');
-    const subject = `Hi from ${name}`;
-    const body = `${message}\n\n${name}\n${from}`;
-    window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    setStatus('sending');
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: `Say hi from ${name} (portfolio)`,
+          from_name: 'Portfolio website',
+          name,
+          email: field('email'),
+          message: field('message'),
+          botcheck: (form.elements.namedItem('botcheck') as HTMLInputElement).checked,
+        }),
+      });
+      const result = (await response.json()) as { success?: boolean };
+      if (!response.ok || !result.success) throw new Error('Web3Forms rejected the message');
+    } catch {
+      setStatus('error');
+      return;
+    }
+
+    setStatus('sent');
     form.reset();
-    close();
+    closeTimer.current = window.setTimeout(() => {
+      close();
+      setStatus('idle');
+    }, 1500);
   }
 
   return (
@@ -59,7 +98,10 @@ export function HeaderEmailButton({ email }: { email: string }) {
         ref={dialogRef}
         className="say-hi-dialog"
         aria-labelledby="say-hi-title"
-        onClose={() => setOpen(false)}
+        onClose={() => {
+          setOpen(false);
+          if (status !== 'sending') setStatus('idle');
+        }}
       >
         <form className="say-hi-popup" onSubmit={send}>
           <h2 id="say-hi-title">Say hi</h2>
@@ -99,9 +141,28 @@ export function HeaderEmailButton({ email }: { email: string }) {
               required
             />
           </div>
-          <button className="pill say-hi-send" type="submit">
-            Send
+          {/* Honeypot for bots; Web3Forms drops submissions where it is checked. */}
+          <input
+            className="say-hi-botcheck"
+            type="checkbox"
+            name="botcheck"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+          />
+          <button
+            className="pill say-hi-send"
+            type="submit"
+            disabled={status === 'sending'}
+            aria-live="polite"
+          >
+            {SEND_LABEL[status]}
           </button>
+          {status === 'error' ? (
+            <p className="say-hi-error" role="alert">
+              Something went wrong. Please try again in a moment.
+            </p>
+          ) : null}
         </form>
       </dialog>
     </>

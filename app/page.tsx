@@ -95,7 +95,7 @@ export default function Home() {
     <div className="page-shell">
       <header className="header">
         <ThemeControls />
-        <HeaderEmailButton email={p.email} />
+        <HeaderEmailButton />
       </header>
       <img
         className="home-cat"
