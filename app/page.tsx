@@ -3,6 +3,7 @@ import { ThemeControls } from './theme-controls';
 import { FooterClock } from './footer-clock';
 import { HeaderEmailButton } from './header-email-button';
 import { HoverIcon } from './hover-icon';
+import { HomeCat } from './home-cat';
 import type { ReactNode } from 'react';
 
 function ContactLink({
@@ -97,23 +98,7 @@ export default function Home() {
         <ThemeControls />
         <HeaderEmailButton />
       </header>
-      <img
-        className="home-cat theme-light"
-        src="/assets/cat.svg"
-        width="28"
-        height="28"
-        alt=""
-        aria-hidden="true"
-      />
-      {/* In the dark theme the cat lies down and sleeps. */}
-      <img
-        className="home-cat home-cat-sleep theme-dark"
-        src="/assets/cat-sleep.svg"
-        width="44"
-        height="36"
-        alt=""
-        aria-hidden="true"
-      />
+      <HomeCat />
       <main>
         <section className="intro" aria-label="About Denys">
           <div className="identity">
