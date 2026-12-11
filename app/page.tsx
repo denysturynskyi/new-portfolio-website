@@ -98,10 +98,19 @@ export default function Home() {
         <HeaderEmailButton />
       </header>
       <img
-        className="home-cat"
+        className="home-cat theme-light"
         src="/assets/cat.svg"
         width="28"
         height="28"
+        alt=""
+        aria-hidden="true"
+      />
+      {/* In the dark theme the cat lies down and sleeps. */}
+      <img
+        className="home-cat home-cat-sleep theme-dark"
+        src="/assets/cat-sleep.svg"
+        width="44"
+        height="36"
         alt=""
         aria-hidden="true"
       />
