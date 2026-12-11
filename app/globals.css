@@ -129,14 +129,48 @@ button:focus-visible {
   .home-cat {
     position: fixed;
     z-index: 5;
-    right: 40px;
+    /* The sitting cat ends 40px from the edge; the lying one stretches right. */
+    right: 24px;
     bottom: 0;
     display: block;
-    width: 28px;
-    height: 28px;
-    max-width: none;
+    width: 44px;
+    height: 36px;
+    overflow: hidden;
     pointer-events: none;
-    image-rendering: pixelated;
+  }
+}
+.home-cat-pose {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: none;
+  max-width: none;
+  image-rendering: pixelated;
+}
+/* First load: the theme picks the pose. */
+:root:not([data-theme='dark']) .home-cat:not([data-frame]) .cat-sit,
+:root[data-theme='dark'] .home-cat:not([data-frame]) .cat-sleep,
+/* Theme change: the transition frames (see app/home-cat.tsx). */
+.home-cat[data-frame='sit'] .cat-sit,
+.home-cat[data-frame='drowsy'] .cat-drowsy,
+.home-cat[data-frame='sink'] .cat-drowsy,
+.home-cat[data-frame='rise'] .cat-drowsy,
+.home-cat[data-frame='lying'] .cat-lying,
+.home-cat[data-frame='sleep'] .cat-sleep {
+  display: block;
+}
+.home-cat[data-frame='sink'] .cat-drowsy {
+  animation: cat-sink 450ms steps(3, end) forwards;
+}
+.home-cat[data-frame='rise'] .cat-drowsy {
+  animation: cat-sink 450ms steps(3, end) reverse forwards;
+}
+@keyframes cat-sink {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(12px);
   }
 }
 :root[data-theme='dark'] .home-cat {
