@@ -1,6 +1,7 @@
 // Animated icons from Gentleface (line-round, 16 px), MIT. https://gentleface.com
 // sun-moon: https://gentleface.com/icons/sun · reply-cast: https://gentleface.com/icons/reply
-import { forwardRef, type SVGProps } from 'react';
+// arrow-up-right-climb: https://gentleface.com/icons/arrow-up-right · mail-receive: https://gentleface.com/icons/mail
+import { forwardRef, useId, type SVGProps } from 'react';
 
 const SPLINE_RAYS = '0 0 1 1;.6 0 .9 .4;0 0 1 1;.15 .75 .25 1;0 0 1 1';
 
@@ -176,6 +177,105 @@ export const ReplyCastIcon = forwardRef<SVGSVGElement, SVGProps<SVGSVGElement>>(
               </g>
             </g>
           </g>
+        </g>
+      </svg>
+    );
+  },
+);
+
+/** arrow-up-right-climb plays on hover: 0.25–1.6 s. */
+export const ARROW_UP_RIGHT_TIMES = [0.25, 1.6] as const;
+
+const CLIMB_TIMES = '0;0.104;0.175;0.308;0.313;0.55;0.625;1';
+const CLIMB_SPLINES = '0 0 1 1;.37 0 .63 1;.6 0 .9 .4;0 0 1 1;.15 .75 .25 1;.37 0 .63 1;0 0 1 1';
+
+export const ArrowUpRightClimbIcon = forwardRef<SVGSVGElement, SVGProps<SVGSVGElement>>(
+  function ArrowUpRightClimbIcon(props, ref) {
+    return (
+      <svg ref={ref} {...svgBase} {...props}>
+        <path d="M3.5 11.5L11.5 3.5">
+          <animate
+            attributeName="d"
+            dur="2.4s"
+            repeatCount="indefinite"
+            keyTimes={CLIMB_TIMES}
+            values="M3.5 11.5L11.5 3.5;M3.5 11.5L11.5 3.5;M3.5 11.5L11.005 3.995;M15.86 -.86L20.855 -5.855;M-10.982 25.982L-3.689 18.689;M3.5 11.5L12.066 2.934;M3.5 11.5L11.5 3.5;M3.5 11.5L11.5 3.5"
+            calcMode="spline"
+            keySplines={CLIMB_SPLINES}
+          />
+        </path>
+        <path d="M6.5 3.5L11.5 3.5L11.5 8.5">
+          <animate
+            attributeName="d"
+            dur="2.4s"
+            repeatCount="indefinite"
+            keyTimes={CLIMB_TIMES}
+            values="M6.5 3.5L11.5 3.5L11.5 8.5;M6.5 3.5L11.5 3.5L11.5 8.5;M6.005 3.995L11.005 3.995L11.005 8.995;M15.855 -5.855L20.855 -5.855L20.855 -.855;M-8.689 18.689L-3.689 18.689L-3.689 23.689;M7.066 2.934L12.066 2.934L12.066 7.934;M6.5 3.5L11.5 3.5L11.5 8.5;M6.5 3.5L11.5 3.5L11.5 8.5"
+            calcMode="spline"
+            keySplines={CLIMB_SPLINES}
+          />
+        </path>
+      </svg>
+    );
+  },
+);
+
+/** mail-receive plays on hover: 0.2–2.5 s. */
+export const MAIL_TIMES = [0.2, 2.5] as const;
+
+export const MailReceiveIcon = forwardRef<SVGSVGElement, SVGProps<SVGSVGElement>>(
+  function MailReceiveIcon(props, ref) {
+    const uid = useId().replace(/\W/g, '');
+    return (
+      <svg ref={ref} {...svgBase} {...props}>
+        <clipPath id={`${uid}mouth`}>
+          <path clipRule="evenodd" d="M-1 -20H17V3.5H-1ZM2.82 3.5L7.5 1.16H8.5L13.18 3.5Z" />
+        </clipPath>
+        <g>
+          <animateTransform
+            attributeName="transform"
+            type="translate"
+            dur="3.2s"
+            repeatCount="indefinite"
+            keyTimes="0;0.063;0.203;0.641;0.766;0.813;1"
+            values="0 0;0 0;0 2.5;0 2.5;0 -.25;0 0;0 0"
+            calcMode="spline"
+            keySplines="0 0 1 1;.37 0 .63 1;0 0 1 1;.37 0 .63 1;.37 0 .63 1;0 0 1 1"
+          />
+          <g clipPath={`url(#${uid}mouth)`}>
+            <g visibility="hidden">
+              <animateTransform
+                attributeName="transform"
+                type="translate"
+                dur="3.2s"
+                repeatCount="indefinite"
+                keyTimes="0;0.225;0.381;0.444;0.556;1"
+                values="0 0;0 0;0 -5.7;0 -5.7;0 -13.5;0 -13.5"
+                calcMode="spline"
+                keySplines="0 0 1 1;.15 .75 .25 1;0 0 1 1;.6 0 .9 .4;0 0 1 1"
+              />
+              <animate
+                attributeName="visibility"
+                calcMode="discrete"
+                dur="3.2s"
+                repeatCount="indefinite"
+                keyTimes="0;0.225;0.559"
+                values="hidden;visible;hidden"
+              />
+              <path d="M3.5 4H12.5V10H3.5Z" />
+              <path d="M6 5.3H10" />
+            </g>
+          </g>
+          <path d="M3 3.5H13A1.5 1.5 0 0 1 14.5 5V11A1.5 1.5 0 0 1 13 12.5H3A1.5 1.5 0 0 1 1.5 11V5A1.5 1.5 0 0 1 3 3.5Z" />
+          <path d="M1.94 3.94L7.5 9.5H8.5L14.06 3.94">
+            <animate
+              attributeName="d"
+              dur="3.2s"
+              repeatCount="indefinite"
+              keyTimes="0;0.063;0.089;0.115;0.141;0.167;0.193;0.219;0.602;0.625;0.648;0.672;0.695;0.719;1"
+              values="M1.94 3.94L7.5 9.5H8.5L14.06 3.94;M1.94 3.94L7.5 9.5H8.5L14.06 3.94;M1.94 3.94L7.5 9.445H8.5L14.06 3.94;M1.94 3.94L7.5 8.755H8.5L14.06 3.94;M1.94 3.94L7.5 6.72H8.5L14.06 3.94;M1.94 3.94L7.5 3.94H8.5L14.06 3.94;M1.94 3.94L7.5 1.861H8.5L14.06 3.94;M1.94 3.94L7.5 1.16H8.5L14.06 3.94;M1.94 3.94L7.5 1.861H8.5L14.06 3.94;M1.94 3.94L7.5 3.94H8.5L14.06 3.94;M1.94 3.94L7.5 6.72H8.5L14.06 3.94;M1.94 3.94L7.5 8.755H8.5L14.06 3.94;M1.94 3.94L7.5 9.445H8.5L14.06 3.94;M1.94 3.94L7.5 9.5H8.5L14.06 3.94;M1.94 3.94L7.5 9.5H8.5L14.06 3.94"
+            />
+          </path>
         </g>
       </svg>
     );

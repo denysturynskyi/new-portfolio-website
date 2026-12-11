@@ -2,6 +2,7 @@ import { portfolio as p } from './content';
 import { ThemeControls } from './theme-controls';
 import { FooterClock } from './footer-clock';
 import { HeaderEmailButton } from './header-email-button';
+import { HoverIcon } from './hover-icon';
 import type { ReactNode } from 'react';
 
 function ContactLink({
@@ -64,20 +65,7 @@ function ProjectCard({ project }: { project: (typeof p.projects)[number] }) {
           <h3>{project.title}</h3>
           <p>{project.description}</p>
         </div>
-        <img
-          className="arrow icon theme-light"
-          src="/assets/portfolio-arrow.svg"
-          width="16"
-          height="16"
-          alt=""
-        />
-        <img
-          className="arrow icon theme-dark"
-          src="/assets/portfolio-arrow-dark.svg"
-          width="16"
-          height="16"
-          alt=""
-        />
+        <HoverIcon name="arrow-up-right" trigger=".project-card" className="arrow icon" />
       </div>
     </>
   );
@@ -147,20 +135,7 @@ export default function Home() {
               <ButtonLink href={p.instagram}>Instagram</ButtonLink>
               <span>or say hi via</span>
               <ButtonLink href={`mailto:${p.email}`}>
-                <img
-                  className="icon theme-light"
-                  src="/assets/portfolio-email.svg"
-                  width="14"
-                  height="14"
-                  alt=""
-                />
-                <img
-                  className="icon theme-dark"
-                  src="/assets/portfolio-email-dark.svg"
-                  width="14"
-                  height="14"
-                  alt=""
-                />
+                <HoverIcon name="mail" trigger=".inline-link" className="icon mail-icon" />
                 Email
               </ButtonLink>
               <span>.</span>

@@ -183,8 +183,22 @@ button:focus-visible {
   display: block;
   transition: color 300ms ease-in-out;
 }
+.project-copy .arrow {
+  color: #141414;
+}
+:root[data-theme='dark'] .project-copy .arrow {
+  color: #f0f0f0;
+}
+.mail-icon {
+  color: #969696;
+}
+:root[data-theme='dark'] .mail-icon {
+  color: #666;
+}
 .theme-icon:not([data-ready]),
-.back-icon:not([data-ready]) {
+.back-icon:not([data-ready]),
+.project-copy .arrow:not([data-ready]),
+.mail-icon:not([data-ready]) {
   visibility: hidden;
 }
 :root:not([data-theme='dark']) .theme-dark,
