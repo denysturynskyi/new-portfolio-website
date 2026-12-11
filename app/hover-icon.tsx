@@ -3,6 +3,8 @@ import { useEffect, useRef } from 'react';
 import {
   ARROW_UP_RIGHT_TIMES,
   ArrowUpRightClimbIcon,
+  CHEVRONS_DOWN_UP_TIMES,
+  ChevronsDownUpClapIcon,
   MAIL_TIMES,
   MailReceiveIcon,
   playRange,
@@ -12,6 +14,7 @@ import {
 const ICONS = {
   'arrow-up-right': [ArrowUpRightClimbIcon, ARROW_UP_RIGHT_TIMES],
   mail: [MailReceiveIcon, MAIL_TIMES],
+  'chevrons-down-up': [ChevronsDownUpClapIcon, CHEVRONS_DOWN_UP_TIMES],
 } as const;
 
 /** An animated icon that plays once when its closest `trigger` ancestor is hovered or focused. */

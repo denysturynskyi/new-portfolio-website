@@ -1,6 +1,7 @@
 // Animated icons from Gentleface (line-round, 16 px), MIT. https://gentleface.com
 // sun-moon: https://gentleface.com/icons/sun · reply-cast: https://gentleface.com/icons/reply
 // arrow-up-right-climb: https://gentleface.com/icons/arrow-up-right · mail-receive: https://gentleface.com/icons/mail
+// chevrons-down-up-clap: https://gentleface.com/icons/chevrons-down-up
 import { forwardRef, useId, type SVGProps } from 'react';
 
 const SPLINE_RAYS = '0 0 1 1;.6 0 .9 .4;0 0 1 1;.15 .75 .25 1;0 0 1 1';
@@ -277,6 +278,43 @@ export const MailReceiveIcon = forwardRef<SVGSVGElement, SVGProps<SVGSVGElement>
             />
           </path>
         </g>
+      </svg>
+    );
+  },
+);
+
+/** chevrons-down-up-clap plays on hover: 0.25–1.3 s. */
+export const CHEVRONS_DOWN_UP_TIMES = [0.25, 1.3] as const;
+
+const CLAP_TIMES = '0;0.104;0.175;0.258;0.3;0.425;0.5;1';
+const CLAP_SPLINES = '0 0 1 1;.37 0 .63 1;.15 .75 .25 1;0 0 1 1;.6 0 .25 1;.37 0 .63 1;0 0 1 1';
+
+export const ChevronsDownUpClapIcon = forwardRef<SVGSVGElement, SVGProps<SVGSVGElement>>(
+  function ChevronsDownUpClapIcon(props, ref) {
+    return (
+      <svg ref={ref} {...svgBase} {...props}>
+        <path d="M4.5 2.5L7.5 5.5L10.5 2.5">
+          <animate
+            attributeName="d"
+            dur="2.4s"
+            repeatCount="indefinite"
+            keyTimes={CLAP_TIMES}
+            values="M4.5 2.5L7.5 5.5L10.5 2.5;M4.5 2.5L7.5 5.5L10.5 2.5;M4.5 1.8L7.5 4.8L10.5 1.8;M4.5 3.5L7.5 6.5L10.5 3.5;M4.5 3.5L7.5 6.5L10.5 3.5;M4.5 2.1L7.5 5.1L10.5 2.1;M4.5 2.5L7.5 5.5L10.5 2.5;M4.5 2.5L7.5 5.5L10.5 2.5"
+            calcMode="spline"
+            keySplines={CLAP_SPLINES}
+          />
+        </path>
+        <path d="M4.5 12.5L7.5 9.5L10.5 12.5">
+          <animate
+            attributeName="d"
+            dur="2.4s"
+            repeatCount="indefinite"
+            keyTimes={CLAP_TIMES}
+            values="M4.5 12.5L7.5 9.5L10.5 12.5;M4.5 12.5L7.5 9.5L10.5 12.5;M4.5 13.2L7.5 10.2L10.5 13.2;M4.5 11.5L7.5 8.5L10.5 11.5;M4.5 11.5L7.5 8.5L10.5 11.5;M4.5 12.9L7.5 9.9L10.5 12.9;M4.5 12.5L7.5 9.5L10.5 12.5;M4.5 12.5L7.5 9.5L10.5 12.5"
+            calcMode="spline"
+            keySplines={CLAP_SPLINES}
+          />
+        </path>
       </svg>
     );
   },
