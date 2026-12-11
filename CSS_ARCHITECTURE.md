@@ -52,9 +52,15 @@ These selectors affect every route. Modify them only with full regression QA.
 
 ## Typography
 
-Three local `@font-face` rules register Roboto Slab 300, 400, and 500. Base weight comes from `--font-weight`. Several headings deliberately use different Light/Dark weights.
+Matches the text styles in the Figma file "Portfolio - 2026" (December 2026):
 
-Global selectors such as `h2` affect multiple pages unless a more specific rule such as `.case-heading h2` overrides them.
+- H1 — Libre Baskerville SemiBold 18/24, -2% (`.identity h1/span`, `.case-title h1`)
+- H2 — Libre Baskerville SemiBold 16/22, -2% (`h2`, `.case-heading h2`)
+- Body-L — Geist 15/22, Regular or Medium (body text; Medium for project and experience titles)
+- Body-M — Geist 14/20 (pills, metadata, small captions)
+- Body-S — Geist 12/16 (dates, sidebar)
+
+Fonts are self-hosted woff2 files in `public/assets` (`--font-heading`, `--font-body`). Light and Dark themes use the same weights. Roboto Slab Regular stays only as a fallback for glyphs Geist's subset lacks, such as arrows.
 
 ## Homepage Styles
 
