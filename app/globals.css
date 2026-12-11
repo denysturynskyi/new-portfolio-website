@@ -344,11 +344,87 @@ button:focus-visible {
   cursor: default;
   opacity: 0.6;
 }
+/* Success card (Figma 883:893). */
+.say-hi-success {
+  min-height: 200px;
+  gap: 8px;
+}
+.say-hi-success p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 22px;
+}
+.peek-cat {
+  position: absolute;
+  bottom: 0;
+  left: calc(50% + 120px);
+  display: block;
+  transform: translateX(-50%);
+  shape-rendering: crispEdges;
+}
+.peek-cat-ink {
+  fill: var(--foreground);
+}
+.peek-cat-paper {
+  fill: var(--background);
+}
+/* Pops up from behind the line once, then bobs and blinks like the homepage cat. */
+.peek-cat-rise {
+  animation: peek-cat-rise 600ms steps(4, end) 200ms both;
+}
+.peek-cat-bob {
+  animation: peek-cat-bob 2400ms steps(2, end) 800ms infinite;
+}
+.peek-cat-eyes {
+  animation: peek-cat-blink 2800ms steps(1, end) 900ms infinite;
+}
+@keyframes peek-cat-rise {
+  from {
+    transform: translateY(26px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes peek-cat-bob {
+  0%,
+  72%,
+  100% {
+    transform: translateY(0);
+  }
+  76%,
+  84% {
+    transform: translateY(-2px);
+  }
+}
+@keyframes peek-cat-blink {
+  0%,
+  40%,
+  46%,
+  100% {
+    opacity: 1;
+  }
+  41%,
+  45% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .peek-cat-rise,
+  .peek-cat-bob,
+  .peek-cat-eyes {
+    animation: none;
+  }
+}
 .say-hi-error {
   margin: -8px 0 0;
   color: var(--muted);
   font-size: 14px;
   line-height: 20px;
+}
+.say-hi-popup[hidden] {
+  display: none;
 }
 .say-hi-message {
   height: 82px;
