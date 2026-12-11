@@ -173,13 +173,19 @@ button:focus-visible {
   display: block;
   flex-shrink: 0;
 }
-.theme-button .icon {
-  grid-area: 1 / 1;
-  display: none;
+.theme-button,
+.back-button {
+  color: var(--foreground);
 }
-:root:not([data-theme='dark']) .theme-button .light-theme-icon.default-icon,
-:root[data-theme='dark'] .theme-button .dark-theme-icon.default-icon {
+/* Gentleface animated icons: shown once paused on their resting drawing. */
+.theme-icon,
+.back-icon {
   display: block;
+  transition: color 300ms ease-in-out;
+}
+.theme-icon:not([data-ready]),
+.back-icon:not([data-ready]) {
+  visibility: hidden;
 }
 :root:not([data-theme='dark']) .theme-dark,
 :root[data-theme='dark'] .theme-light {
@@ -353,17 +359,9 @@ h2 {
   .theme-button:hover {
     background: var(--background);
   }
-  :root:not([data-theme='dark'])
-    .theme-button:hover
-    .light-theme-icon.default-icon,
-  :root[data-theme='dark'] .theme-button:hover .dark-theme-icon.default-icon {
-    display: none;
-  }
-  :root:not([data-theme='dark'])
-    .theme-button:hover
-    .light-theme-icon.hover-icon,
-  :root[data-theme='dark'] .theme-button:hover .dark-theme-icon.hover-icon {
-    display: block;
+  .theme-button:hover,
+  .back-button:hover {
+    color: #969696;
   }
   .project-card:hover {
     background: var(--surface);
@@ -494,14 +492,6 @@ html {
   transition:
     background-color 300ms ease-in-out,
     border-color 300ms ease-in-out;
-}
-.back-button img {
-  grid-area: 1 / 1;
-  opacity: 1;
-  transition: opacity 300ms ease-in-out;
-}
-.back-button .back-hover {
-  opacity: 0;
 }
 .case-copy-link {
   min-width: 81px;
@@ -1214,12 +1204,6 @@ html {
   }
   .opened-slider-arrow:not(:disabled):hover .arrow-hover {
     display: block !important;
-  }
-  .back-button:hover .back-default {
-    opacity: 0;
-  }
-  .back-button:hover .back-hover {
-    opacity: 1;
   }
   .sidebar-item:hover {
     color: var(--button-hover-text);
