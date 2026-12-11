@@ -56,6 +56,10 @@
   --button-hover-text: #666;
   --sidebar-muted: #808080;
   --diagram-card: #fff;
+  --body-text: #525252; /* Grey 650 */
+  --input: #f0f0f0;
+  --input-text: #141414;
+  --input-border: #e6e6e6;
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
@@ -70,6 +74,11 @@
   --button-hover-text: #808080;
   --sidebar-muted: #666;
   --diagram-card: #141414;
+  --body-text: #a6a6a6; /* Grey 400 */
+  /* Dark input colours are not in Figma yet; picked from the dark palette. */
+  --input: #1a1a1a;
+  --input-text: #f0f0f0;
+  --input-border: #262626;
 }
 * {
   box-sizing: border-box;
@@ -173,13 +182,33 @@ button:focus-visible {
   display: block;
   flex-shrink: 0;
 }
-.theme-button .icon {
-  grid-area: 1 / 1;
-  display: none;
+.theme-button,
+.back-button {
+  color: var(--foreground);
 }
-:root:not([data-theme='dark']) .theme-button .light-theme-icon.default-icon,
-:root[data-theme='dark'] .theme-button .dark-theme-icon.default-icon {
+/* Gentleface animated icons: shown once paused on their resting drawing. */
+.theme-icon,
+.back-icon {
   display: block;
+  transition: color 300ms ease-in-out;
+}
+.project-copy .arrow {
+  color: #141414;
+}
+:root[data-theme='dark'] .project-copy .arrow {
+  color: #f0f0f0;
+}
+.mail-icon {
+  color: #969696;
+}
+:root[data-theme='dark'] .mail-icon {
+  color: #666;
+}
+.theme-icon:not([data-ready]),
+.back-icon:not([data-ready]),
+.project-copy .arrow:not([data-ready]),
+.mail-icon:not([data-ready]) {
+  visibility: hidden;
 }
 :root:not([data-theme='dark']) .theme-dark,
 :root[data-theme='dark'] .theme-light {
@@ -212,6 +241,201 @@ button:focus-visible {
 }
 .header-email-button {
   position: relative;
+}
+/* "Say hi" popup (Figma 877:742) and Input component states (879:790). */
+/* The dialog itself is the full-screen blurred layer (Figma "blur bg"),
+   so the blur works the same in every browser, Safari included. */
+.say-hi-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 100px 16px 16px;
+  border: 0;
+  background: rgba(0, 0, 0, 0.04);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: var(--foreground);
+  overflow: auto;
+}
+.say-hi-dialog::backdrop {
+  background: transparent;
+}
+.say-hi-dialog[open] {
+  animation: say-hi-in 200ms ease-out;
+}
+@keyframes say-hi-in {
+  from {
+    opacity: 0;
+  }
+}
+.say-hi-popup {
+  position: relative;
+  width: 364px;
+  max-width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 20px 24px 20px 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--background);
+}
+.say-hi-popup h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: -0.36px;
+}
+.say-hi-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--foreground);
+  cursor: pointer;
+  transition: color 300ms ease-in-out;
+}
+.say-hi-close-icon:not([data-ready]) {
+  visibility: hidden;
+}
+.say-hi-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+.say-hi-input {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: var(--input);
+  color: var(--input-text);
+  font: inherit;
+  font-size: 15px;
+  line-height: 22px;
+  outline: none;
+  transition: border-color 200ms ease-in-out;
+}
+.say-hi-input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.say-hi-input:hover,
+.say-hi-input:focus {
+  border-color: var(--input-border);
+}
+.say-hi-botcheck {
+  display: none;
+}
+.say-hi-send:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+/* Success card (Figma 883:893). */
+.say-hi-success {
+  min-height: 200px;
+  gap: 8px;
+}
+.say-hi-success p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 22px;
+}
+.peek-cat {
+  position: absolute;
+  bottom: 0;
+  left: calc(50% + 120px);
+  display: block;
+  transform: translateX(-50%);
+  shape-rendering: crispEdges;
+}
+.peek-cat-ink {
+  fill: var(--foreground);
+}
+.peek-cat-paper {
+  fill: var(--background);
+}
+/* Pops up from behind the line once, then bobs and blinks like the homepage cat. */
+.peek-cat-rise {
+  animation: peek-cat-rise 600ms steps(4, end) 200ms both;
+}
+.peek-cat-bob {
+  animation: peek-cat-bob 2400ms steps(2, end) 800ms infinite;
+}
+.peek-cat-eyes {
+  animation: peek-cat-blink 2800ms steps(1, end) 900ms infinite;
+}
+@keyframes peek-cat-rise {
+  from {
+    transform: translateY(26px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes peek-cat-bob {
+  0%,
+  72%,
+  100% {
+    transform: translateY(0);
+  }
+  76%,
+  84% {
+    transform: translateY(-2px);
+  }
+}
+@keyframes peek-cat-blink {
+  0%,
+  40%,
+  46%,
+  100% {
+    opacity: 1;
+  }
+  41%,
+  45% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .peek-cat-rise,
+  .peek-cat-bob,
+  .peek-cat-eyes {
+    animation: none;
+  }
+}
+.say-hi-error {
+  margin: -8px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+.say-hi-popup[hidden] {
+  display: none;
+}
+.say-hi-message {
+  height: 82px;
+  resize: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .say-hi-close:hover {
+    color: #969696;
+  }
 }
 .header-email-button-size {
   visibility: hidden;
@@ -263,6 +487,13 @@ h2 {
   line-height: 1.5rem;
   font-weight: 600;
   letter-spacing: -0.02em;
+}
+/* Body text (reading paragraphs and lists): Grey 650 light, Grey 400 dark. */
+.intro-copy,
+.case-intro p,
+.case-body,
+.decision-block p {
+  color: var(--body-text);
 }
 .intro-copy {
   display: flex;
@@ -353,17 +584,9 @@ h2 {
   .theme-button:hover {
     background: var(--background);
   }
-  :root:not([data-theme='dark'])
-    .theme-button:hover
-    .light-theme-icon.default-icon,
-  :root[data-theme='dark'] .theme-button:hover .dark-theme-icon.default-icon {
-    display: none;
-  }
-  :root:not([data-theme='dark'])
-    .theme-button:hover
-    .light-theme-icon.hover-icon,
-  :root[data-theme='dark'] .theme-button:hover .dark-theme-icon.hover-icon {
-    display: block;
+  .theme-button:hover,
+  .back-button:hover {
+    color: #969696;
   }
   .project-card:hover {
     background: var(--surface);
@@ -495,45 +718,8 @@ html {
     background-color 300ms ease-in-out,
     border-color 300ms ease-in-out;
 }
-.back-button img {
-  grid-area: 1 / 1;
-  opacity: 1;
-  transition: opacity 300ms ease-in-out;
-}
-.back-button .back-hover {
-  opacity: 0;
-}
 .case-copy-link {
   min-width: 81px;
-}
-.copy-link-control {
-  position: relative;
-  flex-shrink: 0;
-}
-.copy-link-feedback {
-  position: absolute;
-  top: 40px;
-  right: 0;
-  z-index: 1;
-  padding: 4px 8px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--surface);
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 20px;
-  white-space: nowrap;
-  pointer-events: none;
-  animation: copy-link-feedback 2500ms ease-in-out both;
-}
-@keyframes copy-link-feedback {
-  0%,
-  80% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
 }
 .case-sidebar-positioner {
   position: absolute;
@@ -1214,12 +1400,6 @@ html {
   }
   .opened-slider-arrow:not(:disabled):hover .arrow-hover {
     display: block !important;
-  }
-  .back-button:hover .back-default {
-    opacity: 0;
-  }
-  .back-button:hover .back-hover {
-    opacity: 1;
   }
   .sidebar-item:hover {
     color: var(--button-hover-text);

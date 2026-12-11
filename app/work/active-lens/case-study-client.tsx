@@ -63,65 +63,48 @@ export function SidebarNavigation({
   );
 }
 
+/* Same behaviour as the homepage "Say hi" button: the label turns into "Copied!" for 2 s. */
 export function CopyLinkButton() {
-  const [copyFeedback, setCopyFeedback] = useState(0);
-  const feedbackTimer = useRef<number | null>(null);
+  const [copied, setCopied] = useState(false);
+  const resetTimer = useRef<number | null>(null);
 
   useEffect(
     () => () => {
-      if (feedbackTimer.current !== null) {
-        window.clearTimeout(feedbackTimer.current);
+      if (resetTimer.current !== null) {
+        window.clearTimeout(resetTimer.current);
       }
     },
     [],
   );
 
   async function copyCurrentUrl() {
-    let copied = false;
-
     try {
       await navigator.clipboard.writeText(window.location.href);
-      copied = true;
     } catch {
-      const input = document.createElement('textarea');
-      input.value = window.location.href;
-      input.style.position = 'fixed';
-      input.style.opacity = '0';
-      document.body.appendChild(input);
-      input.select();
-      copied = document.execCommand('copy');
-      input.remove();
+      return;
     }
 
-    if (copied) {
-      setCopyFeedback((value) => value + 1);
-      if (feedbackTimer.current !== null) {
-        window.clearTimeout(feedbackTimer.current);
-      }
-      feedbackTimer.current = window.setTimeout(() => setCopyFeedback(0), 2500);
+    setCopied(true);
+    if (resetTimer.current !== null) {
+      window.clearTimeout(resetTimer.current);
     }
+    resetTimer.current = window.setTimeout(() => setCopied(false), 2000);
   }
 
   return (
-    <div className="copy-link-control">
-      <button
-        className="pill case-copy-link"
-        type="button"
-        onClick={copyCurrentUrl}
-      >
+    <button
+      className="pill header-email-button case-copy-link"
+      type="button"
+      aria-label={copied ? 'Link copied' : 'Copy link to this page'}
+      onClick={copyCurrentUrl}
+    >
+      <span className="header-email-button-size" aria-hidden="true">
         Copy link
-      </button>
-      {copyFeedback > 0 ? (
-        <span
-          className="copy-link-feedback"
-          key={copyFeedback}
-          role="status"
-          aria-live="polite"
-        >
-          Link copied
-        </span>
-      ) : null}
-    </div>
+      </span>
+      <span className="header-email-button-label" aria-live="polite">
+        {copied ? 'Copied!' : 'Copy link'}
+      </span>
+    </button>
   );
 }
 

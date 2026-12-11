@@ -1,5 +1,6 @@
 'use client';
-import { useSyncExternalStore } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
+import { playRange, restAt, SUN_MOON_TIMES, SunMoonIcon } from './animated-icons';
 
 type Theme = 'light' | 'dark';
 
@@ -14,6 +15,12 @@ function getTheme(): Theme {
 
 export function ThemeControls() {
   const theme = useSyncExternalStore(subscribeToTheme, getTheme, () => 'light');
+  const iconRef = useRef<SVGSVGElement>(null);
+
+  // Rest on the current theme's drawing: moon in light theme, sun in dark theme.
+  useEffect(() => {
+    restAt(iconRef.current, getTheme() === 'light' ? SUN_MOON_TIMES.hold : 0);
+  }, []);
 
   function selectTheme(value: Theme) {
     document.documentElement.dataset.theme = value;
@@ -30,36 +37,15 @@ export function ThemeControls() {
         className="theme-button"
         type="button"
         aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
-        onClick={() => selectTheme(theme === 'light' ? 'dark' : 'light')}
+        onClick={() => {
+          const next = theme === 'light' ? 'dark' : 'light';
+          // Light theme shows the moon (switch to dark); dark theme shows the sun.
+          if (next === 'dark') playRange(iconRef.current, SUN_MOON_TIMES.off, 0);
+          else playRange(iconRef.current, SUN_MOON_TIMES.on, SUN_MOON_TIMES.hold);
+          selectTheme(next);
+        }}
       >
-        <img
-          className="icon light-theme-icon default-icon"
-          src="/assets/portfolio-moon-default.svg"
-          width="14"
-          height="14"
-          alt=""
-        />
-        <img
-          className="icon light-theme-icon hover-icon"
-          src="/assets/portfolio-moon-hover.svg"
-          width="14"
-          height="14"
-          alt=""
-        />
-        <img
-          className="icon dark-theme-icon default-icon"
-          src="/assets/portfolio-sun-dark-default.svg"
-          width="14"
-          height="14"
-          alt=""
-        />
-        <img
-          className="icon dark-theme-icon hover-icon"
-          src="/assets/portfolio-sun-dark-hover.svg"
-          width="14"
-          height="14"
-          alt=""
-        />
+        <SunMoonIcon ref={iconRef} className="icon theme-icon" />
       </button>
     </fieldset>
   );
