@@ -241,24 +241,28 @@ button:focus-visible {
   position: relative;
 }
 /* "Say hi" popup (Figma 877:742) and Input component states (879:790). */
+/* The dialog itself is the full-screen blurred layer (Figma "blur bg"),
+   so the blur works the same in every browser, Safari included. */
 .say-hi-dialog {
-  width: 364px;
-  max-width: calc(100% - 32px);
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
   max-height: none;
-  margin: 100px auto 0;
-  padding: 0;
+  margin: 0;
+  padding: 100px 16px 16px;
   border: 0;
-  background: transparent;
+  background: rgba(0, 0, 0, 0.04);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   color: var(--foreground);
-  overflow: visible;
+  overflow: auto;
 }
 .say-hi-dialog::backdrop {
-  background: rgba(0, 0, 0, 0.04);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: transparent;
 }
-.say-hi-dialog[open],
-.say-hi-dialog[open]::backdrop {
+.say-hi-dialog[open] {
   animation: say-hi-in 200ms ease-out;
 }
 @keyframes say-hi-in {
@@ -268,6 +272,9 @@ button:focus-visible {
 }
 .say-hi-popup {
   position: relative;
+  width: 364px;
+  max-width: 100%;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
