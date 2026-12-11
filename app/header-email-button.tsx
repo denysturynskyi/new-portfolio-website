@@ -78,7 +78,7 @@ export function HeaderEmailButton() {
     setStatus('sent');
     form.reset();
     // The success card (Figma 883:893) closes itself after a few seconds.
-    closeTimer.current = window.setTimeout(close, 4000);
+    closeTimer.current = window.setTimeout(close, 10000);
   }
 
   return (
