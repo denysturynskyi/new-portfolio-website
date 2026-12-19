@@ -103,39 +103,33 @@ body:has(.v5) {
   opacity: 0;
 }
 .v5-edge-blur {
-  background-color: color-mix(in srgb, #fff 0.4%, transparent);
+  background-color: color-mix(in srgb, #fff 4%, transparent);
 }
 .v5-edge-blur-1 {
-  backdrop-filter: blur(1.5px);
-  -webkit-backdrop-filter: blur(1.5px);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
   mask-image: linear-gradient(to top, transparent 0%, #000 25%, #000 50%, transparent 75%);
   -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 25%, #000 50%, transparent 75%);
 }
 .v5-edge-blur-2 {
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   mask-image: linear-gradient(to top, transparent 25%, #000 50%, #000 75%, transparent 100%);
   -webkit-mask-image: linear-gradient(to top, transparent 25%, #000 50%, #000 75%, transparent 100%);
 }
 .v5-edge-blur-3 {
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   mask-image: linear-gradient(to top, transparent 50%, #000 75%, #000 100%, transparent 125%);
   -webkit-mask-image: linear-gradient(to top, transparent 50%, #000 75%, #000 100%, transparent 125%);
 }
 .v5-edge-wash {
+  /* Lighter than dmcg.co's wash so the glass blur stays visible. */
   background: linear-gradient(
     to bottom,
-    #fff 0%,
-    color-mix(in srgb, #fff 97%, transparent) 10%,
-    color-mix(in srgb, #fff 90%, transparent) 20%,
-    color-mix(in srgb, #fff 78%, transparent) 30%,
-    color-mix(in srgb, #fff 65%, transparent) 40%,
-    color-mix(in srgb, #fff 50%, transparent) 50%,
-    color-mix(in srgb, #fff 35%, transparent) 60%,
-    color-mix(in srgb, #fff 22%, transparent) 70%,
-    color-mix(in srgb, #fff 10%, transparent) 80%,
-    color-mix(in srgb, #fff 3%, transparent) 90%,
+    color-mix(in srgb, #fff 55%, transparent) 0%,
+    color-mix(in srgb, #fff 40%, transparent) 30%,
+    color-mix(in srgb, #fff 18%, transparent) 60%,
     transparent 100%
   );
 }
