@@ -684,7 +684,10 @@ a.v5-nav-item:hover {
 /* Pencil trail behind the cursor. */
 .v5-trail {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
   z-index: 55;
   pointer-events: none;
 }

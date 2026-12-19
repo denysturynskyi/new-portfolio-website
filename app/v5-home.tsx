@@ -344,8 +344,10 @@ export function Grain() {
   return <div className="v5-grain" aria-hidden="true" />;
 }
 
-/* A thin, light-grey, ragged pencil line follows the cursor and fades out over a few seconds. */
-const TRAIL_LIFE = 2600; // ms
+/* A thin, light-grey, ragged pencil line trails the cursor. The pen eases toward the pointer,
+   so the line is smooth and slightly delayed, and it fades out within a second. */
+const TRAIL_LIFE = 700; // ms
+const TRAIL_EASE = 0.22; // share of the distance to the cursor the pen covers per frame
 /** x, y in page coordinates; j holds fixed random offsets. */
 type TrailPoint = { x: number; y: number; t: number; j: number[] };
 
@@ -363,6 +365,9 @@ export function PencilTrail() {
 
     const points: TrailPoint[] = [];
     let raf = 0;
+    let target: { x: number; y: number } | null = null;
+    let pen: { x: number; y: number } | null = null;
+
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       cv.width = Math.round(window.innerWidth * dpr);
@@ -374,55 +379,72 @@ export function PencilTrail() {
     // Fixed random offsets per point, so the graphite texture doesn't flicker between frames.
     const jitter = () => Array.from({ length: 6 }, () => Math.random() - 0.5);
 
-    const draw = () => {
+    const frame = () => {
       const now = performance.now();
+      // Move the pen toward the cursor and drop a point where it is.
+      if (target && pen) {
+        pen.x += (target.x - pen.x) * TRAIL_EASE;
+        pen.y += (target.y - pen.y) * TRAIL_EASE;
+        const last = points[points.length - 1];
+        if (!last || Math.hypot(pen.x - last.x, pen.y - last.y) > 1.5) {
+          points.push({ x: pen.x, y: pen.y, t: now, j: jitter() });
+        }
+      }
       while (points.length && now - points[0].t > TRAIL_LIFE) points.shift();
+
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
       ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
       const sy = window.scrollY;
       for (let i = 1; i < points.length; i++) {
         const a = points[i - 1];
         const b = points[i];
         const life = 1 - (now - b.t) / TRAIL_LIFE;
         if (life <= 0) continue;
-        // Gaps: some segments skip, like graphite catching on paper.
-        if (b.j[5] > 0.42) continue;
-        // Three faint passes with small offsets give a broken, uneven pencil stroke.
-        for (let k = 0; k < 3; k++) {
-          const o = b.j[k] * 1.4;
-          const alpha = life * (0.32 + b.j[(k + 3) % 6] * 0.3);
+        // Small gaps, like graphite catching on paper.
+        if (b.j[5] > 0.44) continue;
+        // Two faint passes with small offsets make the stroke uneven.
+        for (let k = 0; k < 2; k++) {
+          const alpha = life * life * (0.38 + b.j[(k + 3) % 6] * 0.24);
           if (alpha <= 0.02) continue;
-          ctx.strokeStyle = `rgba(150, 150, 150, ${alpha.toFixed(3)})`;
-          ctx.lineWidth = 0.6 + Math.abs(b.j[(k + 1) % 6]) * 0.7;
+          ctx.strokeStyle = `rgba(160, 160, 160, ${alpha.toFixed(3)})`;
+          ctx.lineWidth = 0.7 + Math.abs(b.j[(k + 1) % 6]) * 0.6;
           ctx.beginPath();
-          ctx.moveTo(a.x + a.j[k] * 1.4, a.y - sy + a.j[(k + 2) % 6] * 1.4);
-          ctx.lineTo(b.x + o, b.y - sy + b.j[(k + 2) % 6] * 1.4);
+          ctx.moveTo(a.x + a.j[k] * 0.8, a.y - sy + a.j[(k + 2) % 6] * 0.8);
+          ctx.lineTo(b.x + b.j[k] * 0.8, b.y - sy + b.j[(k + 2) % 6] * 0.8);
           ctx.stroke();
         }
       }
-      raf = points.length ? requestAnimationFrame(draw) : 0;
+
+      const settled = !target || !pen || Math.hypot(target.x - pen.x, target.y - pen.y) < 0.5;
+      raf = points.length || !settled ? requestAnimationFrame(frame) : 0;
+    };
+    const start = () => {
+      if (!raf) raf = requestAnimationFrame(frame);
     };
 
     const move = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse') return;
-      const x = e.clientX;
-      const y = e.clientY + window.scrollY;
-      const last = points[points.length - 1];
-      if (last && Math.hypot(x - last.x, y - last.y) < 3) return;
-      points.push({ x, y, t: performance.now(), j: jitter() });
-      if (points.length > 600) points.shift();
-      if (!raf) raf = requestAnimationFrame(draw);
+      target = { x: e.clientX, y: e.clientY + window.scrollY };
+      if (!pen) pen = { ...target };
+      start();
+    };
+    const leave = () => {
+      target = null;
+      pen = null;
     };
     // Points are stored in page coordinates, so the line stays on the content while scrolling.
     const scroll = () => {
-      if (points.length && !raf) raf = requestAnimationFrame(draw);
+      if (points.length) start();
     };
 
     window.addEventListener('pointermove', move, { passive: true });
+    document.documentElement.addEventListener('pointerleave', leave);
     window.addEventListener('scroll', scroll, { passive: true });
     window.addEventListener('resize', resize);
     return () => {
       window.removeEventListener('pointermove', move);
+      document.documentElement.removeEventListener('pointerleave', leave);
       window.removeEventListener('scroll', scroll);
       window.removeEventListener('resize', resize);
       cancelAnimationFrame(raf);
