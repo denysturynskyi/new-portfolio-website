@@ -55,6 +55,7 @@ body:has(.v5) {
   --grey-200: #f0f0f0;
   --grey-300: #e6e6e6;
   --grey-500: #808080;
+  --grey-600: #666666;
   --grey-700: #1f1f1f;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   min-height: 100vh;
@@ -102,7 +103,8 @@ body:has(.v5) {
   flex: none;
 }
 .v5-icon:not([data-ready]),
-.v5-arrow-icon:not([data-ready]) {
+.v5-arrow-icon:not([data-ready]),
+.v5-xs-icon:not([data-ready]) {
   visibility: hidden;
 }
 
@@ -213,7 +215,7 @@ body:has(.v5) {
   color: var(--grey-500);
   transition: background-color 0.2s, color 0.2s;
 }
-.v5-nav-item[aria-current='true'] {
+.v5-nav-item[aria-current] {
   color: var(--grey-700);
 }
 a.v5-nav-item:hover {
@@ -690,4 +692,183 @@ a.v5-nav-item:hover {
   height: 100vh;
   z-index: 55;
   pointer-events: none;
+}
+
+/* Small text button with a 20px round icon (Figma "Button white small" + "Button arrow xs"). */
+.v5-small-button {
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--grey-700);
+}
+.v5-arrow-xs {
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 60px;
+  background: var(--grey-300);
+  color: var(--grey-700);
+  transition: background-color 0.2s;
+}
+.v5-small-button:hover .v5-arrow-xs,
+.v5-fun-tile:hover .v5-arrow-xs {
+  background: var(--grey-100);
+}
+.v5-xs-icon {
+  width: 12px;
+  height: 12px;
+}
+
+/* About page */
+.v5-logos {
+  display: block;
+  width: 534px;
+  max-width: calc(100% - 40px);
+  height: auto;
+  margin: 200px auto 0;
+}
+.v5-experience {
+  width: min(1400px, calc(100% - 40px));
+  margin: 80px auto 0;
+}
+.v5-exp-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.v5-exp {
+  position: relative;
+  min-height: 192px;
+  padding: 20px 20px 60px;
+  border-radius: 8px;
+  background: var(--grey-bg);
+  display: grid;
+  column-gap: 20px;
+  /* Right column starts at 710 of 1400, as in Figma. */
+  grid-template-columns: calc(50% - 10px) minmax(0, 572px);
+}
+.v5-exp-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+.v5-exp-logo {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 4px;
+}
+.v5-exp-name {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.v5-exp-title {
+  margin: 0;
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 500;
+  color: var(--grey-700);
+}
+.v5-exp-years {
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--grey-500);
+}
+.v5-exp-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--grey-600);
+}
+.v5-exp[data-open] .v5-exp-body {
+  gap: 20px;
+}
+.v5-exp-summary {
+  margin: 0;
+}
+.v5-exp-details {
+  margin: 0;
+  padding: 20px 0 0 22.5px;
+  border-top: 1px solid var(--grey-300);
+  list-style: disc;
+}
+
+/* Fun page: three columns of tiles. */
+.v5-fun {
+  width: min(1400px, calc(100% - 40px));
+  margin: 200px auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 20px;
+  align-items: start;
+}
+.v5-fun-col {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.v5-fun-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.v5-fun-img {
+  display: block;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--grey-bg);
+}
+.v5-fun-img-tall {
+  aspect-ratio: 453 / 480;
+}
+.v5-fun-img-short {
+  aspect-ratio: 453 / 340;
+}
+.v5-fun-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.v5-fun-tile:hover .v5-fun-img img {
+  transform: scale(1.02);
+}
+
+@supports (corner-shape: squircle) {
+  .v5-exp,
+  .v5-fun-img {
+    corner-shape: squircle;
+    border-radius: 13px;
+  }
+}
+
+@media (max-width: 760px) {
+  .v5-logos {
+    margin-top: 80px;
+  }
+  .v5-experience {
+    margin-top: 40px;
+  }
+  .v5-exp {
+    grid-template-columns: 1fr;
+    row-gap: 16px;
+    padding-bottom: 20px;
+    min-height: 0;
+  }
+  .v5-fun {
+    margin-top: 60px;
+    grid-template-columns: 1fr;
+    row-gap: 32px;
+  }
 }

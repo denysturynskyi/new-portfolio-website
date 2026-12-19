@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { HoverIcon } from './hover-icon';
-import { filters, home, works, type WorkCategory } from './v5-content';
+import { filters, home, works, type Experience, type FunTile, type WorkCategory } from './v5-content';
 import { portfolio } from './content';
 
 /* Top-of-page progressive blur, as on ponder.dk: eight masked backdrop-blur layers. */
@@ -16,41 +16,26 @@ export function ScrollEdge() {
 }
 
 const NAV = [
-  { label: 'Work', target: 'work' },
-  { label: 'About', target: 'about' },
-  { label: 'Fun', target: '' },
-];
+  { id: 'work', label: 'Work', href: '/#work' },
+  { id: 'about', label: 'About', href: '/about' },
+  { id: 'fun', label: 'Fun', href: '/fun' },
+] as const;
 
-export function HeaderNav() {
-  const [active, setActive] = useState('work');
-  useEffect(() => {
-    const update = () => {
-      const about = document.getElementById('about');
-      if (!about) return;
-      setActive(about.getBoundingClientRect().top < window.innerHeight * 0.6 ? 'about' : 'work');
-    };
-    update();
-    window.addEventListener('scroll', update, { passive: true });
-    return () => window.removeEventListener('scroll', update);
-  }, []);
+export type NavId = (typeof NAV)[number]['id'];
+
+export function HeaderNav({ current }: { current: NavId }) {
   return (
     <nav className="v5-nav" aria-label="Main">
-      {NAV.map((item) =>
-        item.target ? (
-          <a
-            key={item.label}
-            className="v5-nav-item"
-            href={`#${item.target}`}
-            aria-current={active === item.target ? 'true' : undefined}
-          >
-            {item.label}
-          </a>
-        ) : (
-          <span key={item.label} className="v5-nav-item" aria-disabled="true" title="Soon">
-            {item.label}
-          </span>
-        ),
-      )}
+      {NAV.map((item) => (
+        <a
+          key={item.id}
+          className="v5-nav-item"
+          href={current === 'work' && item.id === 'work' ? '#work' : item.href}
+          aria-current={current === item.id ? 'page' : undefined}
+        >
+          {item.label}
+        </a>
+      ))}
     </nav>
   );
 }
@@ -136,9 +121,9 @@ export function ContactButton() {
   );
 }
 
-export function ScrollDownButton() {
+export function ScrollDownButton({ target = 'showreel', label = 'Scroll to showreel' }: { target?: string; label?: string }) {
   return (
-    <a className="v5-arrow-button" href="#showreel" aria-label="Scroll to showreel">
+    <a className="v5-arrow-button" href={`#${target}`} aria-label={label}>
       <HoverIcon name="arrow-down" trigger=".v5-arrow-button" className="v5-arrow-icon" />
     </a>
   );
@@ -452,4 +437,76 @@ export function PencilTrail() {
   }, []);
 
   return <canvas ref={canvas} className="v5-trail" aria-hidden="true" />;
+}
+
+/* About: one experience row. "More" opens the extra points, if the row has any. */
+export function ExperienceRow({ item }: { item: Experience }) {
+  const [open, setOpen] = useState(false);
+  const panelId = `exp-${item.id}-more`;
+  const hasMore = Boolean(item.details?.length);
+  return (
+    <li className="v5-exp" data-open={open ? '' : undefined}>
+      <div className="v5-exp-head">
+        <img className="v5-exp-logo" src={item.logo} alt="" width={48} height={48} />
+        <div className="v5-exp-name">
+          <h3 className="v5-exp-title">{item.title}</h3>
+          <p className="v5-exp-years">{item.years}</p>
+        </div>
+      </div>
+      <div className="v5-exp-body">
+        <p className="v5-exp-summary">{item.summary}</p>
+        {hasMore && open && (
+          <ul className="v5-exp-details" id={panelId}>
+            {item.details!.map((d) => (
+              <li key={d}>{d}</li>
+            ))}
+          </ul>
+        )}
+        {hasMore && (
+          <button
+            type="button"
+            className="v5-small-button"
+            aria-expanded={open}
+            aria-controls={panelId}
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? 'Less' : 'More'}
+            <span className="v5-arrow-xs" aria-hidden="true">
+              {open ? (
+                <HoverIcon key="less" name="chevrons-down-up" trigger=".v5-small-button" className="v5-xs-icon" />
+              ) : (
+                <HoverIcon key="more" name="chevrons-up-down" trigger=".v5-small-button" className="v5-xs-icon" />
+              )}
+            </span>
+          </button>
+        )}
+      </div>
+    </li>
+  );
+}
+
+/* Fun: a tile with its label. Linked tiles get the animated forward arrow. */
+export function FunTileCard({ tile }: { tile: FunTile }) {
+  const body = (
+    <>
+      <span className={`v5-fun-img v5-fun-img-${tile.size}`}>
+        <img src={tile.image} alt="" loading="lazy" />
+      </span>
+      <span className="v5-small-button">
+        {tile.label}
+        {tile.href && (
+          <span className="v5-arrow-xs" aria-hidden="true">
+            <HoverIcon name="forward" trigger=".v5-fun-tile" className="v5-xs-icon" />
+          </span>
+        )}
+      </span>
+    </>
+  );
+  return tile.href ? (
+    <a className="v5-fun-tile" href={tile.href} target="_blank" rel="noopener noreferrer">
+      {body}
+    </a>
+  ) : (
+    <div className="v5-fun-tile">{body}</div>
+  );
 }

@@ -53,3 +53,114 @@ export const home = {
   ],
   footer: 'Denys Turynskyi. Designer',
 };
+
+// About page (Figma "About" 934:608). Text as in Figma.
+export type Experience = {
+  id: string;
+  title: string;
+  years: string;
+  logo: string;
+  summary: string;
+  /** Extra points shown after "More". Empty: the More button is hidden. */
+  details?: string[];
+};
+
+export const about = {
+  title: 'Mostly I design',
+  subtitle: 'Career in few lines',
+  logos: {
+    src: '/assets/v5/about-logos.svg',
+    alt: 'Raiffeisen Bank, Viber, Lexus, Subaru, RetireUS',
+  },
+  experience: [
+    {
+      id: 'genfeed',
+      title: 'Product Designer at genFEED',
+      years: '2026 - 2026',
+      logo: '/assets/v5/exp-genfeed.png',
+      summary:
+        'Sole product designer at an early-stage platform for AI video creators, working directly with the founder. I lead the design process, from research and the web redesign to the design system, a partner integration, and the first mobile app.',
+    },
+    // Afternow: title and years still to be confirmed by Denys.
+    {
+      id: 'afternow',
+      title: 'Senior UI Designer at Afternow',
+      years: '2026 - 2026',
+      logo: '/assets/v5/exp-afternow.png',
+      summary:
+        'Joined Afternow for two months to take a client website from first concept to approved design. I shaped the concept, designed about 20 pages, built the design system, and made product visuals and an animation storyboard.',
+    },
+    {
+      id: 'qream',
+      title: 'Product Designer at Qream',
+      years: '2020 - 2026',
+      logo: '/assets/v5/exp-qream.png',
+      summary:
+        'Worked across fintech, banking, healthcare, B2B SaaS, AI, and crypto/Web3 products. I handled end-to-end design, from UX flows and complex dashboards to high-fidelity UI, design systems, and developer handoff.',
+      details: [
+        'Led product design for Raiffeisen Bank’s international mobile banking platform, improving complex financial workflows and contributing to 158,000 logins in Ukraine and 51,000 logins in Romania.',
+        'Contributed to the redesign of Viber for Business, improving usability, consistency, user interaction, and conversion. The website averaged 53,436 monthly visits, 31,405 unique visitors, 56.9% organic traffic, and +7.64% referral traffic across a 3-month period.',
+        'Owned UX/UI design for Retire.US over 4 years, building the SaaS platform, website, and design system from scratch. Improved onboarding and user flows, contributing to +22% MoM traffic growth and supporting engagement for a mobile-dominant audience (76%+ mobile traffic).',
+        'Led redesign of GMKA (Med & Ed Tech platform), transforming it into a scalable knowledge hub for healthcare professionals. Restructured content architecture, contributing to +268% traffic growth (from 60K to 224K users), 300K+ annual clicks, and 14.3M impressions in Google Search.',
+        'Owned product redesign for Active Lens, a desktop AI meeting assistant, simplifying navigation, restructuring core UX flows, creating a scalable design system, and integrating real-time AI features such as voice commands, participant insights, entity detection, and action suggestions.',
+        'Designed data-heavy dashboards and visualization flows for the American Central Bank, improving data clarity and supporting faster, more informed decision-making for enterprise users.',
+        'Worked across fintech, crypto, AI, and healthtech products, delivering UX/UI solutions for web and mobile platforms including DoxDom, Cryptobiz, CryptoToGo, Elleven and GoodMorningApp.',
+        'Partnered with cross-functional teams to define product features, align user needs, business goals, and technical constraints, and support product launches across multiple regions. Collaborated with international stakeholders, presented design decisions, and contributed to product strategy, roadmap discussions, and scalable design solutions.',
+      ],
+    },
+    {
+      id: 'vintage',
+      title: 'UX/UI Designer at Vintage',
+      years: '2018 - 2020',
+      logo: '/assets/v5/exp-vintage.png',
+      summary:
+        'Worked on corporate and e-commerce projects for large clients, including Subaru, Toyota and Lexus dealers. Focused on UX/UI, complex product structures, and responsive design.',
+    },
+    {
+      id: 'web-mosaica',
+      title: 'UX/UI Designer at Web-Mosaica',
+      years: '2017 - 2018',
+      logo: '/assets/v5/exp-web-mosaica.png',
+      summary:
+        'Designed responsive SaaS platforms and corporate websites, focusing on usability, information architecture, and conversion.',
+    },
+  ] satisfies Experience[],
+  note: {
+    title: 'What else...',
+    subtitle: 'Short note',
+    text: [
+      'I moved from Ukraine to Rijeka, and I still haven’t decided whether the sea view helps me focus or is the main reason my tasks take longer than planned.',
+      'I have been designing for nine years, and I still zoom in to 400% just to make sure that one pixel is really where I left it.',
+    ],
+  },
+};
+
+// Fun page (Figma "Fun" 934:1456). Each column is a list of tiles, top to bottom.
+export type FunTile = {
+  id: string;
+  label: string;
+  image: string;
+  /** 'tall' = 480px, 'short' = 340px in the 1440 design. */
+  size: 'tall' | 'short';
+  href?: string;
+};
+
+export const fun = {
+  title: 'Just hanging around',
+  subtitle: 'When there’s nothing to do',
+  columns: [
+    [
+      { id: 'fairo', label: 'Instagram - Fairo App', image: '/assets/v5/fun-fairo.webp', size: 'tall', href: portfolio.instagram },
+      { id: 'neuro-core-1', label: 'Dribbble - Neuro Core', image: '/assets/v5/fun-neuro-core-1.webp', size: 'short', href: portfolio.dribbble },
+    ],
+    [
+      { id: 'neuro-core-2', label: 'Dribbble - Neuro Core', image: '/assets/v5/fun-neuro-core-1.webp', size: 'short', href: portfolio.dribbble },
+      { id: 'neuro-core-3', label: 'Dribbble - Neuro Core', image: '/assets/v5/fun-neuro-core-2.webp', size: 'short', href: portfolio.dribbble },
+    ],
+    [
+      { id: 'neuro-core-4', label: 'Dribbble - Neuro Core', image: '/assets/v5/fun-neuro-core-2.webp', size: 'short', href: portfolio.dribbble },
+      { id: 'work-process', label: 'Picture - Work process', image: '/assets/v5/fun-work-process.webp', size: 'tall' },
+    ],
+  ] satisfies FunTile[][],
+  note: about.note,
+};

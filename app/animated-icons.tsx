@@ -399,6 +399,40 @@ export const ArrowDownBungeeIcon = forwardRef<SVGSVGElement, SVGProps<SVGSVGElem
   },
 );
 
+/** Gentleface "forward" animated (forward-relay), MIT. Rest 0 s; plays 0.2–1.9 s. */
+export const FORWARD_TIMES = [0.2, 1.9] as const;
+
+const RELAY_TIMES = '0;0.104;0.25;0.254;0.3;0.321;0.342;0.363;0.383;0.404;0.425;0.446;0.467;0.488;0.508;0.529;0.55;0.571;0.592;0.613;0.624;0.633;0.654;0.675;0.75;1';
+const RELAY_SPLINES = '0 0 1 1;.6 0 .9 .4;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;.37 0 .63 1;0 0 1 1';
+
+export const ForwardRelayIcon = forwardRef<SVGSVGElement, SVGProps<SVGSVGElement>>(
+  function ForwardRelayIcon(props, ref) {
+    return (
+      <svg ref={ref} {...svgBase} {...props}>
+        <path d="M2.5 12.5L2.5 9.5C2.5 7.291 4.291 5.5 6.5 5.5L12.5 5.5L13.3 5.5" strokeDasharray="15.294 99">
+          <animate attributeName="stroke-dasharray" dur="2.4s" repeatCount="indefinite" keyTimes={RELAY_TIMES} values="15.284 99;15.284 99;0 99;0 99;0 99;.143 99;.552 99;1.191 99;2.03 99;3.034 99;4.17 99;5.405 99;6.707 99;8.042 99;9.377 99;10.679 99;11.914 99;13.05 99;14.054 99;14.893 99;15.284 99;15.532 99;15.941 99;16.084 99;15.284 99;15.284 99" calcMode="spline" keySplines={RELAY_SPLINES} />
+          <animate attributeName="stroke-dashoffset" dur="2.4s" repeatCount="indefinite" keyTimes={RELAY_TIMES} values="0;0;-15.284;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0" calcMode="spline" keySplines={RELAY_SPLINES} />
+          <animate attributeName="visibility" calcMode="discrete" dur="2.4s" repeatCount="indefinite" keyTimes="0;0.25;0.3" values="visible;hidden;visible" />
+        </path>
+        <g>
+          <animate attributeName="visibility" calcMode="discrete" dur="2.4s" repeatCount="indefinite" keyTimes="0;0.25;0.313" values="visible;hidden;visible" />
+          <g>
+            <animateTransform attributeName="transform" type="translate" dur="2.4s" repeatCount="indefinite" keyTimes="0;0.3;0.624;0.633;0.654;0.675;0.75;1" values="0 0;0 0;0 0;.248 0;.657 0;.8 0;0 0;0 0" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;.37 0 .63 1;0 0 1 1" />
+            <g transform="translate(12.5 5.5)">
+              <g>
+                <animateMotion path="M-10 7L-10 4C-10 1.791 -8.209 0 -6 0L0 0" dur="2.4s" repeatCount="indefinite" keyTimes="0;0.25;0.254;0.3;0.321;0.342;0.363;0.383;0.404;0.425;0.446;0.467;0.488;0.508;0.529;0.55;0.571;0.592;0.613;0.624;0.633;0.654;0.675;1" keyPoints="1;1;0;0;0.009383;0.036089;0.077951;0.132806;0.198487;0.272829;0.353668;0.438837;0.526171;0.613505;0.698674;0.779513;0.853855;0.919536;0.974391;1;1;1;1;1" calcMode="linear" rotate="auto" />
+                <path d="M-3 -3L0 0L-3 3">
+                  <animate attributeName="d" dur="2.4s" repeatCount="indefinite" keyTimes="0;0.175;0.25;0.3;0.404;0.557;0.675;1" values="M-3 -3L0 0L-3 3;M-3 -3L0 0L-3 3;M-.01 -.01L0 0L-.01 .01;M-.01 -.01L0 0L-.01 .01;M-1.6 -1.6L0 0L-1.6 1.6;M-2.2 -2.2L0 0L-2.2 2.2;M-3 -3L0 0L-3 3;M-3 -3L0 0L-3 3" calcMode="spline" keySplines="0 0 1 1;.6 0 .9 .4;0 0 1 1;0 0 1 1;0 0 1 1;.15 .75 .25 1;0 0 1 1" />
+                </path>
+              </g>
+            </g>
+          </g>
+        </g>
+      </svg>
+    );
+  },
+);
+
 export function restAt(svg: SVGSVGElement | null, time: number) {
   if (!svg) return;
   const timer = timers.get(svg);

@@ -9,6 +9,8 @@ import {
   CHEVRONS_UP_DOWN_TIMES,
   ChevronsDownUpClapIcon,
   ChevronsUpDownPushIcon,
+  FORWARD_TIMES,
+  ForwardRelayIcon,
   MAIL_TIMES,
   MailReceiveIcon,
   playRange,
@@ -21,6 +23,7 @@ const ICONS = {
   'chevrons-down-up': [ChevronsDownUpClapIcon, CHEVRONS_DOWN_UP_TIMES],
   'chevrons-up-down': [ChevronsUpDownPushIcon, CHEVRONS_UP_DOWN_TIMES],
   'arrow-down': [ArrowDownBungeeIcon, ARROW_DOWN_TIMES],
+  forward: [ForwardRelayIcon, FORWARD_TIMES],
 } as const;
 
 /** An animated icon that plays once when its closest `trigger` ancestor is hovered or focused. */
