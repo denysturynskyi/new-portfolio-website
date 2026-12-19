@@ -16,7 +16,7 @@ export function ScrollEdge() {
 }
 
 const NAV = [
-  { id: 'work', label: 'Work', href: '/#work' },
+  { id: 'work', label: 'Work', href: '/' },
   { id: 'about', label: 'About', href: '/about' },
   { id: 'fun', label: 'Fun', href: '/fun' },
 ] as const;
@@ -30,7 +30,7 @@ export function HeaderNav({ current }: { current: NavId }) {
         <a
           key={item.id}
           className="v5-nav-item"
-          href={current === 'work' && item.id === 'work' ? '#work' : item.href}
+          href={current === 'work' && item.id === 'work' ? '#top' : item.href}
           aria-current={current === item.id ? 'page' : undefined}
         >
           {item.label}
