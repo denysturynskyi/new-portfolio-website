@@ -338,3 +338,96 @@ export function WorkGrid() {
     </>
   );
 }
+
+/* Static grain overlay. */
+export function Grain() {
+  return <div className="v5-grain" aria-hidden="true" />;
+}
+
+/* A thin, light-grey, ragged pencil line follows the cursor and fades out over a few seconds. */
+const TRAIL_LIFE = 2600; // ms
+/** x, y in page coordinates; j holds fixed random offsets. */
+type TrailPoint = { x: number; y: number; t: number; j: number[] };
+
+export function PencilTrail() {
+  const canvas = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const cv = canvas.current;
+    if (!cv) return;
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!fine.matches || reduce.matches) return;
+    const ctx = cv.getContext('2d');
+    if (!ctx) return;
+
+    const points: TrailPoint[] = [];
+    let raf = 0;
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = Math.round(window.innerWidth * dpr);
+      cv.height = Math.round(window.innerHeight * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+
+    // Fixed random offsets per point, so the graphite texture doesn't flicker between frames.
+    const jitter = () => Array.from({ length: 6 }, () => Math.random() - 0.5);
+
+    const draw = () => {
+      const now = performance.now();
+      while (points.length && now - points[0].t > TRAIL_LIFE) points.shift();
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      ctx.lineCap = 'round';
+      const sy = window.scrollY;
+      for (let i = 1; i < points.length; i++) {
+        const a = points[i - 1];
+        const b = points[i];
+        const life = 1 - (now - b.t) / TRAIL_LIFE;
+        if (life <= 0) continue;
+        // Gaps: some segments skip, like graphite catching on paper.
+        if (b.j[5] > 0.42) continue;
+        // Three faint passes with small offsets give a broken, uneven pencil stroke.
+        for (let k = 0; k < 3; k++) {
+          const o = b.j[k] * 1.4;
+          const alpha = life * (0.32 + b.j[(k + 3) % 6] * 0.3);
+          if (alpha <= 0.02) continue;
+          ctx.strokeStyle = `rgba(150, 150, 150, ${alpha.toFixed(3)})`;
+          ctx.lineWidth = 0.6 + Math.abs(b.j[(k + 1) % 6]) * 0.7;
+          ctx.beginPath();
+          ctx.moveTo(a.x + a.j[k] * 1.4, a.y - sy + a.j[(k + 2) % 6] * 1.4);
+          ctx.lineTo(b.x + o, b.y - sy + b.j[(k + 2) % 6] * 1.4);
+          ctx.stroke();
+        }
+      }
+      raf = points.length ? requestAnimationFrame(draw) : 0;
+    };
+
+    const move = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return;
+      const x = e.clientX;
+      const y = e.clientY + window.scrollY;
+      const last = points[points.length - 1];
+      if (last && Math.hypot(x - last.x, y - last.y) < 3) return;
+      points.push({ x, y, t: performance.now(), j: jitter() });
+      if (points.length > 600) points.shift();
+      if (!raf) raf = requestAnimationFrame(draw);
+    };
+    // Points are stored in page coordinates, so the line stays on the content while scrolling.
+    const scroll = () => {
+      if (points.length && !raf) raf = requestAnimationFrame(draw);
+    };
+
+    window.addEventListener('pointermove', move, { passive: true });
+    window.addEventListener('scroll', scroll, { passive: true });
+    window.addEventListener('resize', resize);
+    return () => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('scroll', scroll);
+      window.removeEventListener('resize', resize);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  return <canvas ref={canvas} className="v5-trail" aria-hidden="true" />;
+}

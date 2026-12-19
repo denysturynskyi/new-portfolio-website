@@ -2,6 +2,8 @@ import './v5.css';
 import { home } from './v5-content';
 import {
   ContactButton,
+  Grain,
+  PencilTrail,
   HeaderNav,
   ScrollDownButton,
   ScrollEdge,
@@ -22,6 +24,8 @@ export default function Home() {
   return (
     <div className="v5">
       <ScrollEdge />
+      <PencilTrail />
+      <Grain />
       <header className="v5-header">
         <a className="v5-logo" href="#top">{home.name}</a>
         <HeaderNav />
