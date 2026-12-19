@@ -4,7 +4,7 @@ import { HoverIcon } from './hover-icon';
 import { filters, home, works, type WorkCategory } from './v5-content';
 import { portfolio } from './content';
 
-/* Top-of-page blur on scroll: three masked backdrop-blur layers plus a white wash. */
+/* Top-of-page blur on scroll: three masked backdrop-blur layers. */
 export function ScrollEdge() {
   const [visible, setVisible] = useState(false);
   useEffect(() => {
@@ -18,7 +18,6 @@ export function ScrollEdge() {
       <span className="v5-edge-blur v5-edge-blur-1" />
       <span className="v5-edge-blur v5-edge-blur-2" />
       <span className="v5-edge-blur v5-edge-blur-3" />
-      <span className="v5-edge-wash" />
     </div>
   );
 }
