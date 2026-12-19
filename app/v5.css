@@ -106,20 +106,20 @@ body:has(.v5) {
   background-color: color-mix(in srgb, #fff 4%, transparent);
 }
 .v5-edge-blur-1 {
-  backdrop-filter: blur(2px);
   -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
   mask-image: linear-gradient(to top, transparent 0%, #000 25%, #000 50%, transparent 75%);
   -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 25%, #000 50%, transparent 75%);
 }
 .v5-edge-blur-2 {
-  backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   mask-image: linear-gradient(to top, transparent 25%, #000 50%, #000 75%, transparent 100%);
   -webkit-mask-image: linear-gradient(to top, transparent 25%, #000 50%, #000 75%, transparent 100%);
 }
 .v5-edge-blur-3 {
-  backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
   mask-image: linear-gradient(to top, transparent 50%, #000 75%, #000 100%, transparent 125%);
   -webkit-mask-image: linear-gradient(to top, transparent 50%, #000 75%, #000 100%, transparent 125%);
 }
@@ -383,8 +383,8 @@ a.v5-nav-item:hover {
   align-items: center;
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   color: #fff;
   font-size: 14px;
   line-height: 20px;
