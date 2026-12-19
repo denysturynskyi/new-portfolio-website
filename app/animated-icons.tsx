@@ -2,6 +2,7 @@
 // sun-moon: https://gentleface.com/icons/sun · reply-cast: https://gentleface.com/icons/reply
 // arrow-up-right-climb: https://gentleface.com/icons/arrow-up-right · mail-receive: https://gentleface.com/icons/mail
 // chevrons-down-up-clap: https://gentleface.com/icons/chevrons-down-up
+// chevrons-up-down-push: https://gentleface.com/icons/chevrons-up-down · arrow-down-bungee: https://gentleface.com/icons/arrow-down
 import { forwardRef, useId, type SVGProps } from 'react';
 
 const SPLINE_RAYS = '0 0 1 1;.6 0 .9 .4;0 0 1 1;.15 .75 .25 1;0 0 1 1';
@@ -326,6 +327,77 @@ const timers = new WeakMap<SVGSVGElement, number>();
 function reducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
+
+/** Rest 0 s; push plays 0.25–1.3 s. */
+export const CHEVRONS_UP_DOWN_TIMES = [0.25, 1.3] as const;
+
+export const ChevronsUpDownPushIcon = forwardRef<SVGSVGElement, SVGProps<SVGSVGElement>>(
+  function ChevronsUpDownPushIcon(props, ref) {
+    return (
+      <svg ref={ref} {...svgBase} {...props}>
+        <path d="M4.5 5.5L7.5 2.5L10.5 5.5">
+          <animate
+            attributeName="d"
+            dur="2.4s"
+            repeatCount="indefinite"
+            keyTimes={CLAP_TIMES}
+            values="M4.5 5.5L7.5 2.5L10.5 5.5;M4.5 5.5L7.5 2.5L10.5 5.5;M4.5 6.2L7.5 3.2L10.5 6.2;M4.5 4.5L7.5 1.5L10.5 4.5;M4.5 4.5L7.5 1.5L10.5 4.5;M4.5 5.9L7.5 2.9L10.5 5.9;M4.5 5.5L7.5 2.5L10.5 5.5;M4.5 5.5L7.5 2.5L10.5 5.5"
+            calcMode="spline"
+            keySplines={CLAP_SPLINES}
+          />
+        </path>
+        <path d="M4.5 9.5L7.5 12.5L10.5 9.5">
+          <animate
+            attributeName="d"
+            dur="2.4s"
+            repeatCount="indefinite"
+            keyTimes={CLAP_TIMES}
+            values="M4.5 9.5L7.5 12.5L10.5 9.5;M4.5 9.5L7.5 12.5L10.5 9.5;M4.5 8.8L7.5 11.8L10.5 8.8;M4.5 10.5L7.5 13.5L10.5 10.5;M4.5 10.5L7.5 13.5L10.5 10.5;M4.5 9.1L7.5 12.1L10.5 9.1;M4.5 9.5L7.5 12.5L10.5 9.5;M4.5 9.5L7.5 12.5L10.5 9.5"
+            calcMode="spline"
+            keySplines={CLAP_SPLINES}
+          />
+        </path>
+      </svg>
+    );
+  },
+);
+
+/** Rest 0 s; bungee plays 0.25–1.6 s. */
+export const ARROW_DOWN_TIMES = [0.25, 1.6] as const;
+
+const BUNGEE_TIMES = '0;0.104;0.175;0.308;0.313;0.55;0.625;1';
+const BUNGEE_SPLINES = '0 0 1 1;.37 0 .63 1;.6 0 .9 .4;0 0 1 1;.15 .75 .25 1;.37 0 .63 1;0 0 1 1';
+
+export const ArrowDownBungeeIcon = forwardRef<SVGSVGElement, SVGProps<SVGSVGElement>>(
+  function ArrowDownBungeeIcon(props, ref) {
+    return (
+      <svg ref={ref} {...svgBase} {...props}>
+        <path d="M7.5 2.5L7.5 12.5">
+          <animate
+            attributeName="d"
+            dur="2.4s"
+            repeatCount="indefinite"
+            keyTimes={BUNGEE_TIMES}
+            values="M7.5 2.5L7.5 12.5;M7.5 2.5L7.5 12.5;M7.5 2.5L7.5 11.8;M7.5 17.01L7.5 21.01;M7.5 -14.01L7.5 -5.01;M7.5 2.5L7.5 13.3;M7.5 2.5L7.5 12.5;M7.5 2.5L7.5 12.5"
+            calcMode="spline"
+            keySplines={BUNGEE_SPLINES}
+          />
+        </path>
+        <path d="M11.5 8.5L7.5 12.5L3.5 8.5">
+          <animate
+            attributeName="d"
+            dur="2.4s"
+            repeatCount="indefinite"
+            keyTimes={BUNGEE_TIMES}
+            values="M11.5 8.5L7.5 12.5L3.5 8.5;M11.5 8.5L7.5 12.5L3.5 8.5;M11.5 7.8L7.5 11.8L3.5 7.8;M11.5 17.01L7.5 21.01L3.5 17.01;M11.5 -9.01L7.5 -5.01L3.5 -9.01;M11.5 9.3L7.5 13.3L3.5 9.3;M11.5 8.5L7.5 12.5L3.5 8.5;M11.5 8.5L7.5 12.5L3.5 8.5"
+            calcMode="spline"
+            keySplines={BUNGEE_SPLINES}
+          />
+        </path>
+      </svg>
+    );
+  },
+);
 
 export function restAt(svg: SVGSVGElement | null, time: number) {
   if (!svg) return;
