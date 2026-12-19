@@ -4,7 +4,7 @@ import { HoverIcon } from './hover-icon';
 import { filters, home, works, type WorkCategory } from './v5-content';
 import { portfolio } from './content';
 
-/* Top-of-page blur on scroll: three masked backdrop-blur layers. */
+/* Top-of-page progressive blur on scroll: six masked backdrop-blur layers. */
 export function ScrollEdge() {
   const [visible, setVisible] = useState(false);
   useEffect(() => {
@@ -15,9 +15,9 @@ export function ScrollEdge() {
   }, []);
   return (
     <div className="v5-edge" data-visible={visible} aria-hidden="true">
-      <span className="v5-edge-blur v5-edge-blur-1" />
-      <span className="v5-edge-blur v5-edge-blur-2" />
-      <span className="v5-edge-blur v5-edge-blur-3" />
+      {[1, 2, 3, 4, 5, 6].map((n) => (
+        <span key={n} className={`v5-edge-blur-${n}`} />
+      ))}
     </div>
   );
 }
@@ -295,7 +295,7 @@ function ShowreelPlayer({ onClose }: { onClose: () => void }) {
         playsInline
         onClick={(e) => e.stopPropagation()}
       />
-      <button ref={close} type="button" className="v5-player-close" onClick={onClose}>
+      <button ref={close} type="button" className="v5-player-close v5-button-grey" onClick={onClose}>
         Close
       </button>
     </div>
