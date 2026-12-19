@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V5 portfolio prototypes</title>
+<meta name="claude:search" content="Four rough interactive prototypes for a dark product-designer portfolio homepage. Switch between ideas with tabs: gravity filter, names filled with footage, radio tuner through static, and a darkroom where work develops. Dark, cinematic, experimental concept sketches.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&family=Instrument+Serif:ital@0;1&family=Anton&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#070707;--ink:#EDEBE6;--mut:#8E8B85;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.bar{position:fixed;z-index:50;left:0;right:0;top:0;display:flex;gap:8px;align-items:center;padding:12px 16px;flex-wrap:wrap}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);backdrop-filter:blur(14px);flex-wrap:wrap}
+.tabs button{padding:8px 14px;border-radius:999px;color:#bdbab3;font-size:14px;min-height:36px}
+.tabs button.on{background:rgba(255,255,255,.14);color:#fff}
+.tabs button:focus-visible,.chips button:focus-visible{outline:2px solid #F3E6C8;outline-offset:2px}
+.info{margin-left:auto;padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:14px;min-height:36px;background:rgba(0,0,0,.4)}
+.note{position:fixed;z-index:40;right:16px;top:64px;width:min(360px,calc(100% - 32px));padding:18px 20px;border-radius:16px;background:rgba(10,10,10,.82);border:1px solid var(--line);backdrop-filter:blur(16px);font-size:14px;color:#cfccc5}
+.note h2{font:400 30px/1.05 "Instrument Serif",serif;color:#fff;margin-bottom:8px}
+.note b{display:block;margin-top:10px;color:var(--mut);font-weight:500;font-size:12px}
+.note .mem{font:italic 20px/1.2 "Instrument Serif",serif;color:#F3E6C8}
+.note.hide{display:none}
+.view{position:fixed;inset:0;display:none}.view.on{display:block}
+.chips{position:fixed;z-index:30;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line);backdrop-filter:blur(14px)}
+.chips button{padding:9px 16px;border-radius:999px;font-size:14px;color:#c9c6bf;min-height:40px}
+.chips button.on{background:rgba(255,255,255,.16);color:#fff}
+.me{position:fixed;z-index:30;left:20px;bottom:26px;font-size:13px;color:var(--mut)}.me b{display:block;color:var(--ink);font-weight:500}
+.ph{font:12px "Geist Mono",monospace;color:var(--mut)}
+/* 1 gravity */
+#g canvas{position:absolute;inset:0}
+#g .core{position:absolute;left:50%;top:50%;width:300px;height:190px;margin:-95px 0 0 -150px;border-radius:18px;overflow:hidden;box-shadow:0 0 120px rgba(243,230,200,.18);border:1px solid var(--line)}
+.reel{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@keyframes kb{from{transform:scale(1.05)}to{transform:scale(1.25) translate(-4%,2%)}}
+.core span{position:absolute;left:10px;bottom:8px;font:12px "Geist Mono";background:rgba(0,0,0,.55);padding:3px 8px;border-radius:99px}
+.body{position:absolute;width:170px;border-radius:12px;overflow:hidden;background:#111;border:1px solid var(--line);cursor:grab;user-select:none;touch-action:none;will-change:transform}
+.body i{display:block;height:100px;background-size:cover;background-position:center}
+.body p{padding:7px 10px;font-size:13px}.body p span{display:block;color:var(--mut);font-size:11px}
+.body.fake{opacity:.55}
+/* 2 footage type */
+#t{overflow-y:auto;padding:90px 20px 120px}
+#t .list{max-width:1400px;margin:0 auto}
+.nm{display:flex;align-items:baseline;gap:18px;border-top:1px solid var(--line);padding:6px 0;cursor:pointer;transition:opacity .3s}
+.nm h3{font:400 clamp(56px,11vw,170px)/.9 Anton,Impact,sans-serif;text-transform:uppercase;color:#1c1c1c;background-size:cover;background-position:center;-webkit-background-clip:text;background-clip:text;transition:color .25s;letter-spacing:-.01em}
+.nm:hover h3,.nm.play h3{color:transparent;animation:pan 8s linear infinite alternate}
+@keyframes pan{from{background-position:0% 40%}to{background-position:100% 60%}}
+.nm em{font:italic 22px "Instrument Serif";color:var(--mut);margin-left:auto;white-space:nowrap}
+.nm.dim{opacity:.12}
+.vw{position:relative;overflow:hidden;display:inline-block}.vw video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(2.2)}.vw h3{position:relative;background:#070707;color:#fff!important;mix-blend-mode:multiply;font-size:clamp(80px,14vw,230px)!important;padding:0 .05em;-webkit-background-clip:border-box!important;background-clip:border-box!important;animation:none!important}
+.nm.fake h3{color:#121212}
+/* 3 tuner */
+#r canvas{position:absolute;inset:0;width:100%;height:100%}
+.scope{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:min(760px,90vw);aspect-ratio:16/10;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#000}
+.scope .img{position:absolute;inset:0;background-size:cover;background-position:center}
+.scope canvas{position:absolute;inset:0;mix-blend-mode:screen}
+.read{position:absolute;left:16px;top:14px;font:13px "Geist Mono";color:#7CF3C0;z-index:3;text-shadow:0 0 8px #7CF3C0}
+.dial{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);width:min(900px,92vw);height:74px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(#0d0d0d,#060606);overflow:hidden;cursor:ew-resize;touch-action:none}
+.ticks{position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 1px,transparent 1px 12px);mask:linear-gradient(transparent 55%,#000 55%)}
+.st{position:absolute;top:8px;font:11px "Geist Mono";color:var(--mut);transform:translateX(-50%);white-space:nowrap}
+.st.band{color:#F3E6C8}
+.needle{position:absolute;top:0;bottom:0;width:2px;background:#ff4a2b;box-shadow:0 0 12px #ff4a2b}
+/* 4 darkroom */
+#d{background:radial-gradient(1200px 700px at 50% 0%,rgba(150,10,0,.28),transparent 70%),#050202;overflow-y:auto;padding:84px 20px 120px}
+.film{position:relative;max-width:1300px;margin:0 auto 34px;aspect-ratio:21/6;overflow:hidden;border-radius:6px;border-block:14px dashed #1a0808;background:#110606}.film video{width:100%;height:100%;object-fit:cover;filter:sepia(1) hue-rotate(-40deg) saturate(2.4) brightness(.75)}.film:hover video{filter:none;transition:filter 2s}.film span{position:absolute;left:12px;bottom:10px;font:12px 'Geist Mono';color:#c96a5a}
+.strip{display:flex;gap:6px;overflow:hidden;padding:10px 0;border-block:10px solid #110606;background:#110606;margin:0 -20px 28px}
+.strip div{flex:none;width:180px;height:110px;background-size:cover;background-position:center;filter:sepia(1) hue-rotate(-40deg) saturate(3) brightness(.6);animation:run 30s linear infinite}
+@keyframes run{to{transform:translateX(-1116px)}}
+.trays{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:26px;max-width:1300px;margin:0 auto}
+.print{background:#0b0505;padding:10px;border-radius:4px;cursor:pointer;box-shadow:0 20px 50px rgba(0,0,0,.6);transition:transform .3s}
+.print .img{aspect-ratio:1.5;background-size:cover;background-position:center;filter:brightness(0) sepia(1);transition:filter 2.6s ease-out}
+.print.dev .img{filter:brightness(1) sepia(0)}
+.print p{font:13px "Geist Mono";color:#c96a5a;padding:10px 2px 2px;display:flex;justify-content:space-between}
+.print.dev p{color:#EDEBE6}
+.print.fake{opacity:.45}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:700px){.note{top:auto;bottom:80px}.me{display:none}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="tabs" role="tablist">
+<button data-v="g" class="on">1 · Гравітація</button><button data-v="t">2 · Імена з відео</button><button data-v="r">3 · Тюнер</button><button data-v="d">4 · Фотолабораторія</button></div>
+<button class="info" id="info">Про ідею</button></div>
+
+<aside class="note" id="note"></aside>
+
+<section class="view on" id="g"><canvas id="gc"></canvas><div class="core"><video class="reel" src="reel.mp4" autoplay muted loop playsinline></video><span>Showreel 2026</span></div></section>
+<section class="view" id="t"><div class="list" id="tl"></div></section>
+<section class="view" id="r"><div class="scope"><video id="rv" src="reel.mp4" autoplay muted loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video><div class="img" id="ri"></div><canvas id="rn"></canvas><div class="read" id="rr"></div></div><div class="dial" id="dial"><div class="ticks"></div><div class="needle" id="nd"></div></div></section>
+<section class="view" id="d"><div class="film"><video src="reel.mp4" autoplay muted loop playsinline></video><span>Showreel 2026 · проявляється плівкою</span></div><div class="trays" id="dt"></div></section>
+
+<nav class="chips" id="chips"><button data-c="all" class="on">All</button><button data-c="product">Products</button><button data-c="web">Websites</button><button data-c="mobile">Mobile</button></nav>
+<div class="me"><b>Denys Turynskyi</b>Product Designer</div>
+
+<script>
+{
+const C=[
+ {n:'Active Lens',d:'AI meeting assistant',img:'img/active-lens.jpg',c:['product']},
+ {n:'genFEED',d:'AI creator platform',img:'img/genfeed.jpg',c:['product','web']},
+ {n:'Fairo',d:'Finance app, Raiffeisen Bank',img:'img/fairo.jpg',c:['mobile']},
+ {n:'RetireUS',d:'Fintech platform, US',img:'img/retire-us.jpg',c:['product']},
+ {n:'CryptoBiz',d:'Crypto news app',img:'img/cryptobiz.jpg',c:['product','mobile']},
+ {n:'Future case',d:'Placeholder',img:'img/f03.jpg',c:['web'],f:1},
+ {n:'Future case',d:'Placeholder',img:'img/f07.jpg',c:['web'],f:1},
+ {n:'Future case',d:'Placeholder',img:'img/f11.jpg',c:['mobile'],f:1},
+ {n:'Future case',d:'Placeholder',img:'img/f15.jpg',c:['web'],f:1},
+ {n:'Future case',d:'Placeholder',img:'img/f19.jpg',c:['mobile'],f:1},
+ {n:'Future case',d:'Placeholder',img:'img/f23.jpg',c:['product'],f:1}];
+const N={
+ g:['Гравітація','Роботи плавають у темному просторі навколо шоуріла, як предмети навколо джерела світла. Фільтр — це фізична подія: натиснув Mobile, і мобільні кейси злітаються в окреме скупчення, а решта відпливає. Кейси можна жбурляти мишкою.','«Фільтр, який фізично розсортовує роботи.»','Шоуріл у центрі. Новий кейс = ще одне тіло на орбіті. Категорії = точки тяжіння.'],
+ t:['Імена з відео','Головна — величезний покажчик назв кейсів. Наведеш — літери наповнюються кадрами з цього кейсу. Зверху твоє імʼя, наповнене шоурілом. Фільтр ховає зайві рядки.','«Назви, зроблені з самих робіт.»','Шоуріл — у літерах DENYS. Новий кейс = новий рядок. Список росте без перебудови.'],
+ r:['Тюнер','Портфоліо як приймач: тягнеш шкалу крізь шум. Біля «станції» сигнал прояснюється і крізь статику проступає кейс. Діапазони на шкалі — категорії, станція 0 — шоуріл.','«Я налаштовувався на кейс крізь шум.»','Шоуріл — частота 0.0. Новий кейс = нова станція. Фільтр = перескок у діапазон.'],
+ d:['Фотолабораторія','Червоне світло, плівка біжить згори (шоуріл). Кейси лежать як непроявлені відбитки. Наведи або тапни — робота проявляється на очах за 2–3 секунди. Повʼязано з твоїм спалахом і едіторіал-фото.','«Його роботи проявились у мене на очах.»','Шоуріл — плівка вгорі. Новий кейс = ще один відбиток. Фільтр = лотки.']};
+let view='g',cat='all';
+const $=s=>document.querySelector(s),note=$('#note');
+function setNote(){const x=N[view];note.innerHTML='<h2>'+x[0]+'</h2><p>'+x[1]+'</p><b>Точка спогаду</b><p class="mem">'+x[2]+'</p><b>Шоуріл · кейси · фільтр</b><p>'+x[3]+'</p><b>Майбутні кейси — заглушки</b><p class="ph">Категорії розставлені приблизно.</p>'}
+$('#info').onclick=()=>note.classList.toggle('hide');
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{view=b.dataset.v;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===view));setNote();if(view==='r')tuneTo(pos);});
+document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{cat=b.dataset.c;document.querySelectorAll('.chips button').forEach(x=>x.classList.toggle('on',x===b));apply();});
+const match=c=>cat==='all'||c.c.includes(cat);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* showreel stand-in: cycle images */
+let ri=0;
+
+/* 1 gravity */
+const g=$('#g'),bodies=C.map((c,i)=>{const el=document.createElement('div');el.className='body'+(c.f?' fake':'');el.innerHTML='<i style="background-image:url('+c.img+')"></i><p>'+c.n+'<span>'+c.d+'</span></p>';g.appendChild(el);const a=i/C.length*Math.PI*2;return{el,c,x:innerWidth/2+Math.cos(a)*380,y:innerHeight/2+Math.sin(a)*260,vx:0,vy:0,drag:0}});
+const wells={all:null,product:[.22,.3],web:[.78,.3],mobile:[.5,.8]};
+function target(b,i){const W=innerWidth,H=innerHeight;if(cat==='all'){const a=i/C.length*Math.PI*2+t0/9000;return[W/2+Math.cos(a)*Math.min(W*.38,460),H/2+Math.sin(a)*Math.min(H*.34,300)]}
+ if(match(b.c)){const w=wells[cat];const k=bodies.filter(x=>match(x.c)).indexOf(b);return[W*.5+(k%4-1.5)*190,H*.5+190+Math.floor(k/4)*150]}
+ const a=i*2.1;return[W/2+Math.cos(a)*W*.62,H/2+Math.sin(a)*H*.62]}
+let t0=0;
+bodies.forEach(b=>{let ox,oy,px,py;b.el.onpointerdown=e=>{b.drag=1;b.el.setPointerCapture(e.pointerId);ox=e.clientX-b.x;oy=e.clientY-b.y;px=e.clientX;py=e.clientY;b.el.style.cursor='grabbing'};
+ b.el.onpointermove=e=>{if(!b.drag)return;b.vx=(e.clientX-px);b.vy=(e.clientY-py);px=e.clientX;py=e.clientY;b.x=e.clientX-ox;b.y=e.clientY-oy};
+ b.el.onpointerup=()=>{b.drag=0;b.el.style.cursor='grab'}});
+function stepG(t){t0=t;bodies.forEach((b,i)=>{if(!b.drag){const[tx,ty]=target(b,i);b.vx+=(tx-b.x)*.004;b.vy+=(ty-b.y)*.004;b.vx*=.9;b.vy*=.9;b.x+=b.vx;b.y+=b.vy}
+ const on=match(b.c);b.el.style.transform='translate('+(b.x-85)+'px,'+(b.y-65)+'px) scale('+(on?1:.7)+')';b.el.style.opacity=on?(b.c.f?.55:1):.18});
+ const cv=$('#gc'),x=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;x.strokeStyle='rgba(243,230,200,.06)';bodies.forEach(b=>{if(match(b.c)){x.beginPath();x.moveTo(innerWidth/2,innerHeight/2);x.lineTo(b.x,b.y);x.stroke()}})}
+
+/* 2 type */
+const tl=$('#tl');
+const head=document.createElement('div');head.className='nm vid';head.innerHTML='<div class="vw"><video src="reel.mp4" autoplay muted loop playsinline></video><h3>Denys</h3></div><em>showreel 2026</em>';tl.appendChild(head);
+const rows=C.map(c=>{const r=document.createElement('div');r.className='nm'+(c.f?' fake':'');r.innerHTML='<h3 style="background-image:url('+c.img+')">'+c.n+'</h3><em>'+c.d+'</em>';tl.appendChild(r);return{r,c}});
+
+
+/* 3 tuner */
+const st=[{f:0,c:{n:'Showreel 2026',d:'Denys FM',img:null,c:['product','web','mobile']}}];
+let fq=10;C.forEach((c,i)=>{st.push({f:fq,c});fq+=8+(i%3)*3});const FMAX=fq+6;
+const dial=$('#dial');
+st.forEach(s=>{const e=document.createElement('div');e.className='st';e.style.left=(s.f/FMAX*100)+'%';e.textContent=s.f.toFixed(1);dial.appendChild(e);s.el=e});
+let pos=0;
+function tuneTo(p){pos=Math.max(0,Math.min(FMAX,p));$('#nd').style.left=(pos/FMAX*100)+'%';let best=st[0],bd=1e9;st.forEach(s=>{if(!match(s.c)&&s.f)return;const d=Math.abs(s.f-pos);if(d<bd){bd=d;best=s}});
+ const clar=Math.max(0,1-bd/3.2);const isReel=!best.c.img;const tgt=isReel?$('#rv'):$('#ri');if(!isReel)$('#ri').style.backgroundImage='url('+best.c.img+')';$('#rv').style.opacity=isReel?clar:0;$('#ri').style.opacity=isReel?0:clar;tgt.style.filter='blur('+((1-clar)*8)+'px)';
+ noiseAmt=1-clar*.92;$('#rr').textContent=pos.toFixed(1)+' MHz  ·  '+(clar>.6?best.c.n+' — '+best.c.d:'searching…');}
+let noiseAmt=1;
+dial.onpointerdown=e=>{dial.setPointerCapture(e.pointerId);const r=dial.getBoundingClientRect();const mv=ev=>tuneTo((ev.clientX-r.left)/r.width*FMAX);mv(e);dial.onpointermove=mv;dial.onpointerup=()=>dial.onpointermove=null};
+dial.tabIndex=0;dial.setAttribute('aria-label','Tuning dial');dial.onkeydown=e=>{if(e.key==='ArrowRight')tuneTo(pos+.5);if(e.key==='ArrowLeft')tuneTo(pos-.5)};
+function stepR(){const cv=$('#rn'),x=cv.getContext('2d'),w=cv.width=200,h=cv.height=125,d=x.createImageData(w,h);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255*noiseAmt;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}x.putImageData(d,0,0)}
+tuneTo(0);
+
+/* 4 darkroom */
+
+const dt=$('#dt');const prints=C.map(c=>{const p=document.createElement('button');p.className='print'+(c.f?' fake':'');p.innerHTML='<div class="img" style="background-image:url('+c.img+')"></div><p><span>'+c.n+'</span><span>'+c.d+'</span></p>';p.onmouseenter=p.onfocus=p.onclick=()=>p.classList.add('dev');dt.appendChild(p);return{p,c}});
+
+function apply(){rows.forEach(o=>o.r.classList.toggle('dim',!match(o.c)));prints.forEach(o=>o.p.style.display=match(o.c)?'':'none');if(cat!=='all'){const s=st.find(s=>s.f&&match(s.c));if(s)tuneTo(s.f)}else tuneTo(pos)}
+function loop(t){if(view==='g')stepG(t);if(view==='r')stepR();requestAnimationFrame(loop)}requestAnimationFrame(loop);
+setNote();
+}
+</script>
+</body>
+</html>

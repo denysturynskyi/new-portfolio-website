@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V5 prototypes, round 2</title>
+<meta name="claude:search" content="Four rough full-screen prototypes for a dark product-designer portfolio: cinematic full-bleed scroll, a curtain of expanding strips, a 3D corridor fly-through and a ring of screens around the viewer. Switch ideas with tabs and filter cases by category.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono&family=Instrument+Serif:ital@0;1&family=Anton&display=swap">
+<style>
+:root{color-scheme:dark;--line:rgba(255,255,255,.14);--mut:#9a978f}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html,body{height:100%;background:#000;color:#EDEBE6;font:16px/1.5 Geist,system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.glass{background:rgba(20,20,20,.45);border:1px solid var(--line);backdrop-filter:blur(16px)}
+.bar{position:fixed;z-index:50;left:12px;right:12px;top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tabs,.chips{display:flex;gap:4px;padding:4px;border-radius:999px;flex-wrap:wrap}
+.tabs button,.chips button{padding:8px 14px;border-radius:999px;font-size:14px;color:#cfccc5;min-height:38px}
+.tabs .on,.chips .on{background:rgba(255,255,255,.18);color:#fff}
+button:focus-visible{outline:2px solid #F3E6C8;outline-offset:2px}
+.info{margin-left:auto;padding:8px 14px;border-radius:999px;font-size:14px;min-height:38px}
+.chips{position:fixed;z-index:50;left:50%;bottom:18px;transform:translateX(-50%)}
+.note{position:fixed;z-index:45;right:12px;top:66px;width:min(340px,calc(100% - 24px));padding:16px 18px;border-radius:16px;font-size:14px;color:#d6d3cc}
+.note h2{font:400 30px/1.05 "Instrument Serif";color:#fff;margin-bottom:6px}.note b{display:block;margin-top:10px;color:var(--mut);font-weight:500;font-size:12px}
+.note .mem{font:italic 20px/1.2 "Instrument Serif";color:#F3E6C8}.note.hide{display:none}
+.view{position:fixed;inset:0;display:none}.view.on{display:block}
+video{display:block}
+.T{font:400 clamp(64px,13vw,220px)/.85 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+.tag{font:12px "Geist Mono";color:#ddd;border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:rgba(0,0,0,.35)}
+/* A cinema */
+#a{overflow-y:auto;scroll-snap-type:y mandatory}
+.sl{position:relative;height:100vh;scroll-snap-align:start;overflow:hidden}
+.sl .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background-size:cover;background-position:center;transform:scale(1.08);transition:transform 1.6s}
+.sl.vis .bg{transform:scale(1)}
+.sl::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(0,0,0,.75))}
+.sl .cap{position:absolute;z-index:2;left:28px;right:28px;bottom:78px;display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.sl .cap p{color:#cfccc5;max-width:360px}
+.sl .go{margin-left:auto;padding:12px 20px;border-radius:999px;font-size:15px}
+.idx{position:fixed;z-index:40;left:28px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;font:12px "Geist Mono";color:#8d8a84}
+.idx span.on{color:#fff}
+.sl.hidden{display:none}
+/* B curtain */
+#b .row{position:absolute;inset:0;display:flex}
+.strip{position:relative;flex:1 1 0;overflow:hidden;transition:flex-grow .7s cubic-bezier(.2,.8,.2,1),opacity .5s;cursor:pointer;border-right:1px solid #000}
+.strip .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background-size:cover;background-position:center;filter:grayscale(.85) brightness(.55);transition:filter .7s}
+.strip:hover,.strip.open{flex-grow:9}.strip:hover .bg,.strip.open .bg{filter:none}
+.strip .v{position:absolute;left:50%;bottom:80px;transform:translateX(-50%) rotate(-90deg);transform-origin:center;white-space:nowrap;font:400 34px Anton;text-transform:uppercase;color:#fff;transition:opacity .3s}
+.strip:hover .v,.strip.open .v{opacity:0}
+.strip .h{position:absolute;left:28px;bottom:80px;opacity:0;transition:opacity .5s .2s}.strip:hover .h,.strip.open .h{opacity:1}
+.strip.hidden{flex-grow:0;flex-basis:0;opacity:0;pointer-events:none}
+/* C corridor */
+#c{perspective:900px;perspective-origin:50% 45%;background:radial-gradient(circle at 50% 45%,#141414,#000 70%)}
+#c .world{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
+.pn{position:absolute;width:760px;height:428px;margin:-214px 0 0 -380px;transform-style:preserve-3d;transition:opacity .6s}
+.pn .bg{width:100%;height:100%;object-fit:cover;background-size:cover;background-position:center;border-radius:6px;box-shadow:0 0 80px rgba(255,255,255,.06)}
+.pn p{position:absolute;left:0;top:-58px;font:400 44px Anton;text-transform:uppercase;white-space:nowrap}
+.pn.hidden{opacity:.05}
+.hint{position:fixed;z-index:40;left:50%;top:70px;transform:translateX(-50%);font:12px "Geist Mono";color:#8d8a84}
+/* D ring */
+#d{perspective:1200px;background:#000;cursor:grab;touch-action:none}
+#d .ring{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
+.rp{position:absolute;width:520px;height:620px;margin:-310px 0 0 -260px;backface-visibility:hidden;transition:opacity .5s}
+.rp .bg{width:100%;height:100%;object-fit:cover;background-size:cover;background-position:center;border-radius:10px}
+.rp p{position:absolute;left:18px;bottom:16px;font:400 40px/1 Anton;text-transform:uppercase;text-shadow:0 2px 20px #000}
+.rp.hidden{opacity:0;pointer-events:none}
+.me{position:fixed;z-index:40;right:20px;bottom:26px;text-align:right;font-size:13px;color:var(--mut)}.me b{display:block;color:#fff;font-weight:500}
+@media (max-width:700px){.note{top:auto;bottom:80px}.me,.idx{display:none}.pn{width:380px;height:214px;margin:-107px 0 0 -190px}.rp{width:300px;height:380px;margin:-190px 0 0 -150px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="tabs glass"><button data-v="a" class="on">5 · Кінострічка</button><button data-v="b">6 · Завіса</button><button data-v="c">7 · Коридор</button><button data-v="d">8 · Кільце</button></div><button class="info glass" id="info">Про ідею</button></div>
+<aside class="note glass" id="note"></aside>
+<section class="view on" id="a"></section>
+<section class="view" id="b"><div class="row" id="brow"></div></section>
+<section class="view" id="c"><p class="hint">скроль, щоб летіти вперед</p><div class="world" id="world"></div></section>
+<section class="view" id="d"><p class="hint">тягни, щоб обертатись</p><div class="ring" id="ring"></div></section>
+<nav class="chips glass" id="chips"><button data-c="all" class="on">All</button><button data-c="product">Products</button><button data-c="web">Websites</button><button data-c="mobile">Mobile</button></nav>
+<div class="me"><b>Denys Turynskyi</b>Product Designer</div>
+<script>
+{
+const C=[
+ {n:'Showreel 2026',d:'20 seconds of work',reel:1,c:['product','web','mobile']},
+ {n:'Active Lens',d:'AI meeting assistant',img:'img/active-lens.jpg',c:['product']},
+ {n:'genFEED',d:'AI creator platform',img:'img/genfeed.jpg',c:['product','web']},
+ {n:'Fairo',d:'Finance app, Raiffeisen Bank',img:'img/fairo.jpg',c:['mobile']},
+ {n:'RetireUS',d:'Fintech platform, US',img:'img/retire-us.jpg',c:['product']},
+ {n:'CryptoBiz',d:'Crypto news app',img:'img/cryptobiz.jpg',c:['product','mobile']},
+ {n:'Future case',d:'Placeholder',img:'img/x0.jpg',c:['web'],f:1},
+ {n:'Future case',d:'Placeholder',img:'img/x1.jpg',c:['mobile'],f:1},
+ {n:'Future case',d:'Placeholder',img:'img/x2.jpg',c:['product'],f:1},
+ {n:'Future case',d:'Placeholder',img:'img/x3.jpg',c:['web'],f:1},
+ {n:'Future case',d:'Placeholder',img:'img/x4.jpg',c:['mobile'],f:1},
+ {n:'Future case',d:'Placeholder',img:'img/x5.jpg',c:['web'],f:1}];
+const N={
+ a:['Кінострічка','Кожен кейс — окремий кадр на весь екран, як титри фільму. Перший кадр — шоуріл без рамок. Скрол перемикає «кадри» з повільним наїздом камери; велика назва і одна кнопка.','«Його портфоліо дивишся, а не читаєш.»','Шоуріл — перший кадр. Новий кейс = новий кадр. Фільтр ховає кадри, індекс зліва показує, де ти.'],
+ b:['Завіса','Весь екран — вертикальні смуги-кейси у ч/б. Наведеш — смуга розкривається майже на весь екран у кольорі. Перша смуга — шоуріл. Фільтр стягує зайві смуги.','«Я розсував завісу з його робіт.»','Шоуріл — перша смуга. Новий кейс = ще одна смуга. Фільтр стискає завісу до потрібних.'],
+ c:['Коридор','Ти летиш темним коридором, стіни якого — великі екрани з кейсами. Скрол = рух уперед. У кінці коридору — шоуріл на всю стіну.','«Я пролетів крізь його роботи.»','Шоуріл — кінцева стіна. Новий кейс = коридор довшає. Фільтр гасить зайві екрани.'],
+ d:['Кільце','Ти стоїш усередині кільця з великих вертикальних екранів. Тягнеш — кільце обертається. Перед тобою — шоуріл. Як інсталяція в галереї.','«Я стояв усередині його портфоліо.»','Шоуріл — центральний екран. Новий кейс = кільце ширшає. Фільтр лишає в кільці тільки потрібні.']};
+let view='a',cat='all';const $=s=>document.querySelector(s);
+const match=x=>cat==='all'||x.c.includes(cat);
+const bg=x=>x.reel?'<video class="bg" src="reel.mp4" autoplay muted loop playsinline></video>':'<div class="bg" style="background-image:url('+x.img+')"></div>';
+function setNote(){const x=N[view];$('#note').innerHTML='<h2>'+x[0]+'</h2><p>'+x[1]+'</p><b>Точка спогаду</b><p class="mem">'+x[2]+'</p><b>Шоуріл · кейси · фільтр</b><p>'+x[3]+'</p><b>«Future case» — заглушки з екранами твоїх кейсів</b>'}
+$('#info').onclick=()=>$('#note').classList.toggle('hide');
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{view=b.dataset.v;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===view));setNote()});
+document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{cat=b.dataset.c;document.querySelectorAll('.chips button').forEach(x=>x.classList.toggle('on',x===b));apply()});
+/* A */
+const A=$('#a'),idx=document.createElement('div');idx.className='idx';document.body.appendChild(idx);
+const sl=C.map((x,i)=>{const s=document.createElement('section');s.className='sl';s.innerHTML=bg(x)+'<div class="cap"><div><span class="tag">'+(x.reel?'Showreel':x.c.join(' · '))+'</span><h2 class="T">'+(x.reel?'Denys Turynskyi':x.n)+'</h2><p>'+(x.reel?'Product designer. 9 years of fintech, Web3, SaaS and AI products.':x.d)+'</p></div>'+(x.reel?'':'<button class="go glass">Open case →</button>')+'</div>';A.appendChild(s);const t=document.createElement('span');t.textContent=String(i).padStart(2,'0')+'  '+x.n;idx.appendChild(t);return{s,t,x}});
+const io=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('vis',e.isIntersecting);const o=sl.find(o=>o.s===e.target);if(o&&e.isIntersecting)sl.forEach(k=>k.t.classList.toggle('on',k===o))}),{root:A,threshold:.6});sl.forEach(o=>io.observe(o.s));
+/* B */
+const B=$('#brow');const st=C.map((x,i)=>{const s=document.createElement('div');s.className='strip'+(i===0?' open':'');s.innerHTML=bg(x)+'<span class="v">'+x.n+'</span><div class="h"><span class="tag">'+x.d+'</span><h2 class="T" style="font-size:clamp(48px,8vw,140px)">'+x.n+'</h2></div>';s.onmouseenter=()=>B.querySelectorAll('.open').forEach(o=>o!==s&&o.classList.remove('open'));s.onclick=()=>s.classList.add('open');B.appendChild(s);return{s,x}});
+/* C */
+const W=$('#world');const pn=C.slice(1).map((x,i)=>{const p=document.createElement('div');p.className='pn';const side=i%2?1:-1;p.style.transform='translate3d('+(side*560)+'px,0,'+(-i*700-300)+'px) rotateY('+(-side*58)+'deg)';p.innerHTML=bg(x)+'<p>'+x.n+'</p>';W.appendChild(p);return{p,x}});
+const end=document.createElement('div');end.className='pn';end.style.transform='translate3d(0,0,'+(-(C.length-1)*700-500)+'px) scale(2.2)';end.innerHTML=bg(C[0])+'<p>Showreel 2026</p>';W.appendChild(end);
+let z=0,zt=0;const zmax=(C.length-1)*700;$('#c').addEventListener('wheel',e=>{e.preventDefault();zt=Math.max(0,Math.min(zmax,zt+e.deltaY*1.2))},{passive:false});
+let ty0;$('#c').addEventListener('touchstart',e=>ty0=e.touches[0].clientY);$('#c').addEventListener('touchmove',e=>{zt=Math.max(0,Math.min(zmax,zt+(ty0-e.touches[0].clientY)*3));ty0=e.touches[0].clientY});
+/* D */
+const R=$('#ring');let rp=[];let rot=0,rv=0,drag=0,lx=0;
+function buildRing(){R.innerHTML='';const xs=C.filter(match);const n=Math.max(xs.length,6);const ang=360/n;const rad=Math.round(560/2/Math.tan(Math.PI/n))+40;rp=xs.map((x,i)=>{const p=document.createElement('div');p.className='rp';p.style.transform='rotateY('+(i*ang)+'deg) translateZ('+(-rad)+'px)';p.innerHTML=bg(x)+'<p>'+x.n+'</p>';R.appendChild(p);return p});R.dataset.rad=rad}
+buildRing();
+const D=$('#d');D.onpointerdown=e=>{drag=1;lx=e.clientX;D.setPointerCapture(e.pointerId)};D.onpointermove=e=>{if(!drag)return;rv=(e.clientX-lx)*.2;lx=e.clientX};D.onpointerup=()=>drag=0;
+function apply(){sl.forEach(o=>{o.s.classList.toggle('hidden',!match(o.x));o.t.style.display=match(o.x)?'':'none'});st.forEach(o=>o.s.classList.toggle('hidden',!match(o.x)));pn.forEach(o=>o.p.classList.toggle('hidden',!match(o.x)));buildRing()}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function loop(){z+=(zt-z)*(reduce?1:.08);W.style.transform='translateZ('+z+'px)';if(!drag)rv*=.95;rot+=rv+(reduce||drag?0:.04);R.style.transform='translateZ(1100px) rotateY('+rot+'deg)';requestAnimationFrame(loop)}loop();
+setNote();
+}
+</script>
+</body>
+</html>
