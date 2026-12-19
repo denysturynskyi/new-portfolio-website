@@ -4,18 +4,11 @@ import { HoverIcon } from './hover-icon';
 import { filters, home, works, type WorkCategory } from './v5-content';
 import { portfolio } from './content';
 
-/* Top-of-page progressive blur on scroll: six masked backdrop-blur layers. */
+/* Top-of-page progressive blur, as on ponder.dk: eight masked backdrop-blur layers. */
 export function ScrollEdge() {
-  const [visible, setVisible] = useState(false);
-  useEffect(() => {
-    const update = () => setVisible(window.scrollY > 4);
-    update();
-    window.addEventListener('scroll', update, { passive: true });
-    return () => window.removeEventListener('scroll', update);
-  }, []);
   return (
-    <div className="v5-edge" data-visible={visible} aria-hidden="true">
-      {[1, 2, 3, 4, 5, 6].map((n) => (
+    <div className="v5-edge" aria-hidden="true">
+      {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
         <span key={n} className={`v5-edge-blur-${n}`} />
       ))}
     </div>
