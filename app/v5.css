@@ -512,7 +512,6 @@ a.v5-nav-item:hover {
 }
 .v5-grid {
   width: 100%;
-  max-width: 1400px;
   margin-top: 200px;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -734,7 +733,7 @@ a:hover > .v5-arrow-xs {
   margin: 200px auto 0;
 }
 .v5-experience {
-  width: min(1400px, calc(100% - 40px));
+  width: calc(100% - 40px);
   margin: 80px auto 0;
 }
 .v5-exp-list {
@@ -806,7 +805,7 @@ a:hover > .v5-arrow-xs {
 
 /* Fun page: three columns of tiles. */
 .v5-fun {
-  width: min(1400px, calc(100% - 40px));
+  width: calc(100% - 40px);
   margin: 200px auto 0;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -880,7 +879,7 @@ a:hover > .v5-arrow-xs {
 
 /* Case page (Figma "Case Active Lens AI" 936:689) */
 .v5-case-hero {
-  width: min(1400px, calc(100% - 40px));
+  width: calc(100% - 40px);
   margin: 160px auto 0;
   padding: 20px;
   border-radius: 8px;
