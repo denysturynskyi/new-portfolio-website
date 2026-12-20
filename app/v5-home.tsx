@@ -514,3 +514,39 @@ export function FunTileCard({ tile }: { tile: FunTile }) {
     <div className="v5-fun-tile">{body}</div>
   );
 }
+
+/* Case page: section list that marks the section in view. */
+export function CaseSidebar({ items }: { items: Array<{ id: string; label: string }> }) {
+  const [active, setActive] = useState(items[0]?.id);
+  useEffect(() => {
+    const update = () => {
+      const line = window.innerHeight * 0.35;
+      let current = items[0]?.id;
+      for (const item of items) {
+        const el = document.getElementById(item.id);
+        if (el && el.getBoundingClientRect().top <= line) current = item.id;
+      }
+      setActive(current);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, [items]);
+  return (
+    <nav className="v5-case-side" aria-label="Case sections">
+      <ol>
+        {items.map((item) => (
+          <li key={item.id}>
+            <a href={`#${item.id}`} aria-current={active === item.id ? 'location' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+}

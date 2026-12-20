@@ -14,7 +14,17 @@ export default function AboutPage() {
         <SectionTitle title={about.title} subtitle={about.subtitle} as="h1" id="v5-about-h" />
         <ScrollDownButton target="experience" label="Scroll to experience" />
       </section>
-      <img className="v5-logos" src={about.logos.src} alt={about.logos.alt} width={534} height={16} />
+      <ul className="v5-logos" aria-label="Clients">
+        {about.logos.map((l) => (
+          <li
+            key={l.name}
+            className="v5-logo-mark"
+            role="img"
+            aria-label={l.name}
+            style={{ width: l.width, WebkitMaskPosition: `${-l.x}px 0`, maskPosition: `${-l.x}px 0` }}
+          />
+        ))}
+      </ul>
       <section id="experience" className="v5-experience" aria-label="Experience">
         <ul className="v5-exp-list">
           {about.experience.map((item) => (

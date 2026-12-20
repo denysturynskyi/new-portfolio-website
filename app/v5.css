@@ -54,6 +54,7 @@ body:has(.v5) {
   --grey-100: #f2f2f2;
   --grey-200: #f0f0f0;
   --grey-300: #e6e6e6;
+  --grey-400: #a6a6a6;
   --grey-500: #808080;
   --grey-600: #666666;
   --grey-700: #1f1f1f;
@@ -726,11 +727,26 @@ a:hover > .v5-arrow-xs {
 
 /* About page */
 .v5-logos {
-  display: block;
-  width: 534px;
-  max-width: calc(100% - 40px);
-  height: auto;
   margin: 200px auto 0;
+  padding: 0 20px;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px 40px;
+}
+/* Each logo is a window onto one sprite (about-logos.svg), painted with the text colour. */
+.v5-logo-mark {
+  height: 16px;
+  background: var(--grey-500);
+  -webkit-mask: url('/assets/v5/about-logos.svg') no-repeat;
+  mask: url('/assets/v5/about-logos.svg') no-repeat;
+  -webkit-mask-size: 534px 16px;
+  mask-size: 534px 16px;
+  transition: background-color 0.2s;
+}
+.v5-logo-mark:hover {
+  background: var(--grey-700);
 }
 .v5-experience {
   width: calc(100% - 40px);
@@ -930,7 +946,7 @@ a:hover > .v5-arrow-xs {
   width: 24px;
   height: 24px;
   object-fit: contain;
-  border-radius: 4px;
+  border-radius: 3px;
 }
 .v5-case-nav-item:hover,
 .v5-case-nav-item[aria-current] {
@@ -956,8 +972,8 @@ a:hover > .v5-arrow-xs {
   opacity: 0;
   transition: opacity 0.2s, translate 0.2s;
 }
-.v5-case-nav-item:hover .v5-case-nav-tip,
-.v5-case-nav-item:focus-visible .v5-case-nav-tip {
+.v5-case-nav-item:not([aria-current]):hover .v5-case-nav-tip,
+.v5-case-nav-item:not([aria-current]):focus-visible .v5-case-nav-tip {
   opacity: 1;
   translate: -50% 0;
 }
@@ -1173,5 +1189,46 @@ a:hover > .v5-arrow-xs {
   }
   .v5-case-cards[data-columns='3'] {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Case sidebar: section list on the left, sticky while the case scrolls. */
+.v5-case-wrap {
+  position: relative;
+}
+.v5-case-side {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 20px;
+  width: 140px;
+}
+.v5-case-side ol {
+  position: sticky;
+  top: 100px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.v5-case-side a {
+  display: block;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--grey-400);
+  transition: color 0.2s;
+}
+.v5-case-side a:hover,
+.v5-case-side a[aria-current] {
+  color: var(--grey-700);
+}
+.v5-case-section {
+  scroll-margin-top: 100px;
+}
+@media (max-width: 1279px) {
+  .v5-case-side {
+    display: none;
   }
 }

@@ -68,10 +68,14 @@ export type Experience = {
 export const about = {
   title: 'Mostly I design',
   subtitle: 'Career in few lines',
-  logos: {
-    src: '/assets/v5/about-logos.svg',
-    alt: 'Raiffeisen Bank, Viber, Lexus, Subaru, RetireUS',
-  },
+  // Positions inside the sprite public/assets/v5/about-logos.svg (534 × 16).
+  logos: [
+    { name: 'Raiffeisen Bank', x: 0, width: 64 },
+    { name: 'Viber', x: 104, width: 80 },
+    { name: 'Lexus', x: 224, width: 77 },
+    { name: 'Subaru', x: 341, width: 82 },
+    { name: 'RetireUS', x: 463, width: 71 },
+  ],
   experience: [
     {
       id: 'genfeed',

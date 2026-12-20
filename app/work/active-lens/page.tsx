@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { CaseCards, CaseHero, CaseImage, CaseList, CaseNav, CaseText, type CaseLink } from '../../v5-case';
+import { CaseSidebar } from '../../v5-home';
 import { NoteSection, V5Shell } from '../../v5-shell';
 
 // V5 case page, text as in Figma "Case Active Lens AI" (936:689).
@@ -17,6 +18,20 @@ const cases: CaseLink[] = [
   { id: 'retireus', label: 'RetireUS', logo: '/assets/v5/case-logo-retireus.svg', href: '/work/retireus' },
 ];
 
+const sections = [
+  { id: 'overview', label: 'Overview' },
+  { id: 'what-i-did', label: 'What I did' },
+  { id: 'process', label: 'Process' },
+  { id: 'discovery', label: 'Discovery & Audit' },
+  { id: 'research', label: 'Competitive Research' },
+  { id: 'user-jobs', label: 'User Jobs' },
+  { id: 'principles', label: 'Design Principles' },
+  { id: 'decisions', label: 'Key Product Decisions' },
+  { id: 'design-system', label: 'Design System' },
+  { id: 'validation', label: 'Validation' },
+  { id: 'final', label: 'Final Experience' },
+];
+
 const LIVE = 'https://www.activelens.ai/';
 
 export default function ActiveLensCase() {
@@ -31,11 +46,13 @@ export default function ActiveLensCase() {
         nav={<CaseNav cases={cases} current="active-lens" />}
       />
 
-      <div className="v5-case" id="case-content">
-        <section className="v5-case-section v5-case-section-intro">
+      <div className="v5-case-wrap" id="case-content">
+        <CaseSidebar items={sections} />
+        <div className="v5-case">
+        <section id="overview" className="v5-case-section v5-case-section-intro">
           <div className="v5-case-intro">
             <div>
-              <h2 className="v5-case-h1">Description</h2>
+              <h2 className="v5-case-h1">Overview</h2>
               <p>Redesigning an AI meeting assistant from passive summaries to real-time intelligence.</p>
             </div>
             <p>
@@ -71,7 +88,7 @@ export default function ActiveLensCase() {
           <CaseImage src={img('overview')} alt="Active Lens live call screen on a tablet" />
         </section>
 
-        <section className="v5-case-section">
+        <section id="what-i-did" className="v5-case-section">
           <CaseText title="What I did">
             <p>I worked across the core product experience, from fixing foundational UX issues to designing new AI-powered interactions.</p>
             <CaseList
@@ -95,7 +112,7 @@ export default function ActiveLensCase() {
           />
         </section>
 
-        <section className="v5-case-section">
+        <section id="process" className="v5-case-section">
           <CaseText title="From understanding the existing product to shipping the redesign">
             <p>
               I started by understanding how the product worked today, then moved from identifying friction to
@@ -105,7 +122,7 @@ export default function ActiveLensCase() {
           <CaseImage src={img('process')} alt="Project process" />
         </section>
 
-        <section className="v5-case-section">
+        <section id="discovery" className="v5-case-section">
           <CaseText title="Discovery & Audit">
             <p>
               I started with stakeholder interviews, an audit of the existing desktop app, and a review of the main
@@ -123,7 +140,7 @@ export default function ActiveLensCase() {
           <CaseImage src={img('audit')} alt="Audit of the existing app" />
         </section>
 
-        <section className="v5-case-section">
+        <section id="research" className="v5-case-section">
           <CaseText title="Competitive Research">
             <p>
               I reviewed competing AI meeting tools to understand how they approached live transcription, meeting
@@ -137,7 +154,7 @@ export default function ActiveLensCase() {
           <CaseImage src={img('competitive')} alt="Competitive research" />
         </section>
 
-        <section className="v5-case-section">
+        <section id="user-jobs" className="v5-case-section">
           <CaseText title="User Jobs & Experience Map">
             <p>
               Instead of treating individual screens as separate experiences, I mapped the product around three key
@@ -155,7 +172,7 @@ export default function ActiveLensCase() {
           <CaseImage src={img('user-jobs')} alt="User jobs and experience map" />
         </section>
 
-        <section className="v5-case-section">
+        <section id="principles" className="v5-case-section">
           <CaseText title="Design Principles">
             <p>Principles that guided the redesign.</p>
           </CaseText>
@@ -169,7 +186,7 @@ export default function ActiveLensCase() {
           />
         </section>
 
-        <section className="v5-case-section">
+        <section id="decisions" className="v5-case-section">
           <CaseText title="Key Product Decisions">
             <p>
               The redesign focused on fixing the core UX first, then using that stronger foundation to introduce new
@@ -220,7 +237,7 @@ export default function ActiveLensCase() {
           </div>
         </section>
 
-        <section className="v5-case-section">
+        <section id="design-system" className="v5-case-section">
           <CaseText title="Design System">
             <p>
               Alongside the redesign, I created a new design system to bring consistency to the existing product and
@@ -243,7 +260,7 @@ export default function ActiveLensCase() {
           <CaseImage src={img('design-system')} alt="Design system" />
         </section>
 
-        <section className="v5-case-section">
+        <section id="validation" className="v5-case-section">
           <CaseText title="Validation & Iteration">
             <p>
               I reviewed the main flows and design decisions with the founder and Design Lead throughout the project.
@@ -262,7 +279,7 @@ export default function ActiveLensCase() {
           </div>
         </section>
 
-        <section className="v5-case-section">
+        <section id="final" className="v5-case-section">
           <CaseText title="Final Experience & Outcome">
             <div>
               <p>The final product connected the experience across three key moments:</p>
@@ -284,6 +301,7 @@ export default function ActiveLensCase() {
             ]}
           />
         </section>
+        </div>
       </div>
 
       <NoteSection
