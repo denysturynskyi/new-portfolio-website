@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { HoverIcon } from './hover-icon';
-import { filters, home, works, type Experience, type FunTile, type WorkCategory } from './v5-content';
+import { about, filters, home, works, type Experience, type FunTile, type WorkCategory } from './v5-content';
 import { portfolio } from './content';
 
 /* Top-of-page progressive blur, as on ponder.dk: eight masked backdrop-blur layers. */
@@ -439,11 +439,15 @@ export function PencilTrail() {
   return <canvas ref={canvas} className="v5-trail" aria-hidden="true" />;
 }
 
+// Placeholder until each row gets its own text (Denys, 2026-12-20): the Qream points.
+const PLACEHOLDER_DETAILS = about.experience.find((e) => e.id === 'qream')?.details ?? [];
+
 /* About: one experience row. "More" opens the extra points, if the row has any. */
 export function ExperienceRow({ item }: { item: Experience }) {
   const [open, setOpen] = useState(false);
   const panelId = `exp-${item.id}-more`;
-  const hasMore = Boolean(item.details?.length);
+  const details = item.details ?? PLACEHOLDER_DETAILS;
+  const hasMore = details.length > 0;
   return (
     <li className="v5-exp" data-open={open ? '' : undefined}>
       <div className="v5-exp-head">
@@ -457,7 +461,7 @@ export function ExperienceRow({ item }: { item: Experience }) {
         <p className="v5-exp-summary">{item.summary}</p>
         {hasMore && open && (
           <ul className="v5-exp-details" id={panelId}>
-            {item.details!.map((d) => (
+            {details.map((d) => (
               <li key={d}>{d}</li>
             ))}
           </ul>

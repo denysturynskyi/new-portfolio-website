@@ -1,0 +1,132 @@
+import type { ReactNode } from 'react';
+import { HoverIcon } from './hover-icon';
+
+/* Building blocks for V5 case pages (Figma "Case Active Lens AI" 936:689). */
+
+export type CaseLink = { id: string; label: string; logo: string; href?: string; logoBg?: 'grey' };
+
+/* Other cases as logo buttons; the current one is highlighted, the name shows on hover. */
+export function CaseNav({ cases, current }: { cases: CaseLink[]; current: string }) {
+  return (
+    <nav className="v5-case-nav" aria-label="Cases">
+      <span className="v5-case-nav-sep" aria-hidden="true" />
+      {cases.map((c) => {
+        const inner = (
+          <>
+            <img src={c.logo} alt="" width={24} height={24} />
+            <span className="v5-case-nav-tip">{c.label}</span>
+          </>
+        );
+        const active = c.id === current;
+        return c.href && !active ? (
+          <a key={c.id} className="v5-case-nav-item" href={c.href} aria-label={c.label}>
+            {inner}
+          </a>
+        ) : (
+          <span
+            key={c.id}
+            className="v5-case-nav-item"
+            aria-current={active ? 'page' : undefined}
+            aria-label={c.label}
+            role="img"
+          >
+            {inner}
+          </span>
+        );
+      })}
+      <span className="v5-case-nav-sep" aria-hidden="true" />
+    </nav>
+  );
+}
+
+export function CaseHero({
+  title,
+  subtitle,
+  liveUrl,
+  image,
+  imagePosition,
+  nav,
+}: {
+  title: string;
+  subtitle: string;
+  liveUrl?: string;
+  image: string;
+  imagePosition?: string;
+  nav: ReactNode;
+}) {
+  return (
+    <section className="v5-case-hero" aria-labelledby="v5-case-title">
+      <div className="v5-case-bar">
+        <a className="v5-small-button v5-case-back" href="/#work">
+          <span className="v5-arrow-xs" aria-hidden="true">
+            <HoverIcon name="reply" trigger=".v5-case-back" className="v5-xs-icon" />
+          </span>
+          Back
+        </a>
+        {nav}
+        {liveUrl ? (
+          <a className="v5-small-button v5-case-live" href={liveUrl} target="_blank" rel="noopener noreferrer">
+            View live
+            <span className="v5-arrow-xs" aria-hidden="true">
+              <HoverIcon name="forward" trigger=".v5-case-live" className="v5-xs-icon" />
+            </span>
+          </a>
+        ) : (
+          <span />
+        )}
+      </div>
+      <div className="v5-case-head">
+        <div className="v5-ttl">
+          <h1 className="v5-h" id="v5-case-title">{title}</h1>
+          <p className="v5-sub">{subtitle}</p>
+        </div>
+        <a className="v5-arrow-button" href="#case-content" aria-label="Scroll to the case">
+          <HoverIcon name="arrow-down" trigger=".v5-arrow-button" className="v5-arrow-icon" />
+        </a>
+      </div>
+      <div className="v5-case-hero-image">
+        <img src={image} alt="" style={imagePosition ? { objectPosition: imagePosition } : undefined} />
+      </div>
+    </section>
+  );
+}
+
+export function CaseText({ title, children }: { title?: string; children: ReactNode }) {
+  return (
+    <div className="v5-case-text">
+      {title && <h2 className="v5-case-h2">{title}</h2>}
+      <div className="v5-case-body">{children}</div>
+    </div>
+  );
+}
+
+export function CaseCards({ items, columns = 2 }: { items: Array<[string, string]>; columns?: 2 | 3 }) {
+  return (
+    <div className="v5-case-cards" data-columns={columns}>
+      {items.map(([title, text]) => (
+        <div key={title} className="v5-case-card">
+          <p className="v5-case-card-title">{title}</p>
+          <p>{text}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function CaseImage({ src, alt = '' }: { src: string; alt?: string }) {
+  return (
+    <div className="v5-case-image">
+      <img src={src} alt={alt} loading="lazy" />
+    </div>
+  );
+}
+
+export function CaseList({ items }: { items: string[] }) {
+  return (
+    <ul className="v5-case-list">
+      {items.map((i) => (
+        <li key={i}>{i}</li>
+      ))}
+    </ul>
+  );
+}

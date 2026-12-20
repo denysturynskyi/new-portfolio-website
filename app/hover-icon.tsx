@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react';
 import {
   ARROW_DOWN_TIMES,
   ARROW_UP_RIGHT_TIMES,
+  BACK_ARROW_TIMES,
   ArrowDownBungeeIcon,
   ArrowUpRightClimbIcon,
   CHEVRONS_DOWN_UP_TIMES,
@@ -14,6 +15,7 @@ import {
   MAIL_TIMES,
   MailReceiveIcon,
   playRange,
+  ReplyCastIcon,
   restAt,
 } from './animated-icons';
 
@@ -24,6 +26,7 @@ const ICONS = {
   'chevrons-up-down': [ChevronsUpDownPushIcon, CHEVRONS_UP_DOWN_TIMES],
   'arrow-down': [ArrowDownBungeeIcon, ARROW_DOWN_TIMES],
   forward: [ForwardRelayIcon, FORWARD_TIMES],
+  reply: [ReplyCastIcon, BACK_ARROW_TIMES],
 } as const;
 
 /** An animated icon that plays once when its closest `trigger` ancestor is hovered or focused. */

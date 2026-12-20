@@ -23,11 +23,11 @@ export type Work = {
 // Placeholders from the Figma design (Homepage V5). Real cases come later.
 export const works: Work[] = [
   { id: 'viber-1', title: 'Viber For Business', logo: '/assets/v5/logo-viber.svg', image: '/assets/v5/work-viber.webp', categories: ['websites'] },
-  { id: 'active-lens-1', title: 'Active Lens AI', logo: '/assets/v5/logo-active-lens.svg', image: '/assets/v5/work-active-lens.webp', categories: ['web-apps'] },
+  { id: 'active-lens-1', title: 'Active Lens AI', logo: '/assets/v5/logo-active-lens.svg', image: '/assets/v5/work-active-lens.webp', categories: ['web-apps'], href: '/work/active-lens' },
   { id: 'viber-2', title: 'Viber For Business', logo: '/assets/v5/logo-viber.svg', image: '/assets/v5/work-viber.webp', categories: ['websites'] },
-  { id: 'active-lens-2', title: 'Active Lens AI', logo: '/assets/v5/logo-active-lens.svg', image: '/assets/v5/work-active-lens.webp', categories: ['web-apps'] },
+  { id: 'active-lens-2', title: 'Active Lens AI', logo: '/assets/v5/logo-active-lens.svg', image: '/assets/v5/work-active-lens.webp', categories: ['web-apps'], href: '/work/active-lens' },
   { id: 'viber-3', title: 'Viber For Business', logo: '/assets/v5/logo-viber.svg', image: '/assets/v5/work-viber.webp', categories: ['websites'] },
-  { id: 'active-lens-3', title: 'Active Lens AI', logo: '/assets/v5/logo-active-lens.svg', image: '/assets/v5/work-active-lens.webp', categories: ['web-apps'] },
+  { id: 'active-lens-3', title: 'Active Lens AI', logo: '/assets/v5/logo-active-lens.svg', image: '/assets/v5/work-active-lens.webp', categories: ['web-apps'], href: '/work/active-lens' },
 ];
 
 export const home = {
@@ -61,7 +61,7 @@ export type Experience = {
   years: string;
   logo: string;
   summary: string;
-  /** Extra points shown after "More". Empty: the More button is hidden. */
+  /** Extra points shown after "More". Rows without their own use the Qream text for now. */
   details?: string[];
 };
 
