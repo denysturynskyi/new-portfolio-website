@@ -81,11 +81,10 @@ export const about = {
       summary:
         'Sole product designer at an early-stage platform for AI video creators, working directly with the founder. I lead the design process, from research and the web redesign to the design system, a partner integration, and the first mobile app.',
     },
-    // Afternow: title and years still to be confirmed by Denys.
     {
       id: 'afternow',
       title: 'Senior UI Designer at Afternow',
-      years: '2026 - 2026',
+      years: '2026 - 2 month contract',
       logo: '/assets/v5/exp-afternow.png',
       summary:
         'Joined Afternow for two months to take a client website from first concept to approved design. I shaped the concept, designed about 20 pages, built the design system, and made product visuals and an animation storyboard.',
