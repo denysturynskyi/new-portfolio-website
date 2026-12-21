@@ -2100,52 +2100,87 @@ a:hover > .v5-arrow-xs {
 }
 .v5-chat-composer {
   flex: none;
-  height: 50px;
-  padding: 8px 8px 8px 20px;
+  min-height: 50px;
+  padding: 8px 20px;
   display: flex;
   align-items: center;
   gap: 20px;
+  border: 1px solid transparent;
   border-radius: 14px;
   background: var(--grey-100);
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    padding 200ms var(--ease-out);
 }
-.v5-chat-composer input {
+@media (hover: hover) and (pointer: fine) {
+  .v5-chat-composer:hover {
+    background: var(--grey-bg);
+    border-color: var(--grey-100);
+  }
+}
+/* Activated: the visitor is typing. Text turns dark, the dot becomes the send button. */
+.v5-chat-composer[data-active='true'] {
+  padding-right: 8px;
+  align-items: flex-start;
+  background: var(--grey-bg);
+  border-color: var(--grey-200);
+}
+.v5-chat-composer textarea {
   flex: 1;
   min-width: 0;
+  height: 24px;
+  max-height: 96px;
+  margin: 0;
+  padding: 0;
   border: 0;
   outline: 0;
   background: none;
+  resize: none;
+  overflow-y: auto;
+  scrollbar-width: none;
   font: inherit;
   color: var(--grey-700);
+  caret-color: var(--grey-700);
 }
-.v5-chat-composer input::placeholder {
+.v5-chat-composer[data-active='true'] textarea {
+  margin-block: 4px; /* centred on the 32px button for one line, top-aligned for more */
+}
+.v5-chat-composer textarea::placeholder {
   color: var(--grey-500);
 }
-.v5-chat-composer:focus-within {
-  box-shadow: 0 0 0 1px var(--grey-300);
-}
-.v5-chat-send {
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  border-radius: 8px;
-  cursor: pointer;
-}
-.v5-chat-send:disabled {
-  cursor: default;
-}
-.v5-chat-send span {
+.v5-chat-dot {
+  flex: none;
   width: 8px;
   height: 8px;
   border-radius: 50%;
   background: var(--grey-400);
-  transition:
-    background-color 0.2s,
-    transform 200ms var(--ease-out);
 }
-.v5-chat-composer[data-ready='true'] .v5-chat-send span {
+.v5-chat-send {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
   background: var(--grey-700);
-  transform: scale(1.25);
+  color: var(--white);
+  cursor: pointer;
+  animation: v5-send-in 200ms var(--ease-out) both;
+  transition: transform 160ms var(--ease-out);
+}
+.v5-chat-send:active {
+  transform: scale(0.94);
+}
+.v5-chat-send:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+@keyframes v5-send-in {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
 }
 
 /* Robot with tea, bottom left. */
@@ -2247,6 +2282,9 @@ a:hover > .v5-arrow-xs {
   top: 8px;
   right: 8px;
 }
+.v5-write-head {
+  text-align: center;
+}
 .v5-write-head h2 {
   margin: 0;
   font-family: 'Libre Baskerville', Georgia, serif;
@@ -2288,7 +2326,7 @@ a:hover > .v5-arrow-xs {
   box-shadow: 0 0 0 1px var(--grey-300);
 }
 .v5-write-send {
-  align-self: flex-start;
+  align-self: center;
   height: 36px;
   padding: 8px 20px;
   display: flex;

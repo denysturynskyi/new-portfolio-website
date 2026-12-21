@@ -496,3 +496,36 @@ export const SparklesSparkIcon = forwardRef<SVGSVGElement, SVGProps<SVGSVGElemen
     );
   },
 );
+
+/* Gentleface "arrow-up" animated (arrow-up-flap), MIT. Composer send button. */
+export const ARROW_UP_TIMES = [0.25, 1.6] as const;
+const ARROW_UP_KEYS = '0;0.104;0.175;0.308;0.313;0.55;0.625;1';
+const ARROW_UP_SPLINES = '0 0 1 1;.37 0 .63 1;.6 0 .9 .4;0 0 1 1;.15 .75 .25 1;.37 0 .63 1;0 0 1 1';
+export const ArrowUpFlapIcon = forwardRef<SVGSVGElement, SVGProps<SVGSVGElement>>(function ArrowUpFlapIcon(props, ref) {
+  return (
+    <svg ref={ref} {...svgBase} {...props}>
+      <path d="M7.5 12.5L7.5 2.5">
+        <animate
+          attributeName="d"
+          dur="2.4s"
+          repeatCount="indefinite"
+          keyTimes={ARROW_UP_KEYS}
+          values="M7.5 12.5L7.5 2.5;M7.5 12.5L7.5 2.5;M7.5 12.5L7.5 3.2;M7.5 -1.01L7.5 -5.01;M7.5 30.01L7.5 21.01;M7.5 12.5L7.5 1.7;M7.5 12.5L7.5 2.5;M7.5 12.5L7.5 2.5"
+          calcMode="spline"
+          keySplines={ARROW_UP_SPLINES}
+        />
+      </path>
+      <path d="M3.5 6.5L7.5 2.5L11.5 6.5">
+        <animate
+          attributeName="d"
+          dur="2.4s"
+          repeatCount="indefinite"
+          keyTimes={ARROW_UP_KEYS}
+          values="M3.5 6.5L7.5 2.5L11.5 6.5;M3.5 6.5L7.5 2.5L11.5 6.5;M3.5 7.2L7.5 3.2L11.5 7.2;M3.5 -1.01L7.5 -5.01L11.5 -1.01;M3.5 25.01L7.5 21.01L11.5 25.01;M3.5 5.7L7.5 1.7L11.5 5.7;M3.5 6.5L7.5 2.5L11.5 6.5;M3.5 6.5L7.5 2.5L11.5 6.5"
+          calcMode="spline"
+          keySplines={ARROW_UP_SPLINES}
+        />
+      </path>
+    </svg>
+  );
+});

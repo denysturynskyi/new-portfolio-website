@@ -40,7 +40,7 @@ export function ChatClient() {
   const [text, setText] = useState('');
   const [writeOpen, setWriteOpen] = useState(false);
   const list = useRef<HTMLDivElement>(null);
-  const input = useRef<HTMLInputElement>(null);
+  const input = useRef<HTMLTextAreaElement>(null);
   const busy = msgs.some((m) => m.pending);
 
   // Keep the dialog of this visit when the visitor comes back from another page.
@@ -71,6 +71,7 @@ export function ChatClient() {
     const history = msgs.filter((m) => m.a && !m.unknown).map((m) => ({ q: m.q, a: m.a }));
     setMsgs((all) => [...all, { id, q, pending: true }]);
     setText('');
+    if (input.current) input.current.style.height = '';
     let next = left - 1;
     let reply: Partial<Msg> = { unknown: true };
     try {
@@ -144,15 +145,32 @@ export function ChatClient() {
           </ul>
         ) : null}
       </div>
-      <form className="v5-chat-composer" onSubmit={submit} data-ready={text.trim().length > 0 && !busy && !out}>
+      {/* Composer states (Figma 950:19617): Default, Hover, Activated (typing), Activated long prompt. */}
+      <form
+        className="v5-chat-composer"
+        onSubmit={submit}
+        data-active={text.length > 0 && !out}
+      >
         <label className="v5-visually-hidden" htmlFor="v5-chat-input">
           Your question
         </label>
-        <input
+        <textarea
           id="v5-chat-input"
           ref={input}
+          rows={1}
           value={text}
-          onChange={(e) => setText(e.target.value)}
+          onChange={(e) => {
+            setText(e.target.value.replace(/\n/g, ' '));
+            const el = e.target;
+            el.style.height = 'auto';
+            el.style.height = `${Math.min(el.scrollHeight, 96)}px`;
+          }}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
+              e.preventDefault();
+              void ask(text);
+            }
+          }}
           maxLength={300}
           autoComplete="off"
           disabled={out}
@@ -162,10 +180,12 @@ export function ChatClient() {
           <button type="button" className="v5-chat-write" onClick={() => setWriteOpen(true)}>
             Write to Denys
           </button>
-        ) : (
+        ) : text.length > 0 ? (
           <button type="submit" className="v5-chat-send" aria-label="Send" disabled={!text.trim() || busy}>
-            <span />
+            <HoverIcon name="arrow-up" trigger=".v5-chat-send" className="v5-icon" />
           </button>
+        ) : (
+          <span className="v5-chat-dot" aria-hidden="true" />
         )}
       </form>
       <WriteDialog open={writeOpen} onClose={() => setWriteOpen(false)} />

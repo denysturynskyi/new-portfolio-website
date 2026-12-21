@@ -2,6 +2,8 @@
 import { useEffect, useRef } from 'react';
 import {
   ARROW_DOWN_TIMES,
+  ARROW_UP_TIMES,
+  ArrowUpFlapIcon,
   ARROW_UP_RIGHT_TIMES,
   BACK_ARROW_TIMES,
   ArrowDownBungeeIcon,
@@ -30,6 +32,7 @@ const ICONS = {
   forward: [ForwardRelayIcon, FORWARD_TIMES],
   reply: [ReplyCastIcon, BACK_ARROW_TIMES],
   sparkles: [SparklesSparkIcon, SPARKLES_TIMES],
+  'arrow-up': [ArrowUpFlapIcon, ARROW_UP_TIMES],
 } as const;
 
 /** An animated icon that plays once when its closest `trigger` ancestor is hovered or focused. */
