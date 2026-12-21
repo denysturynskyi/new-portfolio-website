@@ -413,42 +413,22 @@ export function PencilTrail() {
 // Placeholder until each row gets its own text (Denys, 2026-12-20): the Qream points.
 const PLACEHOLDER_DETAILS = about.experience.find((e) => e.id === 'qream')?.details ?? [];
 
-/* About: the experience rows. One row is open at a time. When a row opens while another one above
-   it closes, the page scrolls along with the shrinking row, so the row that was clicked stays
-   exactly where it was on screen. */
-const EXP_MS = 520;
-
+/* About: the experience rows, a classic accordion. Each row opens and closes on its own, and
+   only the content below it moves, so the page never scrolls or jumps (Denys, 2026-12-21). */
 export function ExperienceList({ items }: { items: Experience[] }) {
-  const [openId, setOpenId] = useState<string | null>(null);
-  const list = useRef<HTMLUListElement>(null);
-  const raf = useRef(0);
-
-  useEffect(() => () => cancelAnimationFrame(raf.current), []);
-
-  const toggle = (id: string) => {
-    const row = list.current?.querySelector<HTMLElement>(`[data-exp="${id}"]`);
-    const closingAbove =
-      openId !== null &&
-      openId !== id &&
-      items.findIndex((i) => i.id === openId) < items.findIndex((i) => i.id === id);
-    setOpenId((cur) => (cur === id ? null : id));
-    if (!row || !closingAbove) return;
-    // Hold the clicked row in place while the row above folds.
-    cancelAnimationFrame(raf.current);
-    const top = row.getBoundingClientRect().top;
-    const until = performance.now() + EXP_MS + 80;
-    const hold = () => {
-      const drift = row.getBoundingClientRect().top - top;
-      if (Math.abs(drift) >= 0.5) window.scrollBy(0, drift);
-      if (performance.now() < until) raf.current = requestAnimationFrame(hold);
-    };
-    raf.current = requestAnimationFrame(hold);
-  };
+  const [open, setOpen] = useState<Set<string>>(() => new Set());
+  const toggle = (id: string) =>
+    setOpen((cur) => {
+      const next = new Set(cur);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
 
   return (
-    <ul className="v5-exp-list" ref={list}>
+    <ul className="v5-exp-list">
       {items.map((item) => (
-        <ExperienceRow key={item.id} item={item} open={openId === item.id} onToggle={() => toggle(item.id)} />
+        <ExperienceRow key={item.id} item={item} open={open.has(item.id)} onToggle={() => toggle(item.id)} />
       ))}
     </ul>
   );
