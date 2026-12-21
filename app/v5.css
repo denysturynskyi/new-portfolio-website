@@ -1957,7 +1957,9 @@ a:hover > .v5-arrow-xs {
   align-items: stretch;
 }
 .v5-chat > .v5-ttl {
-  padding-bottom: 32px;
+  /* Margin, not padding: the preloader centres the title by its box, and padding would put it
+     16px off the curtain's title, so it jumped before moving up. */
+  margin-bottom: 32px;
   text-align: center;
 }
 .v5-chat-body {
