@@ -1669,7 +1669,7 @@ a:hover > .v5-arrow-xs {
     filter: blur(2px);
   }
 }
-/* Contact (trial, 2026-12-21): a light blur sweeps across the label from left to right. */
+/* Buttons, tabs and Contact: on hover a light blur sweeps across the label from left to right. */
 @keyframes v5-blur-sweep {
   50% {
     opacity: 0.7;
@@ -1686,13 +1686,7 @@ a:hover > .v5-arrow-xs {
     animation: none;
   }
 }
-/* Hover on buttons and tabs: the whole label softly blurs and comes back into focus. */
-@keyframes v5-blur-hover {
-  45% {
-    opacity: 0.6;
-    filter: blur(2.5px);
-  }
-}
+
 
 /* The page title, lifted to the middle of the curtain, types in (first page of a visit) and
    slides down into its place as the curtain opens. */
@@ -1866,10 +1860,10 @@ a:hover > .v5-arrow-xs {
   }
 }
 
-/* Buttons and tabs: the label blurs and refocuses on hover (no letter-by-letter). */
+/* Buttons and tabs: the blur sweep (see v5-blur-sweep). */
 @media (hover: hover) and (pointer: fine) {
   :is(.v5-tab:not([aria-selected='true']), .v5-button-grey, .v5-small-button, .v5-fun-tile):hover .v5-ch {
-    animation: v5-blur-hover 760ms var(--ease-in-out) both;
+    animation: v5-blur-sweep 520ms ease-in-out calc(var(--i) * 45ms) both;
   }
 }
 @media (prefers-reduced-motion: reduce) {
