@@ -756,6 +756,10 @@ export function CaseNavLabel() {
       }
       pill.style.width = `${width}px`;
       txt.textContent = label;
+      // The logos resize on hover (dock), so aim again once they have settled.
+      window.setTimeout(() => {
+        if (current === item) el.style.transform = `translateX(${item.offsetLeft + item.offsetWidth / 2}px)`;
+      }, 280);
       if (!reduce.matches) {
         txt.animate(
           [

@@ -924,35 +924,57 @@ a:hover > .v5-arrow-xs {
   padding: 0 12px;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
   border-radius: 8px;
   background: #fff;
 }
 .v5-case-nav-sep {
   width: 2px;
   height: 16px;
+  margin: 0 4px;
   border-radius: 6px;
   background: var(--grey-200);
 }
+/* Logo bar, Figma "Header nav / New" (945:18700): no plates, the case you are on in colour,
+   the others greyscale. Hover works like a dock (after dmcg.co): the logo grows and takes a
+   little more room, its neighbours grow slightly, and it gets its colour back. */
 .v5-case-nav-item {
   position: relative;
   width: 40px;
   height: 40px;
   display: grid;
   place-items: center;
-  border-radius: 8px;
-  background: #fff;
-  transition: background-color 0.2s;
+  transition: width 260ms var(--ease-out);
 }
 .v5-case-nav-item img {
   width: 24px;
   height: 24px;
   object-fit: contain;
   border-radius: 3px;
+  filter: grayscale(1);
+  transition:
+    transform 260ms var(--ease-out),
+    filter 200ms ease;
 }
-.v5-case-nav-item:hover,
-.v5-case-nav-item[aria-current] {
-  background: var(--grey-bg);
+.v5-case-nav-item[aria-current] img {
+  filter: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .v5-case-nav-item:hover {
+    width: 48px;
+  }
+  .v5-case-nav-item:hover img {
+    transform: scale(1.34);
+    filter: none;
+  }
+  .v5-case-nav-item:hover + .v5-case-nav-item,
+  .v5-case-nav-item:has(+ .v5-case-nav-item:hover) {
+    width: 42px;
+  }
+  .v5-case-nav-item:hover + .v5-case-nav-item img,
+  .v5-case-nav-item:has(+ .v5-case-nav-item:hover) img {
+    transform: scale(1.06);
+  }
 }
 /* Shared glass label under the logo bar (after dmcg.co). The wrapper slides between logos; the
    pill grows from a dot and resizes to the name. */
@@ -1314,7 +1336,6 @@ a:hover > .v5-arrow-xs {
 .v5-small-button,
 .v5-arrow-button,
 .v5-contact-toggle,
-.v5-case-nav-item,
 .v5-player-close {
   transition-property: transform, color, background-color, opacity;
   transition-duration: 160ms, 200ms, 200ms, 200ms;
@@ -1326,7 +1347,6 @@ a:hover > .v5-arrow-xs {
 .v5-small-button:active,
 .v5-arrow-button:active,
 .v5-contact-toggle:active,
-.v5-case-nav-item:active,
 .v5-player-close:active {
   transform: scale(0.97);
 }
