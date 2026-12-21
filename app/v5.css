@@ -1314,14 +1314,6 @@ a:hover > .v5-arrow-xs {
 }
 
 /* Pages cross-fade into each other (Chrome, Safari 18+). */
-@view-transition {
-  navigation: auto;
-}
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 220ms;
-  animation-timing-function: var(--ease-out, ease-out);
-}
 
 @media (prefers-reduced-motion: reduce) {
   .v5-hero > .v5-arrow-button,
@@ -1342,71 +1334,134 @@ a:hover > .v5-arrow-xs {
   .v5-fun-img img {
     transition: none;
   }
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation: none;
-  }
 }
 
-/* ---------- Preloader ----------
-   0–600ms name rises in · hold · 900ms the grey frame slides out past the edges while the
-   name fades · 1300ms the white sheet fades and the page (already rendered) shows through. */
+/* ---------- Preloader and page transitions ----------
+   One curtain: a white sheet, a grey frame (the card's box-shadow, so it moves with a single
+   transform) and a title in the middle.
+   Intro (first page of a visit): 0–600ms name rises · 850ms frame opens past the edges while
+   the name fades · 1200ms the sheet fades and the rendered page shows through.
+   Page (any later page, or after a click): starts closed with the page title, opens at 150ms.
+   Leaving (click on a V5 link): sheet fades in, frame closes, new title rises, then navigate. */
 .v5 {
   --preload: 1250ms;
 }
-:root[data-v5-quick] .v5 {
-  --preload: 450ms;
+:root[data-v5-load='page'] .v5 {
+  --preload: 560ms;
 }
-.v5-preloader {
+.v5-curtain {
   position: fixed;
   inset: 0;
   z-index: 200;
   overflow: hidden;
   background: var(--white);
   pointer-events: none;
-  animation: v5-preload-out 300ms var(--ease-out) calc(var(--preload) - 50ms) both;
+  contain: strict;
 }
-/* The frame is the card's box-shadow, so it moves with a single transform. */
-.v5-preloader-card {
+.v5-curtain-card {
   position: absolute;
   inset: 20px;
   border-radius: 8px;
   box-shadow: 0 0 0 60px var(--grey-bg);
-  animation: v5-preload-frame 500ms var(--ease-in-out) calc(var(--preload) - 400ms) both;
+  will-change: transform;
 }
-.v5-preloader-txt {
+.v5-curtain-txt {
   position: absolute;
   top: 50%;
   left: 50%;
   width: min(690px, calc(100% - 40px));
-  translate: -50% -50%;
+  transform: translate(-50%, -50%);
   display: flex;
   flex-direction: column;
   gap: 8px;
   text-align: center;
-  animation: v5-preload-txt-out 250ms var(--ease-out) calc(var(--preload) - 400ms) both;
 }
-.v5-preloader-txt > * {
+.v5-curtain-txt > * {
   margin: 0;
+}
+
+/* Preloader */
+.v5-preloader {
+  animation: v5-curtain-out 300ms var(--ease-out) calc(var(--preload) - 50ms) both;
+}
+.v5-preloader .v5-curtain-card {
+  animation: v5-curtain-open 500ms var(--ease-in-out) calc(var(--preload) - 400ms) both;
+}
+.v5-preloader .v5-curtain-txt {
+  animation: v5-fade-out 250ms var(--ease-out) calc(var(--preload) - 400ms) both;
+}
+.v5-preloader-intro > * {
   animation: v5-rise 600ms var(--ease-out) both;
 }
-.v5-preloader-txt > :nth-child(2) {
+.v5-preloader-intro > :nth-child(2) {
   animation-delay: 70ms;
 }
-:root[data-v5-quick] .v5-preloader-txt > * {
-  animation: none;
+.v5-preloader-page,
+:root[data-v5-load='page'] .v5-preloader-intro {
+  display: none;
 }
-@keyframes v5-preload-frame {
+:root[data-v5-load='page'] .v5-preloader-page {
+  display: flex;
+}
+/* Nothing on the curtain or the first screen moves until the fonts are in. */
+:root:not([data-v5-go]) .v5-preloader,
+:root:not([data-v5-go]) .v5-preloader *,
+:root:not([data-v5-go]) .v5-hero > .v5-arrow-button,
+:root:not([data-v5-go]) .v5-case-head > .v5-arrow-button,
+:root:not([data-v5-go]) .v5-hero .v5-ttl > *,
+:root:not([data-v5-go]) .v5-case-head .v5-ttl > *,
+:root:not([data-v5-go]) .v5-case-hero-image {
+  animation-play-state: paused;
+}
+
+/* Leaving */
+.v5-leave {
+  visibility: hidden;
+  opacity: 0;
+}
+.v5-leave .v5-curtain-card {
+  transform: scale(1.12);
+}
+.v5-leave[data-on] {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  animation: v5-fade-in 220ms var(--ease-out) both;
+}
+.v5-leave[data-on] .v5-curtain-card {
+  animation: v5-curtain-close 520ms var(--ease-in-out) both;
+}
+.v5-leave[data-on] .v5-curtain-txt > * {
+  animation: v5-rise 450ms var(--ease-out) 140ms both;
+}
+.v5-leave[data-on] .v5-curtain-txt > :nth-child(2) {
+  animation-delay: 200ms;
+}
+
+@keyframes v5-curtain-open {
   to {
     transform: scale(1.12);
   }
 }
-@keyframes v5-preload-txt-out {
+@keyframes v5-curtain-close {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes v5-fade-out {
   to {
     opacity: 0;
   }
 }
-@keyframes v5-preload-out {
+@keyframes v5-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes v5-curtain-out {
   to {
     opacity: 0;
     visibility: hidden;
@@ -1437,9 +1492,9 @@ a:hover > .v5-arrow-xs {
   .v5 {
     --preload: 500ms;
   }
-  .v5-preloader-card,
-  .v5-preloader-txt,
-  .v5-preloader-txt > * {
+  .v5-preloader .v5-curtain-card,
+  .v5-preloader .v5-curtain-txt,
+  .v5-preloader-intro > * {
     animation: none;
   }
 }

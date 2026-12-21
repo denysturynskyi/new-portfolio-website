@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { HoverIcon } from './hover-icon';
-import { about, filters, home, works, type Experience, type FunTile, type WorkCategory } from './v5-content';
+import { about, filters, home, pageTitles, works, type Experience, type FunTile, type WorkCategory } from './v5-content';
 import { portfolio } from './content';
 
 /* Top-of-page progressive blur, as on ponder.dk: eight masked backdrop-blur layers. */
@@ -592,9 +592,21 @@ export function RevealObserver() {
     };
     root.classList.add('v5-reveal-ready');
     // Start once the preloader has gone, so the first blocks rise in view.
+    // The preloader's clock starts when the inline script sets data-v5-go (fonts ready).
     const shell = document.querySelector('.v5');
     const wait = shell ? parseFloat(getComputedStyle(shell).getPropertyValue('--preload')) || 0 : 0;
-    const timer = window.setTimeout(() => els.forEach(watch), Math.max(0, wait - 150));
+    let timer = 0;
+    const schedule = () => {
+      const goAt = (window as Window & { __v5GoAt?: number }).__v5GoAt ?? performance.now();
+      timer = window.setTimeout(() => els.forEach(watch), Math.max(0, goAt + wait - 150 - performance.now()));
+    };
+    const goMo = new MutationObserver(() => {
+      if (root.dataset.v5Go === undefined) return;
+      goMo.disconnect();
+      schedule();
+    });
+    if (root.dataset.v5Go !== undefined) schedule();
+    else goMo.observe(root, { attributes: true, attributeFilter: ['data-v5-go'] });
     // Cards that appear later (filter tabs) are shown straight away.
     const mo = new MutationObserver(() => {
       document.querySelectorAll<HTMLElement>(REVEAL).forEach((el) => {
@@ -607,10 +619,78 @@ export function RevealObserver() {
     mo.observe(document.body, { childList: true, subtree: true });
     return () => {
       window.clearTimeout(timer);
+      goMo.disconnect();
       observer.disconnect();
       mo.disconnect();
       root.classList.remove('v5-reveal-ready');
     };
   }, []);
   return null;
+}
+
+/* Page transitions. A click on a link to another V5 page closes the curtain over the current
+   page with the new page's title, then navigates; the new page opens with the same curtain
+   (its preloader in "page" mode), so the two halves read as one move. */
+const LEAVE_MS = 620;
+
+export function PageTransitions() {
+  const [target, setTarget] = useState<{ title: string; sub?: string } | null>(null);
+
+  useEffect(() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let timer = 0;
+    const onClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as Element | null)?.closest?.('a');
+      if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+      const url = new URL(a.href, location.href);
+      if (url.origin !== location.origin || url.pathname === location.pathname) return;
+      const page = pageTitles[url.pathname.replace(/\/$/, '') || '/'];
+      if (!page || reduce.matches) return;
+      e.preventDefault();
+      setTarget(page);
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => location.assign(url.href), LEAVE_MS);
+    };
+    // Warm the next page while the pointer is on its link.
+    const prefetched = new Set<string>();
+    const onOver = (e: PointerEvent) => {
+      const a = (e.target as Element | null)?.closest?.('a');
+      if (!a) return;
+      const url = new URL(a.href, location.href);
+      const key = url.pathname;
+      if (url.origin !== location.origin || key === location.pathname || prefetched.has(key)) return;
+      if (!pageTitles[key.replace(/\/$/, '') || '/']) return;
+      prefetched.add(key);
+      const link = document.createElement('link');
+      link.rel = 'prefetch';
+      link.href = key;
+      document.head.appendChild(link);
+    };
+    // Coming back from the next page out of the back-forward cache: open the curtain again.
+    const onShow = (e: PageTransitionEvent) => {
+      if (e.persisted) setTarget(null);
+    };
+    document.addEventListener('click', onClick);
+    document.addEventListener('pointerover', onOver);
+    window.addEventListener('pageshow', onShow);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener('click', onClick);
+      document.removeEventListener('pointerover', onOver);
+      window.removeEventListener('pageshow', onShow);
+    };
+  }, []);
+
+  return (
+    <div className="v5-curtain v5-leave" aria-hidden="true" data-on={target ? '' : undefined}>
+      <div className="v5-curtain-card" />
+      {target ? (
+        <div className="v5-curtain-txt">
+          <p className="v5-h">{target.title}</p>
+          {target.sub ? <p className="v5-sub">{target.sub}</p> : null}
+        </div>
+      ) : null}
+    </div>
+  );
 }

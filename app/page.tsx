@@ -4,7 +4,7 @@ import { NoteSection, SectionTitle, V5Shell } from './v5-shell';
 
 export default function Home() {
   return (
-    <V5Shell current="work">
+    <V5Shell current="work" path="/">
       <section className="v5-hero" aria-labelledby="v5-name">
         <SectionTitle title={home.name} subtitle={home.role} as="h1" id="v5-name" />
         <ScrollDownButton />

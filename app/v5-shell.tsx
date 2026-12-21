@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import './v5.css';
-import { home } from './v5-content';
-import { ContactButton, Grain, HeaderNav, PencilTrail, RevealObserver, ScrollEdge, type NavId } from './v5-home';
+import { home, pageTitles } from './v5-content';
+import { ContactButton, Grain, HeaderNav, PageTransitions, PencilTrail, RevealObserver, ScrollEdge, type NavId } from './v5-home';
 
 export function SectionTitle({
   title,
@@ -36,31 +36,44 @@ export function NoteSection({ id, title, subtitle, text }: { id: string; title: 
   );
 }
 
-/* Preloader (Figma 945:18517): name on a white card inside a grey frame. Pure CSS timeline,
-   so it never waits on scripts. The first page of a visit plays it in full; later pages
-   in the same tab get a short version (the inline script marks <html> before paint). */
-const PRELOAD_SCRIPT = `try{var k='v5-seen';if(sessionStorage.getItem(k))document.documentElement.dataset.v5Quick='';sessionStorage.setItem(k,'1')}catch(e){}`;
+/* Preloader (Figma 945:18517) and page transitions. A white sheet with a grey frame and a title.
+   The first page of a visit shows the name and role; any later page shows its own title, so a
+   click (which closes the curtain over the old page with the new title, see PageTransitions)
+   reads as one move. The inline script picks the mode before paint and starts the CSS timeline
+   only once the heading fonts are ready, so nothing swaps fonts mid-animation. */
+const PRELOAD_SCRIPT = `(function(){var d=document.documentElement,k='v5-seen';try{d.dataset.v5Load=sessionStorage.getItem(k)?'page':'intro';sessionStorage.setItem(k,'1')}catch(e){d.dataset.v5Load='intro'}
+var done=0;function go(){if(done)return;done=1;requestAnimationFrame(function(){requestAnimationFrame(function(){window.__v5GoAt=performance.now();d.dataset.v5Go=''})})}
+setTimeout(go,1200);try{Promise.all([document.fonts.load('400 28px "Libre Baskerville"'),document.fonts.load('400 16px Geist')]).then(go,go)}catch(e){go()}})()`;
 
-function Preloader() {
+function Preloader({ path }: { path: string }) {
+  const page = pageTitles[path];
   return (
     <>
-      <script dangerouslySetInnerHTML={{ __html: PRELOAD_SCRIPT }} />
-      <div className="v5-preloader" aria-hidden="true">
-        <div className="v5-preloader-card" />
-        <div className="v5-preloader-txt">
+      <div className="v5-curtain v5-preloader" aria-hidden="true">
+        <div className="v5-curtain-card" />
+        <div className="v5-curtain-txt v5-preloader-intro">
           <p className="v5-h">{home.name}</p>
           <p className="v5-sub">{home.role}</p>
         </div>
+        <div className="v5-curtain-txt v5-preloader-page">
+          <p className="v5-h">{page?.title ?? home.name}</p>
+          {page?.sub ? <p className="v5-sub">{page.sub}</p> : null}
+        </div>
       </div>
+      <script dangerouslySetInnerHTML={{ __html: PRELOAD_SCRIPT }} />
+      <noscript>
+        <style>{'.v5-preloader{display:none}'}</style>
+      </noscript>
     </>
   );
 }
 
 /* Header, footer and page effects shared by the V5 pages. */
-export function V5Shell({ current, children }: { current: NavId; children: ReactNode }) {
+export function V5Shell({ current, path, children }: { current: NavId; path: string; children: ReactNode }) {
   return (
     <div className="v5">
-      <Preloader />
+      <Preloader path={path} />
+      <PageTransitions />
       <ScrollEdge />
       <PencilTrail />
       <Grain />

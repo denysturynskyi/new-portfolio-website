@@ -174,3 +174,11 @@ export const fun = {
     ],
   },
 };
+
+/* Titles shown on the page-transition curtain, by path. Add a case here when it gets a V5 page. */
+export const pageTitles: Record<string, { title: string; sub?: string }> = {
+  '/': { title: 'Work' },
+  '/about': { title: 'About' },
+  '/fun': { title: 'Fun' },
+  '/work/active-lens': { title: 'Active Lens AI', sub: 'AI call assistant' },
+};

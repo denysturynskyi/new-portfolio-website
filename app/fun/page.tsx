@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function FunPage() {
   return (
-    <V5Shell current="fun">
+    <V5Shell current="fun" path="/fun">
       <section className="v5-hero" aria-labelledby="v5-fun-h">
         <SectionTitle title={fun.title} subtitle={fun.subtitle} as="h1" id="v5-fun-h" />
         <ScrollDownButton target="fun-grid" label="Scroll to pictures" />

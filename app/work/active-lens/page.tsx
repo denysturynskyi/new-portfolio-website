@@ -36,7 +36,7 @@ const LIVE = 'https://www.activelens.ai/';
 
 export default function ActiveLensCase() {
   return (
-    <V5Shell current="work">
+    <V5Shell current="work" path="/work/active-lens">
       <CaseHero
         title="Active Lens AI"
         subtitle="AI call assistant"

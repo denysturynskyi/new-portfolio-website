@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <V5Shell current="about">
+    <V5Shell current="about" path="/about">
       <section className="v5-hero" aria-labelledby="v5-about-h">
         <SectionTitle title={about.title} subtitle={about.subtitle} as="h1" id="v5-about-h" />
         <ScrollDownButton target="experience" label="Scroll to experience" />
