@@ -227,6 +227,17 @@ body:has(.v5) {
 a.v5-nav-item:hover {
   color: var(--grey-700);
 }
+/* Header nav: a small dock, like the case logo bar. The item under the cursor grows, its
+   neighbours grow a little; no plate. Uses scale so the press scale (transform) still works. */
+@media (hover: hover) and (pointer: fine) {
+  .v5-nav:hover .v5-nav-item:hover {
+    scale: 1.14;
+  }
+  .v5-nav-item:hover + .v5-nav-item,
+  .v5-nav-item:has(+ .v5-nav-item:hover) {
+    scale: 1.05;
+  }
+}
 .v5-nav-item[aria-disabled='true'] {
   cursor: default;
 }
@@ -1490,6 +1501,11 @@ a:hover > .v5-arrow-xs {
     box-shadow: 0 0 0 2px var(--grey-200);
   }
 }
+.v5-nav-item {
+  transition-property: transform, color, scale;
+  transition-duration: 160ms, 200ms, 320ms;
+  transition-timing-function: var(--ease-out);
+}
 .v5-contact {
   transition:
     width 0.45s var(--ease),
@@ -1645,6 +1661,13 @@ a:hover > .v5-arrow-xs {
   from {
     opacity: 0;
     filter: blur(2px);
+  }
+}
+/* Hover retype: starts from a faint letter, not from nothing, so the label never blinks out. */
+@keyframes v5-type-hover {
+  from {
+    opacity: 0.15;
+    filter: blur(3px);
   }
 }
 
@@ -1824,7 +1847,7 @@ a:hover > .v5-arrow-xs {
    a touch quicker). */
 @media (hover: hover) and (pointer: fine) {
   :is(.v5-nav-item:not([aria-current]), .v5-tab:not([aria-selected='true']), .v5-button-grey, .v5-small-button, .v5-contact-toggle, .v5-fun-tile):hover .v5-ch {
-    animation: v5-type 240ms var(--ease-out) calc(var(--i) * 16ms) both;
+    animation: v5-type-hover 520ms var(--ease-out) calc(var(--i) * 34ms) both;
   }
 }
 @media (prefers-reduced-motion: reduce) {
