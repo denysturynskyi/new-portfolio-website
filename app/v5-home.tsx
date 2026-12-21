@@ -131,11 +131,10 @@ export function ScrollDownButton({ target = 'showreel', label = 'Scroll to showr
 }
 
 /* Showreel: the 4:3 video sits in a wider frame and moves up as the frame scrolls through
-   the viewport. On hover the "Watch showreel" button follows the cursor. Click opens it with sound. */
+   the viewport. On hover the glass "Roll the tape" button (CardCta) follows the cursor. Click opens it with sound. */
 export function Showreel() {
   const frame = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
-  const button = useRef<HTMLSpanElement>(null);
   const [hover, setHover] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -166,47 +165,6 @@ export function Showreel() {
     return () => {
       window.removeEventListener('scroll', request);
       window.removeEventListener('resize', request);
-      cancelAnimationFrame(raf);
-    };
-  }, []);
-
-  // Cursor-following button, eased toward the pointer; returns to the centre on leave.
-  useEffect(() => {
-    const el = frame.current;
-    const btn = button.current;
-    if (!el || !btn) return;
-    const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
-    let x = 0;
-    let y = 0;
-    let tx = 0;
-    let ty = 0;
-    let raf = 0;
-    const tick = () => {
-      x += (tx - x) * 0.2;
-      y += (ty - y) * 0.2;
-      btn.style.transform = `translate3d(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px), 0)`;
-      raf = Math.abs(tx - x) > 0.1 || Math.abs(ty - y) > 0.1 ? requestAnimationFrame(tick) : 0;
-    };
-    const go = () => {
-      if (!raf) raf = requestAnimationFrame(tick);
-    };
-    const move = (e: PointerEvent) => {
-      if (!fine.matches || e.pointerType !== 'mouse') return;
-      const rect = el.getBoundingClientRect();
-      tx = e.clientX - (rect.left + rect.width / 2);
-      ty = e.clientY - (rect.top + rect.height / 2);
-      go();
-    };
-    const leave = () => {
-      tx = 0;
-      ty = 0;
-      go();
-    };
-    el.addEventListener('pointermove', move);
-    el.addEventListener('pointerleave', leave);
-    return () => {
-      el.removeEventListener('pointermove', move);
-      el.removeEventListener('pointerleave', leave);
       cancelAnimationFrame(raf);
     };
   }, []);
@@ -242,9 +200,7 @@ export function Showreel() {
           preload="auto"
           aria-hidden="true"
         />
-        <span ref={button} className="v5-play" aria-hidden="true">
-          Roll the tape
-        </span>
+        <CardCta label="Roll the tape" />
       </div>
       {open && <ShowreelPlayer onClose={() => setOpen(false)} />}
     </section>
@@ -808,9 +764,9 @@ export function CaseNavLabel() {
   );
 }
 
-/* Glass "Read the story" button on a case card: shows on hover, starts where the pointer comes
+/* Glass button on a case card ("Read the story") and on the showreel ("Roll the tape"): shows on hover, starts where the pointer comes
    in and follows it with a little lag, like the showreel button. Mouse only. */
-export function CardCta() {
+export function CardCta({ label = 'Read the story' }: { label?: string }) {
   const btn = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
@@ -867,7 +823,7 @@ export function CardCta() {
 
   return (
     <span ref={btn} className="v5-card-cta" aria-hidden="true">
-      <span>Read the story</span>
+      <span>{label}</span>
     </span>
   );
 }
