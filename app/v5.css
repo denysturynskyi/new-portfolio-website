@@ -227,15 +227,21 @@ body:has(.v5) {
 a.v5-nav-item:hover {
   color: var(--grey-700);
 }
-/* Header nav: a small dock, like the case logo bar. The item under the cursor grows, its
-   neighbours grow a little; no plate. Uses scale so the press scale (transform) still works. */
+/* Header nav: the section stretches under the cursor, like the Contact plate. The hovered item
+   widens, its neighbours a little; the text keeps its size. */
+.v5-nav {
+  transition: box-shadow 260ms var(--ease-out);
+}
 @media (hover: hover) and (pointer: fine) {
-  .v5-nav:hover .v5-nav-item:hover {
-    scale: 1.14;
+  .v5-nav:hover {
+    box-shadow: 0 0 0 2px var(--grey-bg);
+  }
+  .v5-nav-item:hover {
+    padding-inline: 16px;
   }
   .v5-nav-item:hover + .v5-nav-item,
   .v5-nav-item:has(+ .v5-nav-item:hover) {
-    scale: 1.05;
+    padding-inline: 12px;
   }
 }
 .v5-nav-item[aria-disabled='true'] {
@@ -1502,7 +1508,7 @@ a:hover > .v5-arrow-xs {
   }
 }
 .v5-nav-item {
-  transition-property: transform, color, scale;
+  transition-property: transform, color, padding;
   transition-duration: 160ms, 200ms, 320ms;
   transition-timing-function: var(--ease-out);
 }
