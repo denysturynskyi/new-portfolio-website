@@ -282,9 +282,13 @@ a.v5-nav-item:hover {
   gap: 8px;
   font-size: 14px;
   line-height: 20px;
-  color: var(--grey-700);
+  color: var(--grey-600); /* Button Contact, Default (Figma 932:8321) */
   cursor: pointer;
   transition: opacity 0.2s;
+}
+.v5-contact:hover .v5-contact-toggle,
+.v5-contact-toggle:focus-visible {
+  color: var(--grey-700); /* Hover (932:8323) */
 }
 .v5-contact[data-open='true'] .v5-contact-toggle {
   opacity: 0;
