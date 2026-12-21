@@ -719,6 +719,8 @@ const LEAVE_MIN_MS = 620;
 const LEAVE_TYPE_DELAY = 180;
 const TYPE_MS = 320;
 
+const LEAVE_FADE_MS = 260; // keep in step with --v5-leave-fade in v5.css
+
 export function PageTransitions() {
   const [target, setTarget] = useState<{ title: string; sub?: string } | null>(null);
 
@@ -734,10 +736,12 @@ export function PageTransitions() {
       const page = pageTitles[url.pathname.replace(/\/$/, '') || '/'];
       if (!page || reduce.matches) return;
       e.preventDefault();
+      // The page being left fades out first (like ponder.dk), then the curtain closes over it.
+      document.documentElement.dataset.v5Leaving = '';
       setTarget(page);
       window.clearTimeout(timer);
       const letters = typeLength(page.title) + typeLength(page.sub ?? '');
-      const wait = Math.max(LEAVE_MIN_MS, LEAVE_TYPE_DELAY + letters * TYPE_STEP_MS + TYPE_MS);
+      const wait = LEAVE_FADE_MS + Math.max(LEAVE_MIN_MS, LEAVE_TYPE_DELAY + letters * TYPE_STEP_MS + TYPE_MS);
       timer = window.setTimeout(() => location.assign(url.href), wait);
     };
     // Warm the next page while the pointer is on its link.
@@ -757,7 +761,9 @@ export function PageTransitions() {
     };
     // Coming back from the next page out of the back-forward cache: open the curtain again.
     const onShow = (e: PageTransitionEvent) => {
-      if (e.persisted) setTarget(null);
+      if (!e.persisted) return;
+      delete document.documentElement.dataset.v5Leaving;
+      setTarget(null);
     };
     document.addEventListener('click', onClick);
     document.addEventListener('pointerover', onOver);

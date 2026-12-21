@@ -1800,17 +1800,28 @@ a:hover > .v5-arrow-xs {
 .v5-leave .v5-curtain-card {
   transform: scale(1.12);
 }
+/* Leaving: the page simply fades out (like ponder.dk), then the curtain closes over the blank page.
+   --v5-leave-fade matches LEAVE_FADE_MS in v5-home.tsx. */
+:root {
+  --v5-leave-fade: 260ms;
+}
+:root[data-v5-leaving] .v5 > main,
+:root[data-v5-leaving] .v5 > .v5-footer,
+:root[data-v5-leaving] .v5-robot {
+  animation: v5-fade-out var(--v5-leave-fade) ease both;
+  pointer-events: none;
+}
 .v5-leave[data-on] {
   visibility: visible;
   opacity: 1;
   pointer-events: auto;
-  animation: v5-fade-in 220ms var(--ease-out) both;
+  animation: v5-fade-in 220ms var(--ease-out) var(--v5-leave-fade) both;
 }
 .v5-leave[data-on] .v5-curtain-card {
-  animation: v5-curtain-close 520ms var(--ease-in-out) both;
+  animation: v5-curtain-close 520ms var(--ease-in-out) var(--v5-leave-fade) both;
 }
 .v5-leave[data-on] .v5-ch {
-  animation: v5-type 320ms var(--ease-out) calc(180ms + var(--i) * 18ms) both;
+  animation: v5-type 320ms var(--ease-out) calc(var(--v5-leave-fade) + 180ms + var(--i) * 18ms) both;
 }
 
 @keyframes v5-curtain-open {
