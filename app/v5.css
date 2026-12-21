@@ -810,7 +810,7 @@ a:hover > .v5-arrow-xs {
 /* Each logo is a window onto one sprite (about-logos.svg), painted with the text colour. */
 .v5-logo-mark {
   height: 16px;
-  background: var(--grey-500);
+  background: var(--grey-400); /* #A6A6A6, Figma logowall 945:19071 */
   -webkit-mask: url('/assets/v5/about-logos.svg') no-repeat;
   mask: url('/assets/v5/about-logos.svg') no-repeat;
   -webkit-mask-size: 534px 16px;
