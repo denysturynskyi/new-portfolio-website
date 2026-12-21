@@ -1,3 +1,4 @@
+import { TypeText } from '../../v5-type';
 import type { Metadata } from 'next';
 import { CaseCards, CaseHero, CaseImage, CaseList, CaseNav, CaseText, type CaseLink } from '../../v5-case';
 import { CaseSidebar } from '../../v5-home';
@@ -52,7 +53,7 @@ export default function ActiveLensCase() {
         <section id="overview" className="v5-case-section v5-case-section-intro">
           <div className="v5-case-intro">
             <div>
-              <h2 className="v5-case-h1">Overview</h2>
+              <h2 className="v5-case-h1"><TypeText text="Overview" /></h2>
               <p>Redesigning an AI meeting assistant from passive summaries to real-time intelligence.</p>
             </div>
             <p>

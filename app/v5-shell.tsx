@@ -9,7 +9,7 @@ export function SectionTitle({
   subtitle,
   as: Tag = 'h2',
   id,
-  typed = Tag === 'h1',
+  typed = true,
 }: {
   title: string;
   subtitle: string;
@@ -30,7 +30,7 @@ export function SectionTitle({
 export function NoteSection({ id, title, subtitle, text }: { id: string; title: string; subtitle: string; text: string[] }) {
   return (
     <section id={id} className="v5-about" aria-labelledby={`${id}-title`}>
-      <SectionTitle title={title} subtitle={subtitle} id={`${id}-title`} typed />
+      <SectionTitle title={title} subtitle={subtitle} id={`${id}-title`} />
       <div className="v5-about-text">
         {text.map((t) => (
           <p key={t}>{t}</p>

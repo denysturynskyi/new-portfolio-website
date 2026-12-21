@@ -567,6 +567,7 @@ const REVEAL = [
   '.v5-case-image',
   '.v5-case-intro',
   '.v5-footer > *',
+  '.v5-case-side',
 ].join(',');
 
 export function RevealObserver() {

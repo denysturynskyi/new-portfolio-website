@@ -1477,16 +1477,35 @@ a:hover > .v5-arrow-xs {
   }
 }
 
-/* Short note: the title types in when the section scrolls into view, instead of rising. */
+/* Headings type in when their block scrolls into view (same letters as the page title). A block
+   that is only a title (Short note) types without rising; other blocks rise while their
+   heading types. */
 .v5-reveal-ready .v5-about > .v5-ttl[data-reveal]:not([data-revealed]) {
   opacity: 1;
   transform: none;
 }
-.v5-reveal-ready .v5-about > .v5-ttl[data-reveal]:not([data-revealed]) .v5-ch {
+.v5-reveal-ready [data-reveal]:not([data-revealed]) .v5-ch {
   opacity: 0;
 }
-.v5-reveal-ready .v5-about > .v5-ttl[data-revealed] .v5-ch {
-  animation: v5-type 320ms var(--ease-out) calc(var(--i) * 18ms) both;
+.v5-reveal-ready [data-revealed] .v5-ch {
+  animation: v5-type 320ms var(--ease-out) calc(var(--reveal-delay, 0ms) + 80ms + var(--i) * 18ms) both;
+}
+
+/* Header and the case bar come in with the page title, after the curtain. */
+.v5-header > *,
+.v5-case-bar {
+  animation: v5-rise 700ms var(--ease-out) both;
+  animation-delay: calc(var(--preload) + var(--rise-step, 0ms));
+}
+.v5-header > :nth-child(2) {
+  --rise-step: 50ms;
+}
+.v5-header > :nth-child(3) {
+  --rise-step: 100ms;
+}
+:root:not([data-v5-go]) .v5-header > *,
+:root:not([data-v5-go]) .v5-case-bar {
+  animation-play-state: paused;
 }
 
 /* Leaving */
@@ -1568,6 +1587,8 @@ a:hover > .v5-arrow-xs {
   .v5-preloader .v5-curtain-card,
   .v5-preloader .v5-curtain-txt,
   .v5-preloader-intro > *,
+  .v5-header > *,
+  .v5-case-bar,
   .v5-ch {
     animation: none !important;
     opacity: 1 !important;

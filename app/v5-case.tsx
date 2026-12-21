@@ -95,7 +95,7 @@ export function CaseHero({
 export function CaseText({ title, children }: { title?: string; children: ReactNode }) {
   return (
     <div className="v5-case-text">
-      {title && <h2 className="v5-case-h2">{title}</h2>}
+      {title && <h2 className="v5-case-h2"><TypeText text={title} /></h2>}
       <div className="v5-case-body">{children}</div>
     </div>
   );
