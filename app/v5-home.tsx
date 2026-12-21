@@ -243,7 +243,7 @@ export function Showreel() {
           aria-hidden="true"
         />
         <span ref={button} className="v5-play" aria-hidden="true">
-          Watch showreel
+          Roll the tape
         </span>
       </div>
       {open && <ShowreelPlayer onClose={() => setOpen(false)} />}
@@ -310,6 +310,7 @@ export function WorkGrid() {
               </div>
               <div className="v5-card-image">
                 <img src={w.image} alt="" loading="lazy" />
+                {w.href ? <CardCta /> : null}
               </div>
             </>
           );
@@ -803,6 +804,70 @@ export function CaseNavLabel() {
         <span className="v5-case-nav-label-txt" />
       </span>
       <span className="v5-case-nav-label-measure" />
+    </span>
+  );
+}
+
+/* Glass "Read the story" button on a case card: shows on hover, starts where the pointer comes
+   in and follows it with a little lag, like the showreel button. Mouse only. */
+export function CardCta() {
+  const btn = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const b = btn.current;
+    const box = b?.parentElement;
+    if (!b || !box) return;
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+    let x = 0;
+    let y = 0;
+    let tx = 0;
+    let ty = 0;
+    let raf = 0;
+    const place = () => {
+      b.style.transform = `translate3d(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px), 0)`;
+    };
+    const tick = () => {
+      x += (tx - x) * 0.2;
+      y += (ty - y) * 0.2;
+      place();
+      raf = Math.abs(tx - x) > 0.1 || Math.abs(ty - y) > 0.1 ? requestAnimationFrame(tick) : 0;
+    };
+    const target = (e: PointerEvent) => {
+      const r = box.getBoundingClientRect();
+      tx = e.clientX - r.left;
+      ty = e.clientY - r.top;
+    };
+    const enter = (e: PointerEvent) => {
+      if (!fine.matches || e.pointerType !== 'mouse') return;
+      target(e);
+      x = tx;
+      y = ty;
+      place();
+      box.dataset.cta = '';
+    };
+    const move = (e: PointerEvent) => {
+      if (!fine.matches || e.pointerType !== 'mouse') return;
+      if (box.dataset.cta === undefined) enter(e);
+      target(e);
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    const leave = () => {
+      delete box.dataset.cta;
+    };
+    box.addEventListener('pointerenter', enter);
+    box.addEventListener('pointermove', move);
+    box.addEventListener('pointerleave', leave);
+    return () => {
+      box.removeEventListener('pointerenter', enter);
+      box.removeEventListener('pointermove', move);
+      box.removeEventListener('pointerleave', leave);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  return (
+    <span ref={btn} className="v5-card-cta" aria-hidden="true">
+      <span>Read the story</span>
     </span>
   );
 }
