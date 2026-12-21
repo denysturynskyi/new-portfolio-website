@@ -264,7 +264,9 @@ export function WorkGrid() {
             <>
               <div className="v5-card-name">
                 <img src={w.logo} width="16" height="16" alt="" />
-                <h3>{w.title}</h3>
+                <h3>
+                  <TypeText text={w.title} />
+                </h3>
               </div>
               <div className="v5-card-image">
                 <img src={w.image} alt="" loading="lazy" />
@@ -867,7 +869,9 @@ export function CardCta({ label = 'Read the story' }: { label?: string }) {
 
   return (
     <span ref={btn} className="v5-card-cta" aria-hidden="true">
-      <span>{label}</span>
+      <span>
+        <TypeText text={label} />
+      </span>
     </span>
   );
 }

@@ -1871,3 +1871,18 @@ a:hover > .v5-arrow-xs {
     animation: none;
   }
 }
+
+/* Work cards: the same blur sweep on the card title and on the glass button when the card is
+   hovered (also the showreel button). */
+@media (hover: hover) and (pointer: fine) {
+  .v5-card a:hover .v5-card-name .v5-ch,
+  .v5 [data-cta] > .v5-card-cta .v5-ch {
+    animation: v5-blur-sweep 520ms ease-in-out calc(var(--i) * 45ms) both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v5-card a:hover .v5-card-name .v5-ch,
+  .v5 [data-cta] > .v5-card-cta .v5-ch {
+    animation: none;
+  }
+}
