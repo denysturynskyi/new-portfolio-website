@@ -7,7 +7,7 @@ import { SYSTEM_PROMPT } from './knowledge';
 
 const env = (name: string) => (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env?.[name];
 
-const MODEL = env('CHAT_MODEL') || 'claude-opus-5-5';
+const MODEL = env('CHAT_MODEL') || 'claude-haiku-5-5';
 const QUESTIONS_PER_DAY = 5; // per visitor IP, the same limit the page shows
 const DAILY_TOTAL = 400; // per server instance, a guard against abuse
 const MAX_QUESTION = 300;
