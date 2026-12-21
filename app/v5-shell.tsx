@@ -81,9 +81,20 @@ function Preloader({ path }: { path: string }) {
 }
 
 /* Header, footer and page effects shared by the V5 pages. */
-export function V5Shell({ current, path, children }: { current: NavId; path: string; children: ReactNode }) {
+export function V5Shell({
+  current,
+  path,
+  children,
+  footer = true,
+}: {
+  current: NavId;
+  path: string;
+  children: ReactNode;
+  /** The chat page fills the screen and has no footer. */
+  footer?: boolean;
+}) {
   return (
-    <div className="v5">
+    <div className={footer ? 'v5' : 'v5 v5-no-footer'}>
       {/* React hoists these into <head>. */}
       <link rel="preload" href="/assets/libre-baskerville-400-latin.woff2" as="font" type="font/woff2" crossOrigin="" />
       <link rel="preload" href="/assets/geist-latin.woff2" as="font" type="font/woff2" crossOrigin="" />
@@ -102,6 +113,7 @@ export function V5Shell({ current, path, children }: { current: NavId; path: str
       </header>
       <main id="top">{children}</main>
       <script dangerouslySetInnerHTML={{ __html: LIFT_SCRIPT }} />
+      {footer ? (
       <footer className="v5-footer">
         <div className="v5-social">
           {home.social.map((s) => (
@@ -117,6 +129,7 @@ export function V5Shell({ current, path, children }: { current: NavId; path: str
         </div>
         <p className="v5-footer-name">{home.footer}</p>
       </footer>
+      ) : null}
     </div>
   );
 }

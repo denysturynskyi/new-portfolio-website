@@ -1,0 +1,266 @@
+'use client';
+
+import { useEffect, useRef, useState, type FormEvent, type SyntheticEvent } from 'react';
+import { HoverIcon } from '../hover-icon';
+import { WEB3FORMS_KEY } from '../header-email-button';
+import { chat } from '../v5-content';
+
+/* Chat page (Figma 945:19157 empty, 952:19774 dialog, 952:20201 popup).
+   Questions go to /api/chat, which answers only from the case files. */
+
+type Msg = { id: number; q: string; a?: string; source?: string; unknown?: boolean; pending?: boolean };
+
+const STORE = 'v5-chat';
+const DAY = 24 * 60 * 60 * 1000;
+
+function loadLeft(): number {
+  try {
+    const raw = localStorage.getItem(`${STORE}-left`);
+    if (!raw) return chat.limit;
+    const { left, at } = JSON.parse(raw) as { left: number; at: number };
+    return Date.now() - at > DAY ? chat.limit : left;
+  } catch {
+    return chat.limit;
+  }
+}
+
+function saveLeft(left: number) {
+  try {
+    const raw = localStorage.getItem(`${STORE}-left`);
+    const at = raw ? (JSON.parse(raw) as { at: number }).at : Date.now();
+    localStorage.setItem(`${STORE}-left`, JSON.stringify({ left, at: Date.now() - at > DAY ? Date.now() : at }));
+  } catch {
+    /* private mode */
+  }
+}
+
+export function ChatClient() {
+  const [msgs, setMsgs] = useState<Msg[]>([]);
+  const [left, setLeft] = useState(chat.limit);
+  const [text, setText] = useState('');
+  const [writeOpen, setWriteOpen] = useState(false);
+  const list = useRef<HTMLDivElement>(null);
+  const input = useRef<HTMLInputElement>(null);
+  const busy = msgs.some((m) => m.pending);
+
+  // Keep the dialog of this visit when the visitor comes back from another page.
+  useEffect(() => {
+    setLeft(loadLeft());
+    try {
+      const saved = sessionStorage.getItem(STORE);
+      if (saved) setMsgs((JSON.parse(saved) as Msg[]).filter((m) => !m.pending));
+    } catch {
+      /* ignore */
+    }
+  }, []);
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(STORE, JSON.stringify(msgs.filter((m) => !m.pending)));
+    } catch {
+      /* ignore */
+    }
+    const el = list.current;
+    if (el) el.scrollTo({ top: el.scrollHeight, behavior: msgs.length > 1 ? 'smooth' : 'auto' });
+  }, [msgs]);
+
+  async function ask(question: string) {
+    const q = question.trim().slice(0, 300);
+    if (!q || busy || left <= 0) return;
+    const id = Date.now();
+    const history = msgs.filter((m) => m.a && !m.unknown).map((m) => ({ q: m.q, a: m.a }));
+    setMsgs((all) => [...all, { id, q, pending: true }]);
+    setText('');
+    let next = left - 1;
+    let reply: Partial<Msg> = { unknown: true };
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: q, history }),
+      });
+      if (res.status === 429) next = 0;
+      else if (res.ok) {
+        const data = (await res.json()) as { answer: string; source: string; unknown: boolean; left?: number };
+        reply = data.unknown ? { unknown: true } : { a: data.answer, source: data.source, unknown: false };
+        if (typeof data.left === 'number') next = Math.min(next, data.left);
+      }
+    } catch {
+      /* network error: the fallback answer below */
+    }
+    setLeft(next);
+    saveLeft(next);
+    setMsgs((all) => all.map((m) => (m.id === id ? { ...m, ...reply, pending: false } : m)));
+  }
+
+  function submit(e: FormEvent) {
+    e.preventDefault();
+    void ask(text);
+  }
+
+  const out = left <= 0;
+
+  return (
+    <>
+      <div className="v5-chat-body">
+        <div className="v5-chat-list" ref={list} aria-live="polite">
+          {msgs.map((m) => (
+            <div key={m.id} className="v5-chat-turn">
+              <p className="v5-chat-q">{m.q}</p>
+              {m.pending ? (
+                <p className="v5-chat-wait" aria-label="Thinking">
+                  <span />
+                  <span />
+                  <span />
+                </p>
+              ) : (
+                <div className="v5-chat-a">
+                  {m.unknown ? (
+                    <p>
+                      I don’t know that yet. Please{' '}
+                      <button type="button" className="v5-chat-write" onClick={() => setWriteOpen(true)}>
+                        Write to Denys
+                      </button>
+                      , he will answer himself.
+                    </p>
+                  ) : (
+                    <p>{m.a}</p>
+                  )}
+                  <p className="v5-chat-source">Source: {m.unknown ? 'everywhere' : m.source}</p>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+        {msgs.length === 0 ? (
+          <ul className="v5-chat-tips" aria-label="Question ideas">
+            {chat.tips.map((t) => (
+              <li key={t}>
+                <button type="button" className="v5-chat-tip" onClick={() => void ask(t)}>
+                  {t}
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
+      <form className="v5-chat-composer" onSubmit={submit} data-ready={text.trim().length > 0 && !busy && !out}>
+        <label className="v5-visually-hidden" htmlFor="v5-chat-input">
+          Your question
+        </label>
+        <input
+          id="v5-chat-input"
+          ref={input}
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          maxLength={300}
+          autoComplete="off"
+          disabled={out}
+          placeholder={out ? 'That was the last question. Write to Denys instead' : 'Type a question...'}
+        />
+        {out ? (
+          <button type="button" className="v5-chat-write" onClick={() => setWriteOpen(true)}>
+            Write to Denys
+          </button>
+        ) : (
+          <button type="submit" className="v5-chat-send" aria-label="Send" disabled={!text.trim() || busy}>
+            <span />
+          </button>
+        )}
+      </form>
+      <WriteDialog open={writeOpen} onClose={() => setWriteOpen(false)} />
+    </>
+  );
+}
+
+type Status = 'idle' | 'sending' | 'sent' | 'error';
+
+/* "Write your message" popup. Sends through Web3Forms to Denys's email, like the old Say hi form. */
+function WriteDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const [status, setStatus] = useState<Status>('idle');
+
+  useEffect(() => {
+    const d = ref.current;
+    if (!d) return;
+    if (open && !d.open) {
+      setStatus('idle');
+      d.showModal();
+    }
+    if (!open && d.open) d.close();
+  }, [open]);
+
+  useEffect(() => {
+    const d = ref.current;
+    if (!d) return;
+    const onClick = (e: MouseEvent) => {
+      if (e.target === d) d.close();
+    };
+    d.addEventListener('click', onClick);
+    return () => d.removeEventListener('click', onClick);
+  }, []);
+
+  async function send(e: SyntheticEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (status === 'sending') return;
+    const form = e.currentTarget;
+    const field = (n: string) => (form.elements.namedItem(n) as HTMLInputElement | HTMLTextAreaElement).value.trim();
+    setStatus('sending');
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: `Portfolio chat: message from ${field('name')}`,
+          from_name: 'Portfolio chat',
+          name: field('name'),
+          email: field('email'),
+          message: field('message'),
+        }),
+      });
+      const data = (await res.json()) as { success?: boolean };
+      if (!data.success) throw new Error('not sent');
+      setStatus('sent');
+      form.reset();
+      window.setTimeout(() => ref.current?.close(), 1600);
+    } catch {
+      setStatus('error');
+    }
+  }
+
+  return (
+    <dialog ref={ref} className="v5-write" aria-labelledby="v5-write-title" onClose={onClose}>
+      <form className="v5-write-card" onSubmit={send}>
+        <button type="button" className="v5-close v5-write-close" aria-label="Close" onClick={() => ref.current?.close()}>
+          <HoverIcon name="chevrons-down-up" trigger=".v5-write-close" className="v5-icon" />
+        </button>
+        <div className="v5-write-head">
+          <h2 id="v5-write-title">{status === 'sent' ? 'Thank you, sent' : 'Write your message'}</h2>
+          <p>{status === 'sent' ? 'Denys will answer by email.' : 'One more option to get in touch with me.'}</p>
+        </div>
+        <div className="v5-write-fields">
+          <input name="name" required maxLength={80} placeholder="Your name" aria-label="Your name" autoComplete="name" />
+          <input name="email" type="email" required maxLength={120} placeholder="Email" aria-label="Email" autoComplete="email" />
+          <textarea name="message" required maxLength={2000} placeholder="Message..." aria-label="Message" rows={3} />
+        </div>
+        <button type="submit" className="v5-write-send" disabled={status === 'sending'}>
+          <span>{status === 'sending' ? 'Sending...' : status === 'error' ? 'Try again' : 'Send'}</span>
+          <HoverIcon name="forward" trigger=".v5-write-send" className="v5-icon" />
+        </button>
+      </form>
+    </dialog>
+  );
+}
+
+/* Robot with a cup of tea (4 s loop). Hover shrinks it a little; a click sends a blur wave
+   from the bottom up, like the blur that sweeps across button labels. */
+export function ChatRobot() {
+  const [wave, setWave] = useState(0);
+  return (
+    <div className="v5-robot" aria-hidden="true" onClick={() => setWave((n) => n + 1)}>
+      <video src="/assets/v5/robot-tea.mp4" autoPlay muted loop playsInline preload="auto" />
+      {wave ? <span key={wave} className="v5-robot-wave" /> : null}
+    </div>
+  );
+}

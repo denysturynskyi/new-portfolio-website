@@ -197,9 +197,23 @@ export const fun = {
 
 /* Page titles (the hero h1 and its subtitle) by path, typed on the page-transition curtain.
    Keep them equal to each page's hero. Add a case here when it gets a V5 page. */
+/* Chat page (Figma 952:19842). The answers come from app/api/chat/knowledge.ts. */
+export const chat = {
+  title: 'Ask me about Denys’s work',
+  subtitle: 'Your limit 5 questions, yeah, let’s start with that',
+  limit: 5,
+  tips: [
+    'What has Denys worked on in AI?',
+    'How many years of experience does he have?',
+    'What roles is he looking for?',
+    'What did he do at Fairo?',
+  ],
+};
+
 export const pageTitles: Record<string, { title: string; sub?: string }> = {
   '/': { title: home.name, sub: home.role },
   '/about': { title: about.title, sub: about.subtitle },
   '/fun': { title: fun.title, sub: fun.subtitle },
   '/work/active-lens': { title: 'Active Lens AI', sub: 'AI call assistant' },
+  '/chat': { title: chat.title, sub: chat.subtitle },
 };

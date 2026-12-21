@@ -1529,6 +1529,10 @@ a:hover > .v5-arrow-xs {
 .v5-small-button:active,
 .v5-arrow-button:active,
 .v5-contact-toggle:active,
+.v5-ask:not([aria-current]):active,
+.v5-chat-tip:active,
+.v5-chat-write:active,
+.v5-write-send:active,
 .v5-player-close:active {
   transform: scale(0.97);
 }
@@ -1677,12 +1681,14 @@ a:hover > .v5-arrow-xs {
   }
 }
 @media (hover: hover) and (pointer: fine) {
-  .v5-contact-toggle:hover .v5-ch {
+  .v5-contact-toggle:hover .v5-ch,
+  .v5-ask:not([aria-current]):hover .v5-ch {
     animation: v5-blur-sweep 520ms ease-in-out calc(var(--i) * 45ms) both;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .v5-contact-toggle:hover .v5-ch {
+  .v5-contact-toggle:hover .v5-ch,
+  .v5-ask:hover .v5-ch {
     animation: none;
   }
 }
@@ -1884,5 +1890,428 @@ a:hover > .v5-arrow-xs {
   .v5-card a:hover .v5-card-name .v5-ch,
   .v5 [data-cta] > .v5-card-cta .v5-ch {
     animation: none;
+  }
+}
+
+/* Header: nav and Ask AI sit together in the middle (Figma 945:19171). */
+.v5-header-mid {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.v5-ask {
+  height: 36px;
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 8px;
+  background: var(--grey-bg);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--grey-700);
+  transition: transform 160ms var(--ease-out);
+}
+.v5-ask[aria-current] {
+  cursor: default;
+}
+@media (max-width: 460px) {
+  .v5-ask {
+    padding: 8px 10px;
+  }
+  .v5-ask-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* Chat page (Figma 945:19157, 952:19774). One screen, no footer: the title on top, the dialog
+   in the middle, the composer 40px from the bottom. */
+.v5-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.v5-no-footer {
+  min-height: 0;
+}
+.v5 .v5-chat {
+  width: min(590px, calc(100% - 40px));
+  height: 100dvh;
+  padding: 140px 0 40px;
+  gap: 0;
+  align-items: stretch;
+}
+.v5-chat > .v5-ttl {
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--grey-200);
+  text-align: center;
+}
+.v5-chat-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.v5-chat-list {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 32px 0 40px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 32px, #000 calc(100% - 24px), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 32px, #000 calc(100% - 24px), transparent 100%);
+}
+.v5-chat-list::-webkit-scrollbar {
+  display: none;
+}
+/* Short dialogs sit at the bottom, next to the composer. */
+.v5-chat-list > :first-child {
+  margin-top: auto;
+}
+.v5-chat-turn {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.v5-chat-q {
+  align-self: flex-end;
+  max-width: 440px;
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--grey-bg);
+  color: var(--grey-700);
+  animation: v5-chat-in 360ms var(--ease-out) both;
+}
+.v5-chat-a {
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: v5-chat-in 480ms var(--ease-out) both;
+}
+.v5-chat-a p {
+  margin: 0;
+  color: var(--grey-700);
+}
+.v5-chat-a .v5-chat-source {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--grey-500);
+}
+@keyframes v5-chat-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(2px);
+  }
+}
+.v5-chat-wait {
+  height: 24px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.v5-chat-wait span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--grey-400);
+  animation: v5-chat-dot 1.1s ease-in-out infinite;
+}
+.v5-chat-wait span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.v5-chat-wait span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes v5-chat-dot {
+  0%, 80%, 100% {
+    opacity: 0.35;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+.v5-chat-write {
+  height: 28px;
+  padding: 4px 6px;
+  border: 1px solid var(--grey-300);
+  border-radius: 4px;
+  background: var(--white);
+  color: var(--grey-500);
+  cursor: pointer;
+  vertical-align: baseline;
+  transition:
+    color 0.2s,
+    transform 160ms var(--ease-out);
+}
+.v5-chat-write:hover {
+  color: var(--grey-700);
+}
+.v5-chat-tips {
+  position: absolute;
+  inset: 32px 0 auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.v5-chat-tip {
+  padding: 9px 16px;
+  border: 1px solid var(--grey-300);
+  border-radius: 8px;
+  background: var(--white);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--grey-600);
+  cursor: pointer;
+  animation: v5-chat-in 480ms var(--ease-out) both;
+  animation-delay: calc(var(--preload, 0ms) + 500ms);
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    transform 160ms var(--ease-out);
+}
+.v5-chat-tips li:nth-child(2) .v5-chat-tip { animation-delay: calc(var(--preload, 0ms) + 550ms); }
+.v5-chat-tips li:nth-child(3) .v5-chat-tip { animation-delay: calc(var(--preload, 0ms) + 600ms); }
+.v5-chat-tips li:nth-child(4) .v5-chat-tip { animation-delay: calc(var(--preload, 0ms) + 650ms); }
+:root:not([data-v5-go]) .v5-chat-tip {
+  animation-play-state: paused;
+}
+.v5-chat-tip:hover {
+  color: var(--grey-700);
+  border-color: var(--grey-400);
+}
+.v5-chat-composer {
+  flex: none;
+  height: 50px;
+  padding: 8px 8px 8px 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border-radius: 14px;
+  background: var(--grey-100);
+}
+.v5-chat-composer input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  font: inherit;
+  color: var(--grey-700);
+}
+.v5-chat-composer input::placeholder {
+  color: var(--grey-500);
+}
+.v5-chat-composer:focus-within {
+  box-shadow: 0 0 0 1px var(--grey-300);
+}
+.v5-chat-send {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.v5-chat-send:disabled {
+  cursor: default;
+}
+.v5-chat-send span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--grey-400);
+  transition:
+    background-color 0.2s,
+    transform 200ms var(--ease-out);
+}
+.v5-chat-composer[data-ready='true'] .v5-chat-send span {
+  background: var(--grey-700);
+  transform: scale(1.25);
+}
+
+/* Robot with tea, bottom left. */
+.v5-robot {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  z-index: 5;
+  width: clamp(120px, calc((100vw - 630px) / 2), 240px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  cursor: pointer;
+  transform-origin: 50% 100%;
+  transition: transform 300ms var(--ease-out);
+}
+.v5-robot video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (hover: hover) and (pointer: fine) {
+  .v5-robot:hover {
+    transform: scale(0.9);
+  }
+}
+.v5-robot:active {
+  transform: scale(0.88);
+}
+/* A soft band of blur runs from the bottom to the top. */
+.v5-robot-wave {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 50%;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 40%, #000 60%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 40%, #000 60%, transparent);
+  animation: v5-robot-wave 900ms var(--ease-in-out) both;
+}
+@keyframes v5-robot-wave {
+  from {
+    transform: translateY(200%);
+  }
+  to {
+    transform: translateY(-100%);
+  }
+}
+@media (max-width: 900px) {
+  .v5-robot {
+    display: none;
+  }
+}
+
+/* "Write your message" popup (Figma 952:20201). */
+.v5-write {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 20px;
+  border: 0;
+  background: transparent;
+  place-items: center;
+}
+.v5-write[open] {
+  display: grid;
+}
+.v5-write::backdrop {
+  background: #0000000a;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.v5-write-card {
+  position: relative;
+  width: min(400px, 100%);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--grey-700);
+  font-family: 'Geist', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 24px;
+  animation: v5-write-in 260ms var(--ease-out) both;
+}
+@keyframes v5-write-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+.v5-write-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+.v5-write-head h2 {
+  margin: 0;
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+}
+.v5-write-head p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--grey-500);
+}
+.v5-write-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.v5-write-fields input,
+.v5-write-fields textarea {
+  width: 100%;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--grey-bg);
+  font: inherit;
+  color: var(--grey-700);
+  outline: 0;
+  resize: none;
+}
+.v5-write-fields textarea {
+  height: 92px;
+}
+.v5-write-fields :is(input, textarea)::placeholder {
+  color: var(--grey-500);
+}
+.v5-write-fields :is(input, textarea):focus-visible {
+  box-shadow: 0 0 0 1px var(--grey-300);
+}
+.v5-write-send {
+  align-self: flex-start;
+  height: 36px;
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 8px;
+  background: var(--grey-bg);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--grey-700);
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  .v5-chat-q,
+  .v5-chat-a,
+  .v5-chat-tip,
+  .v5-write-card,
+  .v5-robot-wave {
+    animation: none;
+  }
+  .v5-robot,
+  .v5-robot:hover {
+    transform: none;
   }
 }

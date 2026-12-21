@@ -17,6 +17,8 @@ import {
   playRange,
   ReplyCastIcon,
   restAt,
+  SPARKLES_TIMES,
+  SparklesSparkIcon,
 } from './animated-icons';
 
 const ICONS = {
@@ -27,6 +29,7 @@ const ICONS = {
   'arrow-down': [ArrowDownBungeeIcon, ARROW_DOWN_TIMES],
   forward: [ForwardRelayIcon, FORWARD_TIMES],
   reply: [ReplyCastIcon, BACK_ARROW_TIMES],
+  sparkles: [SparklesSparkIcon, SPARKLES_TIMES],
 } as const;
 
 /** An animated icon that plays once when its closest `trigger` ancestor is hovered or focused. */

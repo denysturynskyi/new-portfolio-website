@@ -22,22 +22,31 @@ const NAV = [
   { id: 'fun', label: 'Fun', href: '/fun' },
 ] as const;
 
-export type NavId = (typeof NAV)[number]['id'];
+export type NavId = (typeof NAV)[number]['id'] | 'chat';
 
 export function HeaderNav({ current }: { current: NavId }) {
   return (
-    <nav className="v5-nav" aria-label="Main">
-      {NAV.map((item) => (
-        <a
-          key={item.id}
-          className="v5-nav-item"
-          href={current === 'work' && item.id === 'work' ? '#top' : item.href}
-          aria-current={current === item.id ? 'page' : undefined}
-        >
-          <TypeText text={item.label} />
-        </a>
-      ))}
-    </nav>
+    <div className="v5-header-mid">
+      <nav className="v5-nav" aria-label="Main">
+        {NAV.map((item) => (
+          <a
+            key={item.id}
+            className="v5-nav-item"
+            href={current === 'work' && item.id === 'work' ? '#top' : item.href}
+            aria-current={current === item.id ? 'page' : undefined}
+          >
+            <TypeText text={item.label} />
+          </a>
+        ))}
+      </nav>
+      {/* "Ask AI" opens the chat page (Figma 945:19171). */}
+      <a className="v5-ask" href="/chat" aria-current={current === 'chat' ? 'page' : undefined}>
+        <HoverIcon name="sparkles" trigger=".v5-ask" className="v5-icon" />
+        <span className="v5-ask-label">
+          <TypeText text="Ask AI" />
+        </span>
+      </a>
+    </div>
   );
 }
 
