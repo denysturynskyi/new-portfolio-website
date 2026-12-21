@@ -114,8 +114,3 @@ export async function POST(request: Request) {
   }
 }
 
-/* TEMPORARY: lets the preview be tested with a plain GET (?q=...). Remove before merging. */
-export async function GET(request: Request) {
-  const q = new URL(request.url).searchParams.get('q') || '';
-  return POST(new Request(request.url, { method: 'POST', headers: request.headers, body: JSON.stringify({ question: q }) }));
-}
