@@ -1669,6 +1669,23 @@ a:hover > .v5-arrow-xs {
     filter: blur(2px);
   }
 }
+/* Contact (trial, 2026-12-21): a light blur sweeps across the label from left to right. */
+@keyframes v5-blur-sweep {
+  50% {
+    opacity: 0.7;
+    filter: blur(1.2px);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .v5-contact-toggle:hover .v5-ch {
+    animation: v5-blur-sweep 520ms ease-in-out calc(var(--i) * 45ms) both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v5-contact-toggle:hover .v5-ch {
+    animation: none;
+  }
+}
 /* Hover on buttons and tabs: the whole label softly blurs and comes back into focus. */
 @keyframes v5-blur-hover {
   45% {
@@ -1851,12 +1868,12 @@ a:hover > .v5-arrow-xs {
 
 /* Buttons and tabs: the label blurs and refocuses on hover (no letter-by-letter). */
 @media (hover: hover) and (pointer: fine) {
-  :is(.v5-tab:not([aria-selected='true']), .v5-button-grey, .v5-small-button, .v5-contact-toggle, .v5-fun-tile):hover .v5-ch {
+  :is(.v5-tab:not([aria-selected='true']), .v5-button-grey, .v5-small-button, .v5-fun-tile):hover .v5-ch {
     animation: v5-blur-hover 760ms var(--ease-in-out) both;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  :is(.v5-tab:not([aria-selected='true']), .v5-button-grey, .v5-small-button, .v5-contact-toggle, .v5-fun-tile):hover .v5-ch {
+  :is(.v5-tab:not([aria-selected='true']), .v5-button-grey, .v5-small-button, .v5-fun-tile):hover .v5-ch {
     animation: none;
   }
 }
