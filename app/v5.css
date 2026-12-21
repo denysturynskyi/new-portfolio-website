@@ -1378,9 +1378,44 @@ a:hover > .v5-arrow-xs {
 .v5-arrow-button,
 .v5-contact-toggle,
 .v5-player-close {
-  transition-property: transform, color, background-color, opacity;
-  transition-duration: 160ms, 200ms, 200ms, 200ms;
+  transition-property: transform, color, background-color, opacity, box-shadow;
+  transition-duration: 160ms, 200ms, 200ms, 200ms, 260ms;
   transition-timing-function: var(--ease-out);
+}
+
+/* Hover: the plate grows a little around the text (a spread shadow in the plate's own colour),
+   the text keeps its size. Same feel as the case logo dock. */
+@media (hover: hover) and (pointer: fine) {
+  .v5-button-grey:hover,
+  .v5-tab:hover,
+  .v5-contact:not([data-open='true']):hover {
+    box-shadow: 0 0 0 2px var(--grey-bg);
+  }
+  .v5-tab[aria-selected='true']:hover {
+    box-shadow: 0 0 0 2px var(--grey-700);
+  }
+  a.v5-nav-item:hover {
+    box-shadow: 0 0 0 2px var(--grey-200);
+  }
+  .v5-arrow-button:hover {
+    box-shadow: 0 0 0 2px var(--grey-100);
+  }
+  .v5-small-button:hover .v5-arrow-xs,
+  .v5-fun-tile:hover .v5-arrow-xs,
+  a:hover > .v5-arrow-xs {
+    box-shadow: 0 0 0 2px var(--grey-200);
+  }
+}
+.v5-contact {
+  transition:
+    width 0.45s var(--ease),
+    height 0.45s var(--ease),
+    box-shadow 260ms var(--ease-out);
+}
+.v5-arrow-xs {
+  transition:
+    color 0.2s,
+    box-shadow 260ms var(--ease-out);
 }
 .v5-button-grey:active,
 .v5-tab:active,
