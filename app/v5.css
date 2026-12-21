@@ -114,12 +114,12 @@ body:has(.v5) {
   visibility: hidden;
 }
 
-/* Top edge: progressive blur copied from ponder.dk. 80 px tall, eight stacked backdrop blurs
+/* Top edge: progressive blur copied from ponder.dk. 100 px tall (Denys, 2026-12-21), eight stacked backdrop blurs
    (0.5 → 25 px), each masked to its own band, strongest at the top. No white. */
 .v5-edge {
   position: fixed;
   inset: 0 0 auto;
-  height: 80px;
+  height: 100px;
   z-index: 30;
   pointer-events: none;
 }
@@ -201,6 +201,11 @@ body:has(.v5) {
   font-size: 15px;
   line-height: 24px;
   color: var(--grey-700);
+  transition: color 240ms ease;
+}
+/* Over something dark (LogoTone in v5-home.tsx). */
+.v5-logo[data-tone='dark'] {
+  color: var(--white);
 }
 .v5-nav {
   display: flex;

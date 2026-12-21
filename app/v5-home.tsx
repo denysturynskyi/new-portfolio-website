@@ -16,6 +16,89 @@ export function ScrollEdge() {
   );
 }
 
+/* Header name: turns white while it sits over something dark (the showreel, dark photos or videos).
+   A few points under the text are sampled on scroll and every 300 ms (videos change under it). */
+const TONE_SKIP = '.v5-header, .v5-edge';
+
+function pixelLuma(el: HTMLImageElement | HTMLVideoElement, x: number, y: number, ctx: CanvasRenderingContext2D) {
+  const r = el.getBoundingClientRect();
+  const nw = el instanceof HTMLVideoElement ? el.videoWidth : el.naturalWidth;
+  const nh = el instanceof HTMLVideoElement ? el.videoHeight : el.naturalHeight;
+  if (!nw || !nh || !r.width || !r.height) return null;
+  // object-fit: cover, centred (how the site's media are drawn).
+  const k = getComputedStyle(el).objectFit === 'cover' ? Math.max(r.width / nw, r.height / nh) : Math.min(r.width / nw, r.height / nh);
+  const sx = (x - r.left - (r.width - nw * k) / 2) / k;
+  const sy = (y - r.top - (r.height - nh * k) / 2) / k;
+  if (sx < 0 || sy < 0 || sx >= nw || sy >= nh) return null;
+  try {
+    ctx.clearRect(0, 0, 1, 1);
+    ctx.drawImage(el, sx, sy, 1, 1, 0, 0, 1, 1);
+    const [R, G, B, A] = ctx.getImageData(0, 0, 1, 1).data;
+    if (A < 128) return null;
+    return (0.2126 * R + 0.7152 * G + 0.0722 * B) / 255;
+  } catch {
+    return null;
+  }
+}
+
+function colorLuma(el: Element | null): number {
+  for (let n = el; n; n = n.parentElement) {
+    const m = getComputedStyle(n).backgroundColor.match(/[\d.]+/g);
+    if (m && (m[3] === undefined || Number(m[3]) > 0.5)) {
+      return (0.2126 * +m[0] + 0.7152 * +m[1] + 0.0722 * +m[2]) / 255;
+    }
+  }
+  return 1;
+}
+
+export function LogoTone() {
+  useEffect(() => {
+    const logo = document.querySelector<HTMLElement>('.v5-logo');
+    if (!logo) return;
+    const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+    if (!ctx) return;
+    const range = document.createRange();
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      range.selectNodeContents(logo);
+      const box = range.getBoundingClientRect();
+      const y = box.top + box.height / 2;
+      let sum = 0;
+      let n = 0;
+      for (const f of [0.1, 0.5, 0.9]) {
+        const x = box.left + box.width * f;
+        const hit = document.elementsFromPoint(x, y).find((e) => !e.closest(TONE_SKIP));
+        if (!hit) continue;
+        const l =
+          hit instanceof HTMLImageElement || hit instanceof HTMLVideoElement ? pixelLuma(hit, x, y, ctx) ?? colorLuma(hit) : colorLuma(hit);
+        sum += l;
+        n += 1;
+      }
+      if (!n) return;
+      // A little hysteresis so a moving video doesn't make the name flicker.
+      const l = sum / n;
+      const wasDark = logo.dataset.tone === 'dark';
+      if (l < (wasDark ? 0.5 : 0.4)) logo.dataset.tone = 'dark';
+      else delete logo.dataset.tone;
+    };
+    const queue = () => {
+      if (!raf) raf = requestAnimationFrame(check);
+    };
+    queue();
+    const timer = window.setInterval(queue, 300);
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    return () => {
+      cancelAnimationFrame(raf);
+      clearInterval(timer);
+      window.removeEventListener('scroll', queue);
+      window.removeEventListener('resize', queue);
+    };
+  }, []);
+  return null;
+}
+
 const NAV = [
   { id: 'work', label: 'Work', href: '/' },
   { id: 'about', label: 'About', href: '/about' },

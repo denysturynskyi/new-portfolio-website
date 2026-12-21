@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import './v5.css';
 import { home, pageTitles } from './v5-content';
 import { TypeText, typeLength } from './v5-type';
-import { ContactButton, Grain, HeaderNav, PageTransitions, PencilTrail, RevealObserver, ScrollEdge, type NavId } from './v5-home';
+import { ContactButton, Grain, HeaderNav, LogoTone, PageTransitions, PencilTrail, RevealObserver, ScrollEdge, type NavId } from './v5-home';
 
 export function SectionTitle({
   title,
@@ -101,6 +101,7 @@ export function V5Shell({
       <Preloader path={path} />
       <PageTransitions />
       <ScrollEdge />
+      <LogoTone />
       <PencilTrail />
       <Grain />
       <RevealObserver />
