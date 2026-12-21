@@ -41,10 +41,10 @@ export function HeaderNav({ current }: { current: NavId }) {
       </nav>
       {/* "Ask AI" opens the chat page (Figma 945:19171). */}
       <a className="v5-ask" href="/chat" aria-current={current === 'chat' ? 'page' : undefined}>
+        <HoverIcon name="sparkles" trigger=".v5-ask" className="v5-icon" />
         <span className="v5-ask-label">
           <TypeText text="Ask AI" />
         </span>
-        <HoverIcon name="sparkles" trigger=".v5-ask" className="v5-icon" />
       </a>
     </div>
   );

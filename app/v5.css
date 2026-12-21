@@ -234,9 +234,7 @@ a.v5-nav-item:hover {
 }
 @media (hover: hover) and (pointer: fine) {
   .v5-nav:hover {
-    box-shadow:
-      inset 0 0 0 1px var(--white),
-      0 0 0 2px var(--grey-bg);
+    box-shadow: 0 0 0 2px var(--grey-bg);
   }
   .v5-nav-item:hover {
     padding-inline: 16px;
@@ -1499,12 +1497,6 @@ a:hover > .v5-arrow-xs {
   .v5-contact:not([data-open='true']):hover {
     box-shadow: 0 0 0 2px var(--grey-bg);
   }
-  .v5 .v5-contact:not([data-open='true']):hover,
-  .v5 .v5-ask:not([aria-current]):hover {
-    box-shadow:
-      inset 0 0 0 1px var(--white),
-      0 0 0 2px var(--grey-bg);
-  }
 
   .v5-arrow-button:hover {
     box-shadow: 0 0 0 2px var(--grey-100);
@@ -1917,10 +1909,14 @@ a:hover > .v5-arrow-xs {
   background: var(--grey-bg);
   font-size: 14px;
   line-height: 20px;
-  color: var(--grey-700);
+  color: var(--grey-500);
   transition:
     transform 160ms var(--ease-out),
-    box-shadow 260ms var(--ease-out);
+    color 0.2s;
+}
+.v5-ask:hover,
+.v5-ask[aria-current] {
+  color: var(--grey-700);
 }
 .v5-ask[aria-current] {
   cursor: default;
@@ -2364,10 +2360,3 @@ a:hover > .v5-arrow-xs {
   }
 }
 
-/* Header controls have a 1px white edge (Figma header, 945:19171): it shows where they sit
-   over pictures and grey blocks. Drawn as an inset shadow so the sizes stay the same. */
-.v5-nav,
-.v5-ask,
-.v5-contact {
-  box-shadow: inset 0 0 0 1px var(--white);
-}
