@@ -81,6 +81,9 @@ function Preloader({ path }: { path: string }) {
 export function V5Shell({ current, path, children }: { current: NavId; path: string; children: ReactNode }) {
   return (
     <div className="v5">
+      {/* React hoists these into <head>. */}
+      <link rel="preload" href="/assets/libre-baskerville-400-latin.woff2" as="font" type="font/woff2" crossOrigin="" />
+      <link rel="preload" href="/assets/geist-latin.woff2" as="font" type="font/woff2" crossOrigin="" />
       <Preloader path={path} />
       <PageTransitions />
       <ScrollEdge />
