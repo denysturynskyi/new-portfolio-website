@@ -1,4 +1,4 @@
-import Anthropic from '@anthropic-ai/sdk';
+import type Anthropic from '@anthropic-ai/sdk';
 import { SYSTEM_PROMPT } from './knowledge';
 
 /* "Ask AI" chat (Figma 952:19842). The browser sends the question and the earlier turns; Claude
@@ -78,7 +78,9 @@ export async function POST(request: Request) {
   const apiKey = env('ANTHROPIC_API_KEY');
   if (!apiKey) return json({ ...FALLBACK, left });
 
-  const client = new Anthropic({ apiKey, maxRetries: 1, timeout: 30_000 });
+  // Loaded lazily: imported at the top, the bundled SDK fails to start in the Vercel (Nitro) build.
+  const { default: AnthropicSDK } = await import('@anthropic-ai/sdk');
+  const client = new AnthropicSDK({ apiKey, maxRetries: 1, timeout: 30_000 });
   const messages: Anthropic.Beta.BetaMessageParam[] = [
     ...history.flatMap((t) => [
       { role: 'user' as const, content: t.q },
@@ -106,7 +108,7 @@ export async function POST(request: Request) {
     if (parsed.unknown || !answer) return json({ ...FALLBACK, left });
     return json({ answer, source: clean(parsed.source, 60) || 'About', unknown: false, left });
   } catch (error) {
-    if (error instanceof Anthropic.APIError) console.error('chat: api error', error.status, error.message);
+    if (error instanceof AnthropicSDK.APIError) console.error('chat: api error', error.status, error.message);
     else console.error('chat: error', error);
     return json({ ...FALLBACK, left });
   }
