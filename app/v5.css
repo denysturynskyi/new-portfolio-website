@@ -219,40 +219,13 @@ body:has(.v5) {
   font-size: 14px;
   line-height: 20px;
   color: var(--grey-500);
-  transition: background-color 0.2s, color 0.2s;
+  transition: color 0.2s;
 }
 .v5-nav-item[aria-current] {
   color: var(--grey-700);
 }
 a.v5-nav-item:hover {
   color: var(--grey-700);
-}
-/* Header nav plate: drawn behind the label, it grows in from a little smaller on hover. */
-.v5-nav-item {
-  position: relative;
-  isolation: isolate;
-}
-.v5-nav-item::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background: var(--grey-200);
-  opacity: 0;
-  scale: 0.86;
-  transition:
-    opacity 160ms ease,
-    scale 160ms ease;
-}
-@media (hover: hover) and (pointer: fine) {
-  a.v5-nav-item:hover::before {
-    opacity: 1;
-    scale: 1;
-    transition:
-      opacity 200ms var(--ease-out),
-      scale 300ms var(--ease-out);
-  }
 }
 .v5-nav-item[aria-disabled='true'] {
   cursor: default;
@@ -516,12 +489,13 @@ a.v5-nav-item:hover {
   cursor: pointer;
   transition: background-color 0.2s, color 0.2s;
 }
-.v5-tab:hover {
+.v5-tab:not([aria-selected='true']):hover {
   color: var(--grey-700);
 }
 .v5-tab[aria-selected='true'] {
   background: var(--grey-700);
   color: var(--white);
+  cursor: default;
 }
 .v5-grid {
   width: 100%;
@@ -782,13 +756,39 @@ a:hover > .v5-arrow-xs {
 
 /* About page */
 .v5-logos {
+  width: min(590px, calc(100% - 40px));
   margin: 200px auto 0;
-  padding: 0 20px;
+  padding: 4px 0;
+  overflow: hidden;
+  /* Soft edges, 60px each side (Figma 945:19073 / 945:19075). */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 60px, #000 calc(100% - 60px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 60px, #000 calc(100% - 60px), transparent);
+}
+/* Two copies of the set side by side; the track moves by one copy, then loops. */
+.v5-logos-track {
+  display: flex;
+  width: max-content;
+  animation: v5-marquee 28s linear infinite;
+}
+.v5-logos:hover .v5-logos-track {
+  animation-play-state: paused;
+}
+.v5-logos-set {
+  margin: 0;
+  padding: 0 40px 0 0;
   list-style: none;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 16px 40px;
+  gap: 40px;
+}
+@keyframes v5-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v5-logos-track {
+    animation: none;
+  }
 }
 /* Each logo is a window onto one sprite (about-logos.svg), painted with the text colour. */
 .v5-logo-mark {
@@ -813,7 +813,7 @@ a:hover > .v5-arrow-xs {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 12px;
 }
 .v5-exp {
   position: relative;
@@ -823,8 +823,8 @@ a:hover > .v5-arrow-xs {
   background: var(--grey-bg);
   display: grid;
   column-gap: 20px;
-  /* Right column starts at 710 of 1400, as in Figma. */
-  grid-template-columns: calc(50% - 10px) minmax(0, 572px);
+  /* Right column is 670 wide at the right edge, as in Figma 945:18923. */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 670px);
 }
 .v5-exp-head {
   display: flex;
@@ -861,17 +861,94 @@ a:hover > .v5-arrow-xs {
   gap: 8px;
   color: var(--grey-600);
 }
-.v5-exp[data-open] .v5-exp-body {
-  gap: 20px;
-}
 .v5-exp-summary {
   margin: 0;
 }
+/* "More": the extra points unfold (height via the grid row, 0fr → 1fr) and fade in a beat later.
+   Closing is a little quicker and the text fades first. */
+.v5-exp-more {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-bottom: -8px; /* no extra gap while folded */
+  transition: grid-template-rows 440ms var(--ease-in-out);
+}
+.v5-exp[data-open] .v5-exp-more {
+  grid-template-rows: 1fr;
+  transition-duration: 520ms;
+}
+.v5-exp-more-inner {
+  min-height: 0;
+  overflow: hidden;
+}
 .v5-exp-details {
-  margin: 0;
+  margin: 12px 0 20px;
   padding: 20px 0 0 22.5px;
   border-top: 1px solid var(--grey-300);
   list-style: disc;
+  opacity: 0;
+  transform: translateY(-6px);
+  filter: blur(2px);
+  transition:
+    opacity 200ms ease,
+    transform 300ms var(--ease-out),
+    filter 200ms ease;
+}
+.v5-exp[data-open] .v5-exp-details {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition:
+    opacity 360ms ease 160ms,
+    transform 520ms var(--ease-out) 120ms,
+    filter 360ms ease 160ms;
+}
+
+/* Tech stack cards (Figma 945:18779). */
+.v5-stack-list {
+  width: min(590px, 100%);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+.v5-stack-card {
+  padding: 24px;
+  border-radius: 8px;
+  background: var(--grey-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.v5-stack-label {
+  margin: 0;
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 22px;
+  letter-spacing: -0.02em;
+  color: var(--grey-500);
+}
+.v5-stack-tools {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+.v5-stack-tools li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--grey-700);
+}
+.v5-stack-tools img {
+  display: block;
+  width: 20px;
+  height: 20px;
 }
 
 /* Fun page: three columns of tiles. */
@@ -1399,12 +1476,9 @@ a:hover > .v5-arrow-xs {
    the text keeps its size. Same feel as the case logo dock. */
 @media (hover: hover) and (pointer: fine) {
   .v5-button-grey:hover,
-  .v5-tab:hover,
+  .v5-tab:not([aria-selected='true']):hover,
   .v5-contact:not([data-open='true']):hover {
     box-shadow: 0 0 0 2px var(--grey-bg);
-  }
-  .v5-tab[aria-selected='true']:hover {
-    box-shadow: 0 0 0 2px var(--grey-700);
   }
 
   .v5-arrow-button:hover {
@@ -1428,7 +1502,7 @@ a:hover > .v5-arrow-xs {
     box-shadow 260ms var(--ease-out);
 }
 .v5-button-grey:active,
-.v5-tab:active,
+.v5-tab:not([aria-selected='true']):active,
 .v5-nav-item:active,
 .v5-small-button:active,
 .v5-arrow-button:active,
@@ -1447,10 +1521,6 @@ a:hover > .v5-arrow-xs {
   }
 }
 
-/* "More" text slides in. */
-.v5-exp-details {
-  animation: v5-rise 300ms var(--ease-out) both;
-}
 
 /* Pages cross-fade into each other (Chrome, Safari 18+). */
 
@@ -1459,9 +1529,13 @@ a:hover > .v5-arrow-xs {
   .v5-case-head > .v5-arrow-button,
   .v5-hero .v5-ttl > *,
   .v5-case-head .v5-ttl > *,
-  .v5-case-hero-image,
-  .v5-exp-details {
+  .v5-case-hero-image {
     animation: none;
+  }
+  .v5-exp-more,
+  .v5-exp-details {
+    transition-duration: 0ms !important;
+    transform: none !important;
   }
   .v5-reveal-ready [data-reveal]:not([data-revealed]) {
     transform: none;
@@ -1627,6 +1701,11 @@ a:hover > .v5-arrow-xs {
 .v5-reveal-ready [data-revealed] .v5-ch {
   animation: v5-type 320ms var(--ease-out) calc(var(--reveal-delay, 0ms) + 80ms + var(--type-after, 0ms) + var(--i) * var(--type-step, 18ms)) both;
 }
+/* Labels on buttons, tabs and links don't type when they appear, only on hover (below). */
+.v5-reveal-ready [data-revealed] :where(a, button, [role='tab']) .v5-ch,
+.v5-reveal-ready [data-revealed]:where(a, button, [role='tab']) .v5-ch {
+  animation: none;
+}
 
 .v5-about-text {
   --type-step: 4ms;
@@ -1744,12 +1823,12 @@ a:hover > .v5-arrow-xs {
 /* Buttons, tabs and the header nav retype their label on hover (same letters as the titles,
    a touch quicker). */
 @media (hover: hover) and (pointer: fine) {
-  :is(.v5-nav-item, .v5-tab, .v5-button-grey, .v5-small-button, .v5-contact-toggle, .v5-fun-tile):hover .v5-ch {
+  :is(.v5-nav-item:not([aria-current]), .v5-tab:not([aria-selected='true']), .v5-button-grey, .v5-small-button, .v5-contact-toggle, .v5-fun-tile):hover .v5-ch {
     animation: v5-type 240ms var(--ease-out) calc(var(--i) * 16ms) both;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  :is(.v5-nav-item, .v5-tab, .v5-button-grey, .v5-small-button, .v5-contact-toggle, .v5-fun-tile):hover .v5-ch {
+  :is(.v5-nav-item:not([aria-current]), .v5-tab:not([aria-selected='true']), .v5-button-grey, .v5-small-button, .v5-contact-toggle, .v5-fun-tile):hover .v5-ch {
     animation: none;
   }
 }

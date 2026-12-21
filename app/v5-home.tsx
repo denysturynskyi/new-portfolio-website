@@ -402,14 +402,53 @@ export function PencilTrail() {
 // Placeholder until each row gets its own text (Denys, 2026-12-20): the Qream points.
 const PLACEHOLDER_DETAILS = about.experience.find((e) => e.id === 'qream')?.details ?? [];
 
-/* About: one experience row. "More" opens the extra points, if the row has any. */
-export function ExperienceRow({ item }: { item: Experience }) {
-  const [open, setOpen] = useState(false);
+/* About: the experience rows. One row is open at a time. When a row opens while another one above
+   it closes, the page scrolls along with the shrinking row, so the row that was clicked stays
+   exactly where it was on screen. */
+const EXP_MS = 520;
+
+export function ExperienceList({ items }: { items: Experience[] }) {
+  const [openId, setOpenId] = useState<string | null>(null);
+  const list = useRef<HTMLUListElement>(null);
+  const raf = useRef(0);
+
+  useEffect(() => () => cancelAnimationFrame(raf.current), []);
+
+  const toggle = (id: string) => {
+    const row = list.current?.querySelector<HTMLElement>(`[data-exp="${id}"]`);
+    const closingAbove =
+      openId !== null &&
+      openId !== id &&
+      items.findIndex((i) => i.id === openId) < items.findIndex((i) => i.id === id);
+    setOpenId((cur) => (cur === id ? null : id));
+    if (!row || !closingAbove) return;
+    // Hold the clicked row in place while the row above folds.
+    cancelAnimationFrame(raf.current);
+    const top = row.getBoundingClientRect().top;
+    const until = performance.now() + EXP_MS + 80;
+    const hold = () => {
+      const drift = row.getBoundingClientRect().top - top;
+      if (Math.abs(drift) >= 0.5) window.scrollBy(0, drift);
+      if (performance.now() < until) raf.current = requestAnimationFrame(hold);
+    };
+    raf.current = requestAnimationFrame(hold);
+  };
+
+  return (
+    <ul className="v5-exp-list" ref={list}>
+      {items.map((item) => (
+        <ExperienceRow key={item.id} item={item} open={openId === item.id} onToggle={() => toggle(item.id)} />
+      ))}
+    </ul>
+  );
+}
+
+function ExperienceRow({ item, open, onToggle }: { item: Experience; open: boolean; onToggle: () => void }) {
   const panelId = `exp-${item.id}-more`;
   const details = item.details ?? PLACEHOLDER_DETAILS;
   const hasMore = details.length > 0;
   return (
-    <li className="v5-exp" data-open={open ? '' : undefined}>
+    <li className="v5-exp" data-exp={item.id} data-open={open ? '' : undefined}>
       <div className="v5-exp-head">
         <img className="v5-exp-logo" src={item.logo} alt="" width={48} height={48} />
         <div className="v5-exp-name">
@@ -419,21 +458,19 @@ export function ExperienceRow({ item }: { item: Experience }) {
       </div>
       <div className="v5-exp-body">
         <p className="v5-exp-summary">{item.summary}</p>
-        {hasMore && open && (
-          <ul className="v5-exp-details" id={panelId}>
-            {details.map((d) => (
-              <li key={d}>{d}</li>
-            ))}
-          </ul>
+        {hasMore && (
+          <div className="v5-exp-more" id={panelId} inert={!open} aria-hidden={!open}>
+            <div className="v5-exp-more-inner">
+              <ul className="v5-exp-details">
+                {details.map((d) => (
+                  <li key={d}>{d}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
         )}
         {hasMore && (
-          <button
-            type="button"
-            className="v5-small-button"
-            aria-expanded={open}
-            aria-controls={panelId}
-            onClick={() => setOpen((v) => !v)}
-          >
+          <button type="button" className="v5-small-button" aria-expanded={open} aria-controls={panelId} onClick={onToggle}>
             <span>
               <TypeText key={open ? 'less' : 'more'} text={open ? 'Less' : 'More'} />
             </span>
@@ -522,8 +559,9 @@ const REVEAL = [
   '.v5-work-top',
   '.v5-tab',
   '.v5-card',
-  '.v5-about > *',
-  '.v5-logo-mark',
+  '.v5-about > :not(.v5-stack-list)',
+  '.v5-stack-card',
+  '.v5-logos',
   '.v5-exp',
   '.v5-fun-tile',
   '.v5-case-intro > *',

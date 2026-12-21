@@ -88,7 +88,7 @@ export const about = {
     {
       id: 'afternow',
       title: 'Senior UI Designer at Afternow',
-      years: '2026 - 2 month contract',
+      years: '2026 - 2026',
       logo: '/assets/v5/exp-afternow.png',
       summary:
         'Joined Afternow for two months to take a client website from first concept to approved design. I shaped the concept, designed about 20 pages, built the design system, and made product visuals and an animation storyboard.',
@@ -128,6 +128,26 @@ export const about = {
         'Designed responsive SaaS platforms and corporate websites, focusing on usability, information architecture, and conversion.',
     },
   ] satisfies Experience[],
+  // "My current tech stack" (Figma 934:740). Icons in public/assets/v5/stack.
+  stack: {
+    title: 'My current tech stack',
+    subtitle: 'Permanently updating, of course',
+    groups: [
+      { label: 'Design', tools: [{ name: 'Figma', icon: 'figma' }, { name: 'Paper', icon: 'paper' }] },
+      {
+        label: 'AI tools',
+        tools: [
+          { name: 'Claude', icon: 'claude' },
+          { name: 'ChatGPT/Codex', icon: 'chatgpt' },
+          { name: 'Magnific', icon: 'magnific' },
+        ],
+      },
+      {
+        label: 'Version control & deployment',
+        tools: [{ name: 'GitHub', icon: 'github' }, { name: 'Vercel', icon: 'vercel' }],
+      },
+    ],
+  },
   note: {
     title: 'What else...',
     subtitle: 'Short note',
