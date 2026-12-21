@@ -713,3 +713,92 @@ export function PageTransitions() {
     </div>
   );
 }
+
+/* Case logo bar: one glass label under the bar (after dmcg.co). It grows out of a dot under the
+   first logo you point at, then slides to the next one and resizes while the name cross-fades.
+   No label for the case you are on. Driven straight on the DOM, so moving never re-renders. */
+export function CaseNavLabel() {
+  const root = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const el = root.current;
+    const nav = el?.parentElement;
+    if (!el || !nav) return;
+    const pill = el.querySelector<HTMLElement>('.v5-case-nav-label-pill')!;
+    const txt = el.querySelector<HTMLElement>('.v5-case-nav-label-txt')!;
+    const measure = el.querySelector<HTMLElement>('.v5-case-nav-label-measure')!;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let shown = false;
+    let current: Element | null = null;
+    let hideTimer = 0;
+
+    const show = (item: HTMLElement) => {
+      window.clearTimeout(hideTimer);
+      if (item === current) return;
+      current = item;
+      const label = item.getAttribute('aria-label') ?? '';
+      const x = item.offsetLeft + item.offsetWidth / 2;
+      measure.textContent = label;
+      const width = Math.ceil(measure.getBoundingClientRect().width) + 24;
+      if (!shown) {
+        // Appear where the pointer is: no slide, start as a dot.
+        el.style.transition = 'none';
+        pill.style.transition = 'none';
+        el.style.transform = `translateX(${x}px)`;
+        pill.style.width = '24px';
+        void el.offsetWidth;
+        el.style.transition = '';
+        pill.style.transition = '';
+        shown = true;
+        el.dataset.on = '';
+      } else {
+        el.style.transform = `translateX(${x}px)`;
+      }
+      pill.style.width = `${width}px`;
+      txt.textContent = label;
+      if (!reduce.matches) {
+        txt.animate(
+          [
+            { opacity: 0, filter: 'blur(2px)' },
+            { opacity: 1, filter: 'blur(0px)' },
+          ],
+          { duration: 240, delay: 60, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'backwards' },
+        );
+      }
+    };
+    const hide = () => {
+      hideTimer = window.setTimeout(() => {
+        shown = false;
+        current = null;
+        delete el.dataset.on;
+      }, 80);
+    };
+    const target = (e: Event) => (e.target as Element | null)?.closest?.<HTMLElement>('.v5-case-nav-item') ?? null;
+    const onOver = (e: Event) => {
+      const item = target(e);
+      if (!item) return;
+      if (item.hasAttribute('aria-current')) hide();
+      else show(item);
+    };
+    nav.addEventListener('pointerover', onOver);
+    nav.addEventListener('focusin', onOver);
+    nav.addEventListener('pointerleave', hide);
+    nav.addEventListener('focusout', hide);
+    return () => {
+      window.clearTimeout(hideTimer);
+      nav.removeEventListener('pointerover', onOver);
+      nav.removeEventListener('focusin', onOver);
+      nav.removeEventListener('pointerleave', hide);
+      nav.removeEventListener('focusout', hide);
+    };
+  }, []);
+
+  return (
+    <span ref={root} className="v5-case-nav-label" aria-hidden="true">
+      <span className="v5-case-nav-label-pill">
+        <span className="v5-case-nav-label-txt" />
+      </span>
+      <span className="v5-case-nav-label-measure" />
+    </span>
+  );
+}

@@ -954,30 +954,61 @@ a:hover > .v5-arrow-xs {
 .v5-case-nav-item[aria-current] {
   background: var(--grey-bg);
 }
-.v5-case-nav-tip {
+/* Shared glass label under the logo bar (after dmcg.co). The wrapper slides between logos; the
+   pill grows from a dot and resizes to the name. */
+.v5-case-nav-label {
   position: absolute;
-  top: 52px;
-  left: 50%;
-  translate: -50% -4px;
-  height: 32px;
-  padding: 0 10px;
+  top: 56px;
+  left: 0;
+  pointer-events: none;
+  transition: transform 380ms var(--ease-out);
+}
+.v5-case-nav-label-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  translate: -50% 0;
+  height: 28px;
+  width: 24px;
+  overflow: hidden;
   display: flex;
   align-items: center;
-  border: 1px solid var(--grey-200);
-  border-radius: 40px;
-  background: #fff;
+  justify-content: center;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.55);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 0 0 0.7px rgb(0 0 0 / 0.06);
   font-size: 12px;
   line-height: 16px;
-  color: var(--grey-600);
+  color: var(--grey-700);
   white-space: nowrap;
-  pointer-events: none;
   opacity: 0;
-  transition: opacity 0.2s, translate 0.2s;
+  scale: 0.6;
+  transform-origin: 50% 50%;
+  transition:
+    width 380ms var(--ease-out),
+    opacity 160ms ease,
+    scale 160ms ease;
 }
-.v5-case-nav-item:not([aria-current]):hover .v5-case-nav-tip,
-.v5-case-nav-item:not([aria-current]):focus-visible .v5-case-nav-tip {
+.v5-case-nav-label[data-on] .v5-case-nav-label-pill {
   opacity: 1;
-  translate: -50% 0;
+  scale: 1;
+  transition:
+    width 380ms var(--ease-out),
+    opacity 200ms var(--ease-out),
+    scale 300ms var(--ease-out);
+}
+.v5-case-nav-label-measure {
+  position: absolute;
+  visibility: hidden;
+  font-size: 12px;
+  white-space: nowrap;
+}
+@media (hover: none) {
+  .v5-case-nav-label {
+    display: none;
+  }
 }
 .v5-case-head {
   width: min(690px, 100%);

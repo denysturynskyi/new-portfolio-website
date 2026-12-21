@@ -1,6 +1,7 @@
 import { TypeText, typeLength } from './v5-type';
 import type { ReactNode } from 'react';
 import { HoverIcon } from './hover-icon';
+import { CaseNavLabel } from './v5-home';
 
 /* Building blocks for V5 case pages (Figma "Case Active Lens AI" 936:689). */
 
@@ -15,7 +16,6 @@ export function CaseNav({ cases, current }: { cases: CaseLink[]; current: string
         const inner = (
           <>
             <img src={c.logo} alt="" width={24} height={24} />
-            <span className="v5-case-nav-tip">{c.label}</span>
           </>
         );
         const active = c.id === current;
@@ -36,6 +36,7 @@ export function CaseNav({ cases, current }: { cases: CaseLink[]; current: string
         );
       })}
       <span className="v5-case-nav-sep" aria-hidden="true" />
+      <CaseNavLabel />
     </nav>
   );
 }
