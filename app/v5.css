@@ -2197,18 +2197,29 @@ a:hover > .v5-arrow-xs {
   transition: transform 300ms var(--ease-out);
 }
 .v5-robot video {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  opacity: 0;
+  filter: blur(4px);
+  transition:
+    opacity 360ms ease,
+    filter 360ms ease;
+}
+.v5-robot video[data-on='true'] {
+  opacity: 1;
+  filter: none;
 }
 @media (hover: hover) and (pointer: fine) {
   .v5-robot:hover {
-    transform: scale(0.9);
+    transform: scale(0.95);
   }
 }
 .v5-robot:active {
-  transform: scale(0.88);
+  transform: scale(0.93);
 }
 /* A soft band of blur runs from the bottom to the top. */
 .v5-robot-wave {
