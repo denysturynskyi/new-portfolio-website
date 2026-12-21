@@ -1494,7 +1494,8 @@ a:hover > .v5-arrow-xs {
 @media (hover: hover) and (pointer: fine) {
   .v5-button-grey:hover,
   .v5-tab:not([aria-selected='true']):hover,
-  .v5-contact:not([data-open='true']):hover {
+  .v5-contact:not([data-open='true']):hover,
+  .v5-ask:not([aria-current]):hover {
     box-shadow: 0 0 0 2px var(--grey-bg);
   }
 
@@ -1912,7 +1913,8 @@ a:hover > .v5-arrow-xs {
   color: var(--grey-500);
   transition:
     transform 160ms var(--ease-out),
-    color 0.2s;
+    color 0.2s,
+    box-shadow 260ms var(--ease-out);
 }
 .v5-ask:hover,
 .v5-ask[aria-current] {
@@ -2201,8 +2203,14 @@ a:hover > .v5-arrow-xs {
   cursor: pointer;
   transform-origin: 50% 100%;
   transition: transform 300ms var(--ease-out);
+  background: var(--white);
+  /* Soft edges: a blurred video picks up a grey rim at its box edge (Safari especially);
+     the mask fades the box edge out so no outline shows while the robots swap. */
+  -webkit-mask-image: radial-gradient(closest-side, #000 78%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 78%, transparent 100%);
 }
 .v5-robot video {
+  will-change: transform, opacity, filter;
   position: absolute;
   inset: 0;
   display: block;
@@ -2210,8 +2218,8 @@ a:hover > .v5-arrow-xs {
   height: 100%;
   object-fit: cover;
   opacity: 0;
-  transform: scale(1.08);
-  filter: blur(8px);
+  transform: scale(1.06);
+  filter: blur(6px);
   transition:
     opacity 420ms ease,
     transform 560ms var(--ease-out),
