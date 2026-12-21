@@ -1669,11 +1669,11 @@ a:hover > .v5-arrow-xs {
     filter: blur(2px);
   }
 }
-/* Hover retype: starts from a faint letter, not from nothing, so the label never blinks out. */
-@keyframes v5-type-hover {
-  from {
-    opacity: 0.15;
-    filter: blur(3px);
+/* Hover on buttons and tabs: the whole label softly blurs and comes back into focus. */
+@keyframes v5-blur-hover {
+  45% {
+    opacity: 0.6;
+    filter: blur(2.5px);
   }
 }
 
@@ -1849,15 +1849,14 @@ a:hover > .v5-arrow-xs {
   }
 }
 
-/* Buttons, tabs and the header nav retype their label on hover (same letters as the titles,
-   a touch quicker). */
+/* Buttons and tabs: the label blurs and refocuses on hover (no letter-by-letter). */
 @media (hover: hover) and (pointer: fine) {
-  :is(.v5-nav-item:not([aria-current]), .v5-tab:not([aria-selected='true']), .v5-button-grey, .v5-small-button, .v5-contact-toggle, .v5-fun-tile):hover .v5-ch {
-    animation: v5-type-hover 520ms var(--ease-out) calc(var(--i) * 34ms) both;
+  :is(.v5-tab:not([aria-selected='true']), .v5-button-grey, .v5-small-button, .v5-contact-toggle, .v5-fun-tile):hover .v5-ch {
+    animation: v5-blur-hover 760ms var(--ease-in-out) both;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  :is(.v5-nav-item:not([aria-current]), .v5-tab:not([aria-selected='true']), .v5-button-grey, .v5-small-button, .v5-contact-toggle, .v5-fun-tile):hover .v5-ch {
+  :is(.v5-tab:not([aria-selected='true']), .v5-button-grey, .v5-small-button, .v5-contact-toggle, .v5-fun-tile):hover .v5-ch {
     animation: none;
   }
 }
