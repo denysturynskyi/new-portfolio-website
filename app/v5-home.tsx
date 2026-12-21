@@ -34,7 +34,7 @@ export function HeaderNav({ current }: { current: NavId }) {
           href={current === 'work' && item.id === 'work' ? '#top' : item.href}
           aria-current={current === item.id ? 'page' : undefined}
         >
-          {item.label}
+          <TypeText text={item.label} />
         </a>
       ))}
     </nav>
@@ -76,7 +76,9 @@ export function ContactButton() {
         onClick={() => setOpen(true)}
         tabIndex={open ? -1 : 0}
       >
-        Contact
+        <span>
+          <TypeText text="Contact" />
+        </span>
         <HoverIcon name="chevrons-up-down" trigger=".v5-contact-toggle" className="v5-icon" />
       </button>
       <div className="v5-contact-panel" id="v5-contact-panel" role="dialog" aria-label="Contact" aria-hidden={!open} inert={!open}>
@@ -231,7 +233,7 @@ function ShowreelPlayer({ onClose }: { onClose: () => void }) {
         onClick={(e) => e.stopPropagation()}
       />
       <button ref={close} type="button" className="v5-player-close v5-button-grey" onClick={onClose}>
-        Close
+        <TypeText text="Close" />
       </button>
     </div>
   );
@@ -252,7 +254,7 @@ export function WorkGrid() {
             className="v5-tab"
             onClick={() => setFilter(f.id)}
           >
-            {f.label}
+            <TypeText text={f.label} />
           </button>
         ))}
       </div>
@@ -432,7 +434,9 @@ export function ExperienceRow({ item }: { item: Experience }) {
             aria-controls={panelId}
             onClick={() => setOpen((v) => !v)}
           >
-            {open ? 'Less' : 'More'}
+            <span>
+              <TypeText key={open ? 'less' : 'more'} text={open ? 'Less' : 'More'} />
+            </span>
             <span className="v5-arrow-xs" aria-hidden="true">
               {open ? (
                 <HoverIcon key="less" name="chevrons-down-up" trigger=".v5-small-button" className="v5-xs-icon" />
@@ -455,7 +459,9 @@ export function FunTileCard({ tile }: { tile: FunTile }) {
         <img src={tile.image} alt="" loading="lazy" />
       </span>
       <span className="v5-small-button">
-        {tile.label}
+        <span>
+          <TypeText text={tile.label} />
+        </span>
         {tile.href && (
           <span className="v5-arrow-xs" aria-hidden="true">
             <HoverIcon name="forward" trigger=".v5-fun-tile" className="v5-xs-icon" />

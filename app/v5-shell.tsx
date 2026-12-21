@@ -111,7 +111,7 @@ export function V5Shell({ current, path, children }: { current: NavId; path: str
               href={s.href}
               {...(s.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
             >
-              {s.label}
+              <TypeText text={s.label} />
             </a>
           ))}
         </div>

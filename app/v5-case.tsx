@@ -63,12 +63,16 @@ export function CaseHero({
           <span className="v5-arrow-xs" aria-hidden="true">
             <HoverIcon name="reply" trigger=".v5-case-back" className="v5-xs-icon" />
           </span>
-          Back
+          <span>
+            <TypeText text="Back" />
+          </span>
         </a>
         {nav}
         {liveUrl ? (
           <a className="v5-small-button v5-case-live" href={liveUrl} target="_blank" rel="noopener noreferrer">
-            View live
+            <span>
+              <TypeText text="View live" />
+            </span>
             <span className="v5-arrow-xs" aria-hidden="true">
               <HoverIcon name="forward" trigger=".v5-case-live" className="v5-xs-icon" />
             </span>

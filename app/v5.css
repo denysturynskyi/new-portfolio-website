@@ -225,8 +225,34 @@ body:has(.v5) {
   color: var(--grey-700);
 }
 a.v5-nav-item:hover {
-  background: var(--grey-200);
   color: var(--grey-700);
+}
+/* Header nav plate: drawn behind the label, it grows in from a little smaller on hover. */
+.v5-nav-item {
+  position: relative;
+  isolation: isolate;
+}
+.v5-nav-item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--grey-200);
+  opacity: 0;
+  scale: 0.86;
+  transition:
+    opacity 160ms ease,
+    scale 160ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  a.v5-nav-item:hover::before {
+    opacity: 1;
+    scale: 1;
+    transition:
+      opacity 200ms var(--ease-out),
+      scale 300ms var(--ease-out);
+  }
 }
 .v5-nav-item[aria-disabled='true'] {
   cursor: default;
@@ -1380,9 +1406,7 @@ a:hover > .v5-arrow-xs {
   .v5-tab[aria-selected='true']:hover {
     box-shadow: 0 0 0 2px var(--grey-700);
   }
-  a.v5-nav-item:hover {
-    box-shadow: 0 0 0 2px var(--grey-200);
-  }
+
   .v5-arrow-button:hover {
     box-shadow: 0 0 0 2px var(--grey-100);
   }
@@ -1713,6 +1737,19 @@ a:hover > .v5-arrow-xs {
   }
   :root[data-v5-lift] .v5-hero .v5-ttl,
   :root[data-v5-lift] .v5-case-head .v5-ttl {
+    animation: none;
+  }
+}
+
+/* Buttons, tabs and the header nav retype their label on hover (same letters as the titles,
+   a touch quicker). */
+@media (hover: hover) and (pointer: fine) {
+  :is(.v5-nav-item, .v5-tab, .v5-button-grey, .v5-small-button, .v5-contact-toggle, .v5-fun-tile):hover .v5-ch {
+    animation: v5-type 240ms var(--ease-out) calc(var(--i) * 16ms) both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.v5-nav-item, .v5-tab, .v5-button-grey, .v5-small-button, .v5-contact-toggle, .v5-fun-tile):hover .v5-ch {
     animation: none;
   }
 }
