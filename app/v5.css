@@ -234,7 +234,9 @@ a.v5-nav-item:hover {
 }
 @media (hover: hover) and (pointer: fine) {
   .v5-nav:hover {
-    box-shadow: 0 0 0 2px var(--grey-bg);
+    box-shadow:
+      inset 0 0 0 1px var(--white),
+      0 0 0 2px var(--grey-bg);
   }
   .v5-nav-item:hover {
     padding-inline: 16px;
@@ -1497,6 +1499,12 @@ a:hover > .v5-arrow-xs {
   .v5-contact:not([data-open='true']):hover {
     box-shadow: 0 0 0 2px var(--grey-bg);
   }
+  .v5 .v5-contact:not([data-open='true']):hover,
+  .v5 .v5-ask:not([aria-current]):hover {
+    box-shadow:
+      inset 0 0 0 1px var(--white),
+      0 0 0 2px var(--grey-bg);
+  }
 
   .v5-arrow-button:hover {
     box-shadow: 0 0 0 2px var(--grey-100);
@@ -1910,7 +1918,9 @@ a:hover > .v5-arrow-xs {
   font-size: 14px;
   line-height: 20px;
   color: var(--grey-700);
-  transition: transform 160ms var(--ease-out);
+  transition:
+    transform 160ms var(--ease-out),
+    box-shadow 260ms var(--ease-out);
 }
 .v5-ask[aria-current] {
   cursor: default;
@@ -1950,11 +1960,11 @@ a:hover > .v5-arrow-xs {
 }
 .v5-chat > .v5-ttl {
   padding-bottom: 32px;
-  border-bottom: 1px solid var(--grey-200);
   text-align: center;
 }
 .v5-chat-body {
   position: relative;
+  border-top: 1px solid var(--grey-200);
   flex: 1;
   min-height: 0;
   display: flex;
@@ -1966,7 +1976,7 @@ a:hover > .v5-arrow-xs {
   display: flex;
   flex-direction: column;
   gap: 20px;
-  padding: 32px 0 40px;
+  padding: 40px 0;
   overflow-y: auto;
   scrollbar-width: none;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 32px, #000 calc(100% - 24px), transparent 100%);
@@ -2063,7 +2073,7 @@ a:hover > .v5-arrow-xs {
 }
 .v5-chat-tips {
   position: absolute;
-  inset: 32px 0 auto;
+  inset: 40px 0 auto;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -2204,14 +2214,23 @@ a:hover > .v5-arrow-xs {
   height: 100%;
   object-fit: cover;
   opacity: 0;
-  filter: blur(4px);
+  transform: scale(1.08);
+  filter: blur(8px);
   transition:
-    opacity 360ms ease,
-    filter 360ms ease;
+    opacity 420ms ease,
+    transform 560ms var(--ease-out),
+    filter 420ms ease;
 }
+/* The robot that comes in zooms down from slightly larger and sharpens; the one leaving
+   zooms out the same way and blurs away, so the two never show as a hard cut. */
 .v5-robot video[data-on='true'] {
   opacity: 1;
+  transform: none;
   filter: none;
+  transition:
+    opacity 420ms ease 120ms,
+    transform 640ms var(--ease-out) 80ms,
+    filter 480ms ease 120ms;
 }
 @media (hover: hover) and (pointer: fine) {
   .v5-robot:hover {
@@ -2220,26 +2239,6 @@ a:hover > .v5-arrow-xs {
 }
 .v5-robot:active {
   transform: scale(0.93);
-}
-/* A soft band of blur runs from the bottom to the top. */
-.v5-robot-wave {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 50%;
-  pointer-events: none;
-  -webkit-backdrop-filter: blur(3px);
-  backdrop-filter: blur(3px);
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 40%, #000 60%, transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 40%, #000 60%, transparent);
-  animation: v5-robot-wave 900ms var(--ease-in-out) both;
-}
-@keyframes v5-robot-wave {
-  from {
-    transform: translateY(200%);
-  }
-  to {
-    transform: translateY(-100%);
-  }
 }
 @media (max-width: 900px) {
   .v5-robot {
@@ -2355,12 +2354,20 @@ a:hover > .v5-arrow-xs {
   .v5-chat-q,
   .v5-chat-a,
   .v5-chat-tip,
-  .v5-write-card,
-  .v5-robot-wave {
+  .v5-write-card {
     animation: none;
   }
   .v5-robot,
-  .v5-robot:hover {
+  .v5-robot:hover,
+  .v5-robot video {
     transform: none;
   }
+}
+
+/* Header controls have a 1px white edge (Figma header, 945:19171): it shows where they sit
+   over pictures and grey blocks. Drawn as an inset shadow so the sizes stay the same. */
+.v5-nav,
+.v5-ask,
+.v5-contact {
+  box-shadow: inset 0 0 0 1px var(--white);
 }

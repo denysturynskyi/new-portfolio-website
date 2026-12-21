@@ -273,31 +273,17 @@ function WriteDialog({ open, onClose }: { open: boolean; onClose: () => void }) 
   );
 }
 
-/* Robot (4 s loops). Hover shrinks it a little; a click sends a blur wave from the bottom up,
-   like the blur that sweeps across button labels, and under the wave it swaps to the other robot
-   (tea / Chemex pour-over). */
+/* Robot (4 s loops). Hover shrinks it a little; a click swaps it for the other robot
+   (tea / Chemex pour-over) with a soft zoom and blur. */
 const ROBOTS = ['/assets/v5/robot-tea.mp4', '/assets/v5/robot-chemex.mp4'];
 
 export function ChatRobot() {
-  const [wave, setWave] = useState(0);
   const [shown, setShown] = useState(0);
-  const timer = useRef(0);
-  useEffect(() => () => window.clearTimeout(timer.current), []);
   return (
-    <div
-      className="v5-robot"
-      aria-hidden="true"
-      onClick={() => {
-        setWave((n) => n + 1);
-        window.clearTimeout(timer.current);
-        // Swap while the blur band covers the middle of the picture.
-        timer.current = window.setTimeout(() => setShown((n) => (n + 1) % ROBOTS.length), 300);
-      }}
-    >
+    <div className="v5-robot" aria-hidden="true" onClick={() => setShown((n) => (n + 1) % ROBOTS.length)}>
       {ROBOTS.map((src, i) => (
         <video key={src} src={src} data-on={i === shown} autoPlay muted loop playsInline preload="auto" />
       ))}
-      {wave ? <span key={wave} className="v5-robot-wave" /> : null}
     </div>
   );
 }
