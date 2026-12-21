@@ -58,7 +58,10 @@ body:has(.v5) {
   --grey-500: #808080;
   --grey-600: #666666;
   --grey-700: #1f1f1f;
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Motion (Emil Kowalski's curves): strong ease-out for entering/UI, ease-in-out for on-screen moves. */
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   min-height: 100vh;
   background: var(--white);
   color: var(--grey-700);
@@ -261,12 +264,9 @@ a.v5-nav-item:hover {
   gap: 8px;
   font-size: 14px;
   line-height: 20px;
-  color: var(--grey-500);
-  cursor: pointer;
-  transition: color 0.2s, opacity 0.2s;
-}
-.v5-contact-toggle:hover {
   color: var(--grey-700);
+  cursor: pointer;
+  transition: opacity 0.2s;
 }
 .v5-contact[data-open='true'] .v5-contact-toggle {
   opacity: 0;
@@ -1230,5 +1230,120 @@ a:hover > .v5-arrow-xs {
 @media (max-width: 1279px) {
   .v5-case-side {
     display: none;
+  }
+}
+
+/* ---------- Motion ----------
+   Quiet and quick: things rise 12px and fade in once as they enter the viewport,
+   buttons give under the finger, pages cross-fade. Transform and opacity only. */
+@keyframes v5-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* First screen: title, subtitle and arrow come in one after another. */
+.v5-hero > .v5-arrow-button,
+.v5-case-head > .v5-arrow-button,
+.v5-hero .v5-ttl > *,
+.v5-case-head .v5-ttl > * {
+  animation: v5-rise 700ms var(--ease-out) both;
+}
+.v5-hero .v5-ttl > :nth-child(2),
+.v5-case-head .v5-ttl > :nth-child(2) {
+  animation-delay: 70ms;
+}
+.v5-hero > .v5-arrow-button,
+.v5-case-head > .v5-arrow-button {
+  animation-delay: 140ms;
+}
+.v5-case-hero-image {
+  animation: v5-rise 800ms 120ms var(--ease-out) both;
+}
+
+/* Scroll reveal. Hidden only once the script is ready, so nothing is lost without JS. */
+.v5-reveal-ready [data-reveal] {
+  transition:
+    opacity 700ms var(--ease-out),
+    transform 700ms var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.v5-reveal-ready [data-reveal]:not([data-revealed]) {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+/* Press feedback on everything clickable. */
+.v5-button-grey,
+.v5-tab,
+.v5-nav-item,
+.v5-small-button,
+.v5-arrow-button,
+.v5-contact-toggle,
+.v5-case-nav-item,
+.v5-player-close {
+  transition-property: transform, color, background-color, opacity;
+  transition-duration: 160ms, 200ms, 200ms, 200ms;
+  transition-timing-function: var(--ease-out);
+}
+.v5-button-grey:active,
+.v5-tab:active,
+.v5-nav-item:active,
+.v5-small-button:active,
+.v5-arrow-button:active,
+.v5-contact-toggle:active,
+.v5-case-nav-item:active,
+.v5-player-close:active {
+  transform: scale(0.97);
+}
+
+/* Work cards: the picture leans in a little on hover. */
+.v5-card-image img {
+  transition: transform 600ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .v5-card a:hover .v5-card-image img {
+    transform: scale(1.02);
+  }
+}
+
+/* "More" text slides in. */
+.v5-exp-details {
+  animation: v5-rise 300ms var(--ease-out) both;
+}
+
+/* Pages cross-fade into each other (Chrome, Safari 18+). */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+  animation-timing-function: var(--ease-out, ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v5-hero > .v5-arrow-button,
+  .v5-case-head > .v5-arrow-button,
+  .v5-hero .v5-ttl > *,
+  .v5-case-head .v5-ttl > *,
+  .v5-case-hero-image,
+  .v5-exp-details {
+    animation: none;
+  }
+  .v5-reveal-ready [data-reveal]:not([data-revealed]) {
+    transform: none;
+  }
+  .v5-reveal-ready [data-reveal] {
+    transition: opacity 300ms ease;
+  }
+  .v5-card-image img,
+  .v5-fun-img img {
+    transition: none;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
   }
 }

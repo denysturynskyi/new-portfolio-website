@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import './v5.css';
 import { home } from './v5-content';
-import { ContactButton, Grain, HeaderNav, PencilTrail, ScrollEdge, type NavId } from './v5-home';
+import { ContactButton, Grain, HeaderNav, PencilTrail, RevealObserver, ScrollEdge, type NavId } from './v5-home';
 
 export function SectionTitle({
   title,
@@ -43,6 +43,7 @@ export function V5Shell({ current, children }: { current: NavId; children: React
       <ScrollEdge />
       <PencilTrail />
       <Grain />
+      <RevealObserver />
       <header className="v5-header">
         <a className="v5-logo" href={current === 'work' ? '#top' : '/'}>{home.name}</a>
         <HeaderNav current={current} />

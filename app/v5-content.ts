@@ -165,5 +165,12 @@ export const fun = {
       { id: 'work-process', label: 'Picture - Work process', image: '/assets/v5/fun-work-process.webp', size: 'tall' },
     ],
   ] satisfies FunTile[][],
-  note: about.note,
+  note: {
+    title: 'It is fun as well',
+    subtitle: 'Short note',
+    text: [
+      'Not everything here has a client or a deadline. These are the things I make on weekends, mostly to see what happens.',
+      'Some ideas stay small, some get out of hand. All of them teach me something I later take to real work.',
+    ],
+  },
 };

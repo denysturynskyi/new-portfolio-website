@@ -550,3 +550,63 @@ export function CaseSidebar({ items }: { items: Array<{ id: string; label: strin
     </nav>
   );
 }
+
+/* Marks blocks for the scroll reveal and shows each one once it enters the viewport.
+   Blocks that come in together are staggered by 60ms, up to four steps. */
+const REVEAL = [
+  '.v5-showreel-wrap',
+  '.v5-work-top',
+  '.v5-card',
+  '.v5-about > *',
+  '.v5-logos',
+  '.v5-exp',
+  '.v5-fun-tile',
+  '.v5-case-text',
+  '.v5-case-cards',
+  '.v5-case-image',
+  '.v5-case-intro',
+  '.v5-footer > *',
+].join(',');
+
+export function RevealObserver() {
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) return;
+    const root = document.documentElement;
+    const els = Array.from(document.querySelectorAll<HTMLElement>(REVEAL));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const shown = entries.filter((e) => e.isIntersecting);
+        shown.forEach((entry, i) => {
+          const el = entry.target as HTMLElement;
+          el.style.setProperty('--reveal-delay', `${Math.min(i, 4) * 60}ms`);
+          el.dataset.revealed = '';
+          observer.unobserve(el);
+        });
+      },
+      { rootMargin: '0px 0px -40px 0px' },
+    );
+    const watch = (el: HTMLElement) => {
+      if (el.dataset.reveal !== undefined) return;
+      el.dataset.reveal = '';
+      observer.observe(el);
+    };
+    els.forEach(watch);
+    root.classList.add('v5-reveal-ready');
+    // Cards that appear later (filter tabs) are shown straight away.
+    const mo = new MutationObserver(() => {
+      document.querySelectorAll<HTMLElement>(REVEAL).forEach((el) => {
+        if (el.dataset.reveal === undefined) {
+          el.dataset.reveal = '';
+          el.dataset.revealed = '';
+        }
+      });
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      observer.disconnect();
+      mo.disconnect();
+      root.classList.remove('v5-reveal-ready');
+    };
+  }, []);
+  return null;
+}
