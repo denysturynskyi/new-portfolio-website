@@ -590,8 +590,11 @@ export function RevealObserver() {
       el.dataset.reveal = '';
       observer.observe(el);
     };
-    els.forEach(watch);
     root.classList.add('v5-reveal-ready');
+    // Start once the preloader has gone, so the first blocks rise in view.
+    const shell = document.querySelector('.v5');
+    const wait = shell ? parseFloat(getComputedStyle(shell).getPropertyValue('--preload')) || 0 : 0;
+    const timer = window.setTimeout(() => els.forEach(watch), Math.max(0, wait - 150));
     // Cards that appear later (filter tabs) are shown straight away.
     const mo = new MutationObserver(() => {
       document.querySelectorAll<HTMLElement>(REVEAL).forEach((el) => {
@@ -603,6 +606,7 @@ export function RevealObserver() {
     });
     mo.observe(document.body, { childList: true, subtree: true });
     return () => {
+      window.clearTimeout(timer);
       observer.disconnect();
       mo.disconnect();
       root.classList.remove('v5-reveal-ready');

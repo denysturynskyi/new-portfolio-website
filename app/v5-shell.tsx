@@ -36,10 +36,31 @@ export function NoteSection({ id, title, subtitle, text }: { id: string; title: 
   );
 }
 
+/* Preloader (Figma 945:18517): name on a white card inside a grey frame. Pure CSS timeline,
+   so it never waits on scripts. The first page of a visit plays it in full; later pages
+   in the same tab get a short version (the inline script marks <html> before paint). */
+const PRELOAD_SCRIPT = `try{var k='v5-seen';if(sessionStorage.getItem(k))document.documentElement.dataset.v5Quick='';sessionStorage.setItem(k,'1')}catch(e){}`;
+
+function Preloader() {
+  return (
+    <>
+      <script dangerouslySetInnerHTML={{ __html: PRELOAD_SCRIPT }} />
+      <div className="v5-preloader" aria-hidden="true">
+        <div className="v5-preloader-card" />
+        <div className="v5-preloader-txt">
+          <p className="v5-h">{home.name}</p>
+          <p className="v5-sub">{home.role}</p>
+        </div>
+      </div>
+    </>
+  );
+}
+
 /* Header, footer and page effects shared by the V5 pages. */
 export function V5Shell({ current, children }: { current: NavId; children: ReactNode }) {
   return (
     <div className="v5">
+      <Preloader />
       <ScrollEdge />
       <PencilTrail />
       <Grain />

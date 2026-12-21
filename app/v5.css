@@ -1347,3 +1347,99 @@ a:hover > .v5-arrow-xs {
     animation: none;
   }
 }
+
+/* ---------- Preloader ----------
+   0–600ms name rises in · hold · 900ms the grey frame slides out past the edges while the
+   name fades · 1300ms the white sheet fades and the page (already rendered) shows through. */
+.v5 {
+  --preload: 1250ms;
+}
+:root[data-v5-quick] .v5 {
+  --preload: 450ms;
+}
+.v5-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  overflow: hidden;
+  background: var(--white);
+  pointer-events: none;
+  animation: v5-preload-out 300ms var(--ease-out) calc(var(--preload) - 50ms) both;
+}
+/* The frame is the card's box-shadow, so it moves with a single transform. */
+.v5-preloader-card {
+  position: absolute;
+  inset: 20px;
+  border-radius: 8px;
+  box-shadow: 0 0 0 60px var(--grey-bg);
+  animation: v5-preload-frame 500ms var(--ease-in-out) calc(var(--preload) - 400ms) both;
+}
+.v5-preloader-txt {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(690px, calc(100% - 40px));
+  translate: -50% -50%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: center;
+  animation: v5-preload-txt-out 250ms var(--ease-out) calc(var(--preload) - 400ms) both;
+}
+.v5-preloader-txt > * {
+  margin: 0;
+  animation: v5-rise 600ms var(--ease-out) both;
+}
+.v5-preloader-txt > :nth-child(2) {
+  animation-delay: 70ms;
+}
+:root[data-v5-quick] .v5-preloader-txt > * {
+  animation: none;
+}
+@keyframes v5-preload-frame {
+  to {
+    transform: scale(1.12);
+  }
+}
+@keyframes v5-preload-txt-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes v5-preload-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* The page's own entrance waits for the preloader. */
+.v5-hero > .v5-arrow-button,
+.v5-case-head > .v5-arrow-button,
+.v5-hero .v5-ttl > *,
+.v5-case-head .v5-ttl > *,
+.v5-case-hero-image {
+  animation-delay: calc(var(--preload) + var(--rise-step, 0ms));
+}
+.v5-hero .v5-ttl > :nth-child(2),
+.v5-case-head .v5-ttl > :nth-child(2) {
+  --rise-step: 70ms;
+}
+.v5-hero > .v5-arrow-button,
+.v5-case-head > .v5-arrow-button {
+  --rise-step: 140ms;
+}
+.v5-case-hero-image {
+  --rise-step: 120ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v5 {
+    --preload: 500ms;
+  }
+  .v5-preloader-card,
+  .v5-preloader-txt,
+  .v5-preloader-txt > * {
+    animation: none;
+  }
+}
