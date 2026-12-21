@@ -1437,11 +1437,22 @@ a:hover > .v5-arrow-xs {
 
 /* The page title, lifted to the middle of the curtain, types in (first page of a visit) and
    slides down into its place as the curtain opens. */
+/* The title keeps its own layer from start to end, so its text is drawn the same way while it
+   moves and after it stops (no flash when the browser hands it back to the page). It sits above
+   the curtain only until the curtain has gone, then drops back under the header. */
 :root[data-v5-lift] .v5-hero .v5-ttl,
 :root[data-v5-lift] .v5-case-head .v5-ttl {
   position: relative;
-  z-index: 201;
-  animation: v5-land 700ms var(--ease-in-out) calc(var(--preload) - 400ms) both;
+  will-change: transform;
+  animation:
+    v5-land 700ms var(--ease-in-out) calc(var(--preload) - 400ms) both,
+    v5-above 1ms linear calc(var(--preload) + 300ms) backwards;
+}
+@keyframes v5-above {
+  from,
+  to {
+    z-index: 201;
+  }
 }
 :root[data-v5-lift] .v5-hero .v5-ttl > *,
 :root[data-v5-lift] .v5-case-head .v5-ttl > * {
@@ -1462,6 +1473,18 @@ a:hover > .v5-arrow-xs {
   from {
     transform: translateY(var(--lift-y, 0px));
   }
+}
+
+/* Short note: the title types in when the section scrolls into view, instead of rising. */
+.v5-reveal-ready .v5-about > .v5-ttl[data-reveal]:not([data-revealed]) {
+  opacity: 1;
+  transform: none;
+}
+.v5-reveal-ready .v5-about > .v5-ttl[data-reveal]:not([data-revealed]) .v5-ch {
+  opacity: 0;
+}
+.v5-reveal-ready .v5-about > .v5-ttl[data-revealed] .v5-ch {
+  animation: v5-type 320ms var(--ease-out) calc(var(--i) * 18ms) both;
 }
 
 /* Leaving */
@@ -1545,6 +1568,7 @@ a:hover > .v5-arrow-xs {
   .v5-preloader-intro > *,
   .v5-ch {
     animation: none !important;
+    opacity: 1 !important;
   }
   :root[data-v5-lift] .v5-hero .v5-ttl,
   :root[data-v5-lift] .v5-case-head .v5-ttl {

@@ -9,14 +9,15 @@ export function SectionTitle({
   subtitle,
   as: Tag = 'h2',
   id,
+  typed = Tag === 'h1',
 }: {
   title: string;
   subtitle: string;
   as?: 'h1' | 'h2';
   id?: string;
+  /** Split into letters for the typing entrance (page titles and Short note). */
+  typed?: boolean;
 }) {
-  // Page titles (h1) are split into letters for the typing entrance.
-  const typed = Tag === 'h1';
   return (
     <div className="v5-ttl">
       <Tag className="v5-h" id={id}>{typed ? <TypeText text={title} /> : title}</Tag>
@@ -29,7 +30,7 @@ export function SectionTitle({
 export function NoteSection({ id, title, subtitle, text }: { id: string; title: string; subtitle: string; text: string[] }) {
   return (
     <section id={id} className="v5-about" aria-labelledby={`${id}-title`}>
-      <SectionTitle title={title} subtitle={subtitle} id={`${id}-title`} />
+      <SectionTitle title={title} subtitle={subtitle} id={`${id}-title`} typed />
       <div className="v5-about-text">
         {text.map((t) => (
           <p key={t}>{t}</p>
