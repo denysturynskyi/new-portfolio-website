@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { HoverIcon } from './hover-icon';
+import { TYPE_STEP_MS, TypeText, typeLength } from './v5-type';
 import { about, filters, home, pageTitles, works, type Experience, type FunTile, type WorkCategory } from './v5-content';
 import { portfolio } from './content';
 
@@ -631,7 +632,9 @@ export function RevealObserver() {
 /* Page transitions. A click on a link to another V5 page closes the curtain over the current
    page with the new page's title, then navigates; the new page opens with the same curtain
    (its preloader in "page" mode), so the two halves read as one move. */
-const LEAVE_MS = 620;
+const LEAVE_MIN_MS = 620;
+const LEAVE_TYPE_DELAY = 180;
+const TYPE_MS = 320;
 
 export function PageTransitions() {
   const [target, setTarget] = useState<{ title: string; sub?: string } | null>(null);
@@ -650,7 +653,9 @@ export function PageTransitions() {
       e.preventDefault();
       setTarget(page);
       window.clearTimeout(timer);
-      timer = window.setTimeout(() => location.assign(url.href), LEAVE_MS);
+      const letters = typeLength(page.title) + typeLength(page.sub ?? '');
+      const wait = Math.max(LEAVE_MIN_MS, LEAVE_TYPE_DELAY + letters * TYPE_STEP_MS + TYPE_MS);
+      timer = window.setTimeout(() => location.assign(url.href), wait);
     };
     // Warm the next page while the pointer is on its link.
     const prefetched = new Set<string>();
@@ -687,8 +692,14 @@ export function PageTransitions() {
       <div className="v5-curtain-card" />
       {target ? (
         <div className="v5-curtain-txt">
-          <p className="v5-h">{target.title}</p>
-          {target.sub ? <p className="v5-sub">{target.sub}</p> : null}
+          <p className="v5-h">
+            <TypeText text={target.title} />
+          </p>
+          {target.sub ? (
+            <p className="v5-sub">
+              <TypeText text={target.sub} from={typeLength(target.title)} />
+            </p>
+          ) : null}
         </div>
       ) : null}
     </div>

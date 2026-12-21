@@ -1,3 +1,4 @@
+import { TypeText, typeLength } from './v5-type';
 import type { ReactNode } from 'react';
 import { HoverIcon } from './hover-icon';
 
@@ -77,8 +78,8 @@ export function CaseHero({
       </div>
       <div className="v5-case-head">
         <div className="v5-ttl">
-          <h1 className="v5-h" id="v5-case-title">{title}</h1>
-          <p className="v5-sub">{subtitle}</p>
+          <h1 className="v5-h" id="v5-case-title"><TypeText text={title} /></h1>
+          <p className="v5-sub"><TypeText text={subtitle} from={typeLength(title)} /></p>
         </div>
         <a className="v5-arrow-button" href="#case-content" aria-label="Scroll to the case">
           <HoverIcon name="arrow-down" trigger=".v5-arrow-button" className="v5-arrow-icon" />

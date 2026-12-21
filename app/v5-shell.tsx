@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import './v5.css';
 import { home, pageTitles } from './v5-content';
+import { TypeText, typeLength } from './v5-type';
 import { ContactButton, Grain, HeaderNav, PageTransitions, PencilTrail, RevealObserver, ScrollEdge, type NavId } from './v5-home';
 
 export function SectionTitle({
@@ -14,10 +15,12 @@ export function SectionTitle({
   as?: 'h1' | 'h2';
   id?: string;
 }) {
+  // Page titles (h1) are split into letters for the typing entrance.
+  const typed = Tag === 'h1';
   return (
     <div className="v5-ttl">
-      <Tag className="v5-h" id={id}>{title}</Tag>
-      <p className="v5-sub">{subtitle}</p>
+      <Tag className="v5-h" id={id}>{typed ? <TypeText text={title} /> : title}</Tag>
+      <p className="v5-sub">{typed ? <TypeText text={subtitle} from={typeLength(title)} /> : subtitle}</p>
     </div>
   );
 }
@@ -36,14 +39,19 @@ export function NoteSection({ id, title, subtitle, text }: { id: string; title: 
   );
 }
 
-/* Preloader (Figma 945:18517) and page transitions. A white sheet with a grey frame and a title.
-   The first page of a visit shows the name and role; any later page shows its own title, so a
-   click (which closes the curtain over the old page with the new title, see PageTransitions)
-   reads as one move. The inline script picks the mode before paint and starts the CSS timeline
-   only once the heading fonts are ready, so nothing swaps fonts mid-animation. */
+/* Preloader (Figma 945:18517) and page transitions. A white sheet with a grey frame and the page
+   title in the middle. The title is the page's own h1, lifted above the sheet to the centre of
+   the screen; when the sheet opens it slides down into its place. On the first page of a visit
+   the title types in letter by letter; after a click the closing curtain has already typed it
+   (see PageTransitions), so the new page starts with it in place. The inline script picks the
+   mode before paint and starts the CSS timeline only once the fonts are ready. The curtain's
+   own text is a fallback for when the title is off screen (a link to #work, a restored scroll). */
 const PRELOAD_SCRIPT = `(function(){var d=document.documentElement,k='v5-seen';try{d.dataset.v5Load=sessionStorage.getItem(k)?'page':'intro';sessionStorage.setItem(k,'1')}catch(e){d.dataset.v5Load='intro'}
-var done=0;function go(){if(done)return;done=1;requestAnimationFrame(function(){requestAnimationFrame(function(){window.__v5GoAt=performance.now();d.dataset.v5Go=''})})}
+window.__v5Lift=function(){var t=document.querySelector('.v5-hero .v5-ttl,.v5-case-head .v5-ttl');if(!t||location.hash||window.scrollY>0){delete d.dataset.v5Lift;return}t.style.animation='none';var r=t.getBoundingClientRect();t.style.animation='';d.style.setProperty('--lift-y',Math.round(innerHeight/2-(r.top+r.height/2))+'px');d.dataset.v5Lift=''};
+var done=0;function go(){if(done)return;done=1;requestAnimationFrame(function(){window.__v5Lift();requestAnimationFrame(function(){window.__v5GoAt=performance.now();d.dataset.v5Go=''})})}
 setTimeout(go,1200);try{Promise.all([document.fonts.load('400 28px "Libre Baskerville"'),document.fonts.load('400 16px Geist')]).then(go,go)}catch(e){go()}})()`;
+/* Runs right after the page markup is parsed, so the title is lifted before the first paint. */
+const LIFT_SCRIPT = `window.__v5Lift&&window.__v5Lift()`;
 
 function Preloader({ path }: { path: string }) {
   const page = pageTitles[path];
@@ -86,6 +94,7 @@ export function V5Shell({ current, path, children }: { current: NavId; path: str
         </div>
       </header>
       <main id="top">{children}</main>
+      <script dangerouslySetInnerHTML={{ __html: LIFT_SCRIPT }} />
       <footer className="v5-footer">
         <div className="v5-social">
           {home.social.map((s) => (

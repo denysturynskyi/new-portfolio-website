@@ -175,10 +175,11 @@ export const fun = {
   },
 };
 
-/* Titles shown on the page-transition curtain, by path. Add a case here when it gets a V5 page. */
+/* Page titles (the hero h1 and its subtitle) by path, typed on the page-transition curtain.
+   Keep them equal to each page's hero. Add a case here when it gets a V5 page. */
 export const pageTitles: Record<string, { title: string; sub?: string }> = {
-  '/': { title: 'Work' },
-  '/about': { title: 'About' },
-  '/fun': { title: 'Fun' },
+  '/': { title: home.name, sub: home.role },
+  '/about': { title: about.title, sub: about.subtitle },
+  '/fun': { title: fun.title, sub: fun.subtitle },
   '/work/active-lens': { title: 'Active Lens AI', sub: 'AI call assistant' },
 };
