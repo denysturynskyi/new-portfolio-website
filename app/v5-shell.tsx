@@ -31,9 +31,12 @@ export function NoteSection({ id, title, subtitle, text }: { id: string; title: 
   return (
     <section id={id} className="v5-about" aria-labelledby={`${id}-title`}>
       <SectionTitle title={title} subtitle={subtitle} id={`${id}-title`} />
+      {/* The body types in too, faster than titles, one paragraph after the other. */}
       <div className="v5-about-text">
-        {text.map((t) => (
-          <p key={t}>{t}</p>
+        {text.map((t, i) => (
+          <p key={t}>
+            <TypeText text={t} from={text.slice(0, i).reduce((n, x) => n + typeLength(x), 0)} />
+          </p>
         ))}
       </div>
     </section>

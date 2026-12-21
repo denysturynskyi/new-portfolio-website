@@ -1265,15 +1265,15 @@ a:hover > .v5-arrow-xs {
 }
 
 /* Scroll reveal. Hidden only once the script is ready, so nothing is lost without JS. */
-.v5-reveal-ready [data-reveal] {
+.v5-reveal-ready [data-reveal]:not([data-settled]) {
   transition:
-    opacity 700ms var(--ease-out),
-    transform 700ms var(--ease-out);
+    opacity 1000ms var(--ease-out),
+    transform 1100ms var(--ease-out);
   transition-delay: var(--reveal-delay, 0ms);
 }
 .v5-reveal-ready [data-reveal]:not([data-revealed]) {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(24px);
 }
 
 /* Press feedback on everything clickable. */
@@ -1480,7 +1480,7 @@ a:hover > .v5-arrow-xs {
 /* Headings type in when their block scrolls into view (same letters as the page title). A block
    that is only a title (Short note) types without rising; other blocks rise while their
    heading types. */
-.v5-reveal-ready .v5-about > .v5-ttl[data-reveal]:not([data-revealed]) {
+.v5-reveal-ready .v5-about > [data-reveal]:not([data-revealed]) {
   opacity: 1;
   transform: none;
 }
@@ -1488,7 +1488,12 @@ a:hover > .v5-arrow-xs {
   opacity: 0;
 }
 .v5-reveal-ready [data-revealed] .v5-ch {
-  animation: v5-type 320ms var(--ease-out) calc(var(--reveal-delay, 0ms) + 80ms + var(--i) * 18ms) both;
+  animation: v5-type 320ms var(--ease-out) calc(var(--reveal-delay, 0ms) + 80ms + var(--type-after, 0ms) + var(--i) * var(--type-step, 18ms)) both;
+}
+
+.v5-about-text {
+  --type-step: 4ms;
+  --type-after: 350ms; /* starts as the title finishes */
 }
 
 /* Header and the case bar come in with the page title, after the curtain. */

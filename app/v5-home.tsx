@@ -557,17 +557,18 @@ export function CaseSidebar({ items }: { items: Array<{ id: string; label: strin
 const REVEAL = [
   '.v5-showreel-wrap',
   '.v5-work-top',
+  '.v5-tab',
   '.v5-card',
   '.v5-about > *',
-  '.v5-logos',
+  '.v5-logo-mark',
   '.v5-exp',
   '.v5-fun-tile',
+  '.v5-case-intro > *',
   '.v5-case-text',
-  '.v5-case-cards',
+  '.v5-case-card',
   '.v5-case-image',
-  '.v5-case-intro',
-  '.v5-footer > *',
   '.v5-case-side',
+  '.v5-footer > *',
 ].join(',');
 
 export function RevealObserver() {
@@ -580,12 +581,17 @@ export function RevealObserver() {
         const shown = entries.filter((e) => e.isIntersecting);
         shown.forEach((entry, i) => {
           const el = entry.target as HTMLElement;
-          el.style.setProperty('--reveal-delay', `${Math.min(i, 4) * 60}ms`);
+          const delay = Math.min(i, 6) * 90;
+          el.style.setProperty('--reveal-delay', `${delay}ms`);
           el.dataset.revealed = '';
+          // Once in place, hand the element back its own transitions (hover, press).
+          window.setTimeout(() => {
+            el.dataset.settled = '';
+          }, delay + 1200);
           observer.unobserve(el);
         });
       },
-      { rootMargin: '0px 0px -40px 0px' },
+      { rootMargin: '0px 0px -10px 0px' },
     );
     const watch = (el: HTMLElement) => {
       if (el.dataset.reveal !== undefined) return;
@@ -615,6 +621,7 @@ export function RevealObserver() {
         if (el.dataset.reveal === undefined) {
           el.dataset.reveal = '';
           el.dataset.revealed = '';
+          el.dataset.settled = '';
         }
       });
     });
