@@ -20,14 +20,13 @@ export type Work = {
   href?: string;
 };
 
-// Placeholders from the Figma design (Homepage V5). Real cases come later.
+// The cases from the previous site (main), in the same order. Active Lens keeps its V5 image.
 export const works: Work[] = [
-  { id: 'viber-1', title: 'Viber For Business', logo: '/assets/v5/logo-viber.svg', image: '/assets/v5/work-viber.webp', categories: ['websites'] },
-  { id: 'active-lens-1', title: 'Active Lens AI', logo: '/assets/v5/logo-active-lens.svg', image: '/assets/v5/work-active-lens.webp', categories: ['web-apps'], href: '/work/active-lens' },
-  { id: 'viber-2', title: 'Viber For Business', logo: '/assets/v5/logo-viber.svg', image: '/assets/v5/work-viber.webp', categories: ['websites'] },
-  { id: 'active-lens-2', title: 'Active Lens AI', logo: '/assets/v5/logo-active-lens.svg', image: '/assets/v5/work-active-lens.webp', categories: ['web-apps'], href: '/work/active-lens' },
-  { id: 'viber-3', title: 'Viber For Business', logo: '/assets/v5/logo-viber.svg', image: '/assets/v5/work-viber.webp', categories: ['websites'] },
-  { id: 'active-lens-3', title: 'Active Lens AI', logo: '/assets/v5/logo-active-lens.svg', image: '/assets/v5/work-active-lens.webp', categories: ['web-apps'], href: '/work/active-lens' },
+  { id: 'active-lens', title: 'Active Lens AI', logo: '/assets/v5/logo-active-lens.svg', image: '/assets/v5/work-active-lens.webp', categories: ['web-apps'], href: '/work/active-lens' },
+  { id: 'retireus', title: 'RetireUS', logo: '/assets/v5/case-logo-retireus.svg', image: '/assets/v5/work-retireus.webp', categories: ['web-apps'], href: '/work/retireus' },
+  { id: 'genfeed', title: 'genFEED', logo: '/assets/v5/case-logo-genfeed.png', image: '/assets/v5/work-genfeed.webp', categories: ['web-apps', 'mobile-apps'], href: '/work/genfeed' },
+  { id: 'fairo', title: 'Fairo', logo: '/assets/v5/case-logo-raiffeisen.svg', image: '/assets/v5/work-fairo.webp', categories: ['mobile-apps'], href: '/work/fairo' },
+  { id: 'cryptobiz', title: 'CryptoBiz', logo: '/assets/v5/logo-cryptobiz.png', image: '/assets/v5/work-cryptobiz.webp', categories: ['web-apps', 'mobile-apps'], href: '/work/cryptobiz' },
 ];
 
 export const home = {
