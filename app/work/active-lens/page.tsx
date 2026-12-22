@@ -13,11 +13,11 @@ const img = (name: string) => `/assets/active-lens-${name}.png`;
 
 const cases: CaseLink[] = [
   { id: 'active-lens', label: 'Active Lens AI', logo: '/assets/v5/case-logo-active-lens.svg', href: '/work/active-lens' },
-  { id: 'viber', label: 'Coming soon', logo: '/assets/v5/case-logo-viber.svg' },
   { id: 'fairo', label: 'Fairo', logo: '/assets/v5/case-logo-raiffeisen.svg', href: '/work/fairo' },
   { id: 'genfeed', label: 'genFEED', logo: '/assets/v5/case-logo-genfeed.png', href: '/work/genfeed' },
   { id: 'retireus', label: 'RetireUS', logo: '/assets/v5/case-logo-retireus.svg', href: '/work/retireus' },
   { id: 'cryptobiz', label: 'CryptoBiz', logo: '/assets/v5/logo-cryptobiz.svg', href: '/work/cryptobiz' },
+  { id: 'viber', label: 'Coming soon', logo: '/assets/v5/case-logo-viber.svg' },
 ];
 
 const sections = [
