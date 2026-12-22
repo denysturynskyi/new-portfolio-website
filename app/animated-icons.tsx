@@ -2,6 +2,7 @@
 // sun-moon: https://gentleface.com/icons/sun · reply-cast: https://gentleface.com/icons/reply
 // arrow-up-right-climb: https://gentleface.com/icons/arrow-up-right · mail-receive: https://gentleface.com/icons/mail
 // chevrons-down-up-clap: https://gentleface.com/icons/chevrons-down-up
+// chevrons-up-down-push: https://gentleface.com/icons/chevrons-up-down · arrow-down-bungee: https://gentleface.com/icons/arrow-down
 import { forwardRef, useId, type SVGProps } from 'react';
 
 const SPLINE_RAYS = '0 0 1 1;.6 0 .9 .4;0 0 1 1;.15 .75 .25 1;0 0 1 1';
@@ -327,6 +328,111 @@ function reducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
+/** Rest 0 s; push plays 0.25–1.3 s. */
+export const CHEVRONS_UP_DOWN_TIMES = [0.25, 1.3] as const;
+
+export const ChevronsUpDownPushIcon = forwardRef<SVGSVGElement, SVGProps<SVGSVGElement>>(
+  function ChevronsUpDownPushIcon(props, ref) {
+    return (
+      <svg ref={ref} {...svgBase} {...props}>
+        <path d="M4.5 5.5L7.5 2.5L10.5 5.5">
+          <animate
+            attributeName="d"
+            dur="2.4s"
+            repeatCount="indefinite"
+            keyTimes={CLAP_TIMES}
+            values="M4.5 5.5L7.5 2.5L10.5 5.5;M4.5 5.5L7.5 2.5L10.5 5.5;M4.5 6.2L7.5 3.2L10.5 6.2;M4.5 4.5L7.5 1.5L10.5 4.5;M4.5 4.5L7.5 1.5L10.5 4.5;M4.5 5.9L7.5 2.9L10.5 5.9;M4.5 5.5L7.5 2.5L10.5 5.5;M4.5 5.5L7.5 2.5L10.5 5.5"
+            calcMode="spline"
+            keySplines={CLAP_SPLINES}
+          />
+        </path>
+        <path d="M4.5 9.5L7.5 12.5L10.5 9.5">
+          <animate
+            attributeName="d"
+            dur="2.4s"
+            repeatCount="indefinite"
+            keyTimes={CLAP_TIMES}
+            values="M4.5 9.5L7.5 12.5L10.5 9.5;M4.5 9.5L7.5 12.5L10.5 9.5;M4.5 8.8L7.5 11.8L10.5 8.8;M4.5 10.5L7.5 13.5L10.5 10.5;M4.5 10.5L7.5 13.5L10.5 10.5;M4.5 9.1L7.5 12.1L10.5 9.1;M4.5 9.5L7.5 12.5L10.5 9.5;M4.5 9.5L7.5 12.5L10.5 9.5"
+            calcMode="spline"
+            keySplines={CLAP_SPLINES}
+          />
+        </path>
+      </svg>
+    );
+  },
+);
+
+/** Rest 0 s; bungee plays 0.25–1.6 s. */
+export const ARROW_DOWN_TIMES = [0.25, 1.6] as const;
+
+const BUNGEE_TIMES = '0;0.104;0.175;0.308;0.313;0.55;0.625;1';
+const BUNGEE_SPLINES = '0 0 1 1;.37 0 .63 1;.6 0 .9 .4;0 0 1 1;.15 .75 .25 1;.37 0 .63 1;0 0 1 1';
+
+export const ArrowDownBungeeIcon = forwardRef<SVGSVGElement, SVGProps<SVGSVGElement>>(
+  function ArrowDownBungeeIcon(props, ref) {
+    return (
+      <svg ref={ref} {...svgBase} {...props}>
+        <path d="M7.5 2.5L7.5 12.5">
+          <animate
+            attributeName="d"
+            dur="2.4s"
+            repeatCount="indefinite"
+            keyTimes={BUNGEE_TIMES}
+            values="M7.5 2.5L7.5 12.5;M7.5 2.5L7.5 12.5;M7.5 2.5L7.5 11.8;M7.5 17.01L7.5 21.01;M7.5 -14.01L7.5 -5.01;M7.5 2.5L7.5 13.3;M7.5 2.5L7.5 12.5;M7.5 2.5L7.5 12.5"
+            calcMode="spline"
+            keySplines={BUNGEE_SPLINES}
+          />
+        </path>
+        <path d="M11.5 8.5L7.5 12.5L3.5 8.5">
+          <animate
+            attributeName="d"
+            dur="2.4s"
+            repeatCount="indefinite"
+            keyTimes={BUNGEE_TIMES}
+            values="M11.5 8.5L7.5 12.5L3.5 8.5;M11.5 8.5L7.5 12.5L3.5 8.5;M11.5 7.8L7.5 11.8L3.5 7.8;M11.5 17.01L7.5 21.01L3.5 17.01;M11.5 -9.01L7.5 -5.01L3.5 -9.01;M11.5 9.3L7.5 13.3L3.5 9.3;M11.5 8.5L7.5 12.5L3.5 8.5;M11.5 8.5L7.5 12.5L3.5 8.5"
+            calcMode="spline"
+            keySplines={BUNGEE_SPLINES}
+          />
+        </path>
+      </svg>
+    );
+  },
+);
+
+/** Gentleface "forward" animated (forward-relay), MIT. Rest 0 s; plays 0.2–1.9 s. */
+export const FORWARD_TIMES = [0.2, 1.9] as const;
+
+const RELAY_TIMES = '0;0.104;0.25;0.254;0.3;0.321;0.342;0.363;0.383;0.404;0.425;0.446;0.467;0.488;0.508;0.529;0.55;0.571;0.592;0.613;0.624;0.633;0.654;0.675;0.75;1';
+const RELAY_SPLINES = '0 0 1 1;.6 0 .9 .4;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;.37 0 .63 1;0 0 1 1';
+
+export const ForwardRelayIcon = forwardRef<SVGSVGElement, SVGProps<SVGSVGElement>>(
+  function ForwardRelayIcon(props, ref) {
+    return (
+      <svg ref={ref} {...svgBase} {...props}>
+        <path d="M2.5 12.5L2.5 9.5C2.5 7.291 4.291 5.5 6.5 5.5L12.5 5.5L13.3 5.5" strokeDasharray="15.294 99">
+          <animate attributeName="stroke-dasharray" dur="2.4s" repeatCount="indefinite" keyTimes={RELAY_TIMES} values="15.284 99;15.284 99;0 99;0 99;0 99;.143 99;.552 99;1.191 99;2.03 99;3.034 99;4.17 99;5.405 99;6.707 99;8.042 99;9.377 99;10.679 99;11.914 99;13.05 99;14.054 99;14.893 99;15.284 99;15.532 99;15.941 99;16.084 99;15.284 99;15.284 99" calcMode="spline" keySplines={RELAY_SPLINES} />
+          <animate attributeName="stroke-dashoffset" dur="2.4s" repeatCount="indefinite" keyTimes={RELAY_TIMES} values="0;0;-15.284;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0" calcMode="spline" keySplines={RELAY_SPLINES} />
+          <animate attributeName="visibility" calcMode="discrete" dur="2.4s" repeatCount="indefinite" keyTimes="0;0.25;0.3" values="visible;hidden;visible" />
+        </path>
+        <g>
+          <animate attributeName="visibility" calcMode="discrete" dur="2.4s" repeatCount="indefinite" keyTimes="0;0.25;0.313" values="visible;hidden;visible" />
+          <g>
+            <animateTransform attributeName="transform" type="translate" dur="2.4s" repeatCount="indefinite" keyTimes="0;0.3;0.624;0.633;0.654;0.675;0.75;1" values="0 0;0 0;0 0;.248 0;.657 0;.8 0;0 0;0 0" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;.37 0 .63 1;0 0 1 1" />
+            <g transform="translate(12.5 5.5)">
+              <g>
+                <animateMotion path="M-10 7L-10 4C-10 1.791 -8.209 0 -6 0L0 0" dur="2.4s" repeatCount="indefinite" keyTimes="0;0.25;0.254;0.3;0.321;0.342;0.363;0.383;0.404;0.425;0.446;0.467;0.488;0.508;0.529;0.55;0.571;0.592;0.613;0.624;0.633;0.654;0.675;1" keyPoints="1;1;0;0;0.009383;0.036089;0.077951;0.132806;0.198487;0.272829;0.353668;0.438837;0.526171;0.613505;0.698674;0.779513;0.853855;0.919536;0.974391;1;1;1;1;1" calcMode="linear" rotate="auto" />
+                <path d="M-3 -3L0 0L-3 3">
+                  <animate attributeName="d" dur="2.4s" repeatCount="indefinite" keyTimes="0;0.175;0.25;0.3;0.404;0.557;0.675;1" values="M-3 -3L0 0L-3 3;M-3 -3L0 0L-3 3;M-.01 -.01L0 0L-.01 .01;M-.01 -.01L0 0L-.01 .01;M-1.6 -1.6L0 0L-1.6 1.6;M-2.2 -2.2L0 0L-2.2 2.2;M-3 -3L0 0L-3 3;M-3 -3L0 0L-3 3" calcMode="spline" keySplines="0 0 1 1;.6 0 .9 .4;0 0 1 1;0 0 1 1;0 0 1 1;.15 .75 .25 1;0 0 1 1" />
+                </path>
+              </g>
+            </g>
+          </g>
+        </g>
+      </svg>
+    );
+  },
+);
+
 export function restAt(svg: SVGSVGElement | null, time: number) {
   if (!svg) return;
   const timer = timers.get(svg);
@@ -355,3 +461,71 @@ export function playRange(
     window.setTimeout(() => restAt(svg, restTime), (to - from) * 1000),
   );
 }
+
+/** sparkles-spark (Gentleface, MIT) plays on hover: 0.3–1.95 s. Used on "Ask AI". */
+export const SPARKLES_TIMES = [0.3, 1.95] as const;
+
+export const SparklesSparkIcon = forwardRef<SVGSVGElement, SVGProps<SVGSVGElement>>(
+  function SparklesSparkIcon(props, ref) {
+    return (
+      <svg ref={ref} {...svgBase} {...props}>
+        <path d="M5.5 5.5C6 8 7 9 9.5 9.5C7 10 6 11 5.5 13.5C5 11 4 10 1.5 9.5C4 9 5 8 5.5 5.5Z">
+          <animate
+            attributeName="d"
+            dur="2.8s"
+            repeatCount="indefinite"
+            keyTimes="0;0.107;0.2;0.236;0.307;0.536;0.564;0.621;1"
+            values="M5.5 5.5C6 8 7 9 9.5 9.5C7 10 6 11 5.5 13.5C5 11 4 10 1.5 9.5C4 9 5 8 5.5 5.5Z;M5.5 5.5C6 8 7 9 9.5 9.5C7 10 6 11 5.5 13.5C5 11 4 10 1.5 9.5C4 9 5 8 5.5 5.5Z;M4.959 6.957C5.663 8.341 6.493 8.88 8.043 8.959C6.659 9.663 6.12 10.493 6.041 12.043C5.337 10.659 4.507 10.12 2.957 10.041C4.341 9.337 4.88 8.507 4.959 6.957Z;M6.002 4.726C5.793 8.626 6.416 9.395 10.274 10.002C6.374 9.793 5.605 10.416 4.998 14.274C5.207 10.374 4.584 9.605 .726 8.998C4.626 9.207 5.395 8.584 6.002 4.726Z;M5.5 5.5C6 8 7 9 9.5 9.5C7 10 6 11 5.5 13.5C5 11 4 10 1.5 9.5C4 9 5 8 5.5 5.5Z;M5.5 5.5C6 8 7 9 9.5 9.5C7 10 6 11 5.5 13.5C5 11 4 10 1.5 9.5C4 9 5 8 5.5 5.5Z;M5.5 5C5.8 8.4 6.6 9.2 10 9.5C6.6 9.8 5.8 10.6 5.5 14C5.2 10.6 4.4 9.8 1 9.5C4.4 9.2 5.2 8.4 5.5 5Z;M5.5 5.5C6 8 7 9 9.5 9.5C7 10 6 11 5.5 13.5C5 11 4 10 1.5 9.5C4 9 5 8 5.5 5.5Z;M5.5 5.5C6 8 7 9 9.5 9.5C7 10 6 11 5.5 13.5C5 11 4 10 1.5 9.5C4 9 5 8 5.5 5.5Z"
+            calcMode="spline"
+            keySplines="0 0 1 1;.6 0 .25 1;.15 .75 .25 1;.37 0 .63 1;0 0 1 1;.15 .75 .25 1;.37 0 .63 1;0 0 1 1"
+          />
+        </path>
+        <path d="M11.5 1.5C12 3 13 4 14.5 4.5C13 5 12 6 11.5 7.5C11 6 10 5 8.5 4.5C10 4 11 3 11.5 1.5Z">
+          <animate
+            attributeName="d"
+            dur="2.8s"
+            repeatCount="indefinite"
+            keyTimes="0;0.107;0.171;0.236;0.321;0.386;1"
+            values="M11.5 1.5C12 3 13 4 14.5 4.5C13 5 12 6 11.5 7.5C11 6 10 5 8.5 4.5C10 4 11 3 11.5 1.5Z;M11.5 1.5C12 3 13 4 14.5 4.5C13 5 12 6 11.5 7.5C11 6 10 5 8.5 4.5C10 4 11 3 11.5 1.5Z;M11.5 4.35C11.525 4.425 11.575 4.475 11.65 4.5C11.575 4.525 11.525 4.575 11.5 4.65C11.475 4.575 11.425 4.525 11.35 4.5C11.425 4.475 11.475 4.425 11.5 4.35Z;M8 7.35C8.025 7.425 8.075 7.475 8.15 7.5C8.075 7.525 8.025 7.575 8 7.65C7.975 7.575 7.925 7.525 7.85 7.5C7.925 7.475 7.975 7.425 8 7.35Z;M11.5 .75C11.813 3.563 12.438 4.188 15.25 4.5C12.438 4.813 11.813 5.438 11.5 8.25C11.188 5.438 10.563 4.813 7.75 4.5C10.563 4.188 11.188 3.563 11.5 .75Z;M11.5 1.5C12 3 13 4 14.5 4.5C13 5 12 6 11.5 7.5C11 6 10 5 8.5 4.5C10 4 11 3 11.5 1.5Z;M11.5 1.5C12 3 13 4 14.5 4.5C13 5 12 6 11.5 7.5C11 6 10 5 8.5 4.5C10 4 11 3 11.5 1.5Z"
+            calcMode="spline"
+            keySplines="0 0 1 1;.6 0 .9 .4;0 0 1 1;.15 .75 .25 1;.37 0 .63 1;0 0 1 1"
+          />
+          <animate attributeName="visibility" calcMode="discrete" dur="2.8s" repeatCount="indefinite" keyTimes="0;0.171;0.239" values="visible;hidden;visible" />
+        </path>
+      </svg>
+    );
+  },
+);
+
+/* Gentleface "arrow-up" animated (arrow-up-flap), MIT. Composer send button. */
+export const ARROW_UP_TIMES = [0.25, 1.6] as const;
+const ARROW_UP_KEYS = '0;0.104;0.175;0.308;0.313;0.55;0.625;1';
+const ARROW_UP_SPLINES = '0 0 1 1;.37 0 .63 1;.6 0 .9 .4;0 0 1 1;.15 .75 .25 1;.37 0 .63 1;0 0 1 1';
+export const ArrowUpFlapIcon = forwardRef<SVGSVGElement, SVGProps<SVGSVGElement>>(function ArrowUpFlapIcon(props, ref) {
+  return (
+    <svg ref={ref} {...svgBase} {...props}>
+      <path d="M7.5 12.5L7.5 2.5">
+        <animate
+          attributeName="d"
+          dur="2.4s"
+          repeatCount="indefinite"
+          keyTimes={ARROW_UP_KEYS}
+          values="M7.5 12.5L7.5 2.5;M7.5 12.5L7.5 2.5;M7.5 12.5L7.5 3.2;M7.5 -1.01L7.5 -5.01;M7.5 30.01L7.5 21.01;M7.5 12.5L7.5 1.7;M7.5 12.5L7.5 2.5;M7.5 12.5L7.5 2.5"
+          calcMode="spline"
+          keySplines={ARROW_UP_SPLINES}
+        />
+      </path>
+      <path d="M3.5 6.5L7.5 2.5L11.5 6.5">
+        <animate
+          attributeName="d"
+          dur="2.4s"
+          repeatCount="indefinite"
+          keyTimes={ARROW_UP_KEYS}
+          values="M3.5 6.5L7.5 2.5L11.5 6.5;M3.5 6.5L7.5 2.5L11.5 6.5;M3.5 7.2L7.5 3.2L11.5 7.2;M3.5 -1.01L7.5 -5.01L11.5 -1.01;M3.5 25.01L7.5 21.01L11.5 25.01;M3.5 5.7L7.5 1.7L11.5 5.7;M3.5 6.5L7.5 2.5L11.5 6.5;M3.5 6.5L7.5 2.5L11.5 6.5"
+          calcMode="spline"
+          keySplines={ARROW_UP_SPLINES}
+        />
+      </path>
+    </svg>
+  );
+});

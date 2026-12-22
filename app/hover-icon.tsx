@@ -1,20 +1,38 @@
 'use client';
 import { useEffect, useRef } from 'react';
 import {
+  ARROW_DOWN_TIMES,
+  ARROW_UP_TIMES,
+  ArrowUpFlapIcon,
   ARROW_UP_RIGHT_TIMES,
+  BACK_ARROW_TIMES,
+  ArrowDownBungeeIcon,
   ArrowUpRightClimbIcon,
   CHEVRONS_DOWN_UP_TIMES,
+  CHEVRONS_UP_DOWN_TIMES,
   ChevronsDownUpClapIcon,
+  ChevronsUpDownPushIcon,
+  FORWARD_TIMES,
+  ForwardRelayIcon,
   MAIL_TIMES,
   MailReceiveIcon,
   playRange,
+  ReplyCastIcon,
   restAt,
+  SPARKLES_TIMES,
+  SparklesSparkIcon,
 } from './animated-icons';
 
 const ICONS = {
   'arrow-up-right': [ArrowUpRightClimbIcon, ARROW_UP_RIGHT_TIMES],
   mail: [MailReceiveIcon, MAIL_TIMES],
   'chevrons-down-up': [ChevronsDownUpClapIcon, CHEVRONS_DOWN_UP_TIMES],
+  'chevrons-up-down': [ChevronsUpDownPushIcon, CHEVRONS_UP_DOWN_TIMES],
+  'arrow-down': [ArrowDownBungeeIcon, ARROW_DOWN_TIMES],
+  forward: [ForwardRelayIcon, FORWARD_TIMES],
+  reply: [ReplyCastIcon, BACK_ARROW_TIMES],
+  sparkles: [SparklesSparkIcon, SPARKLES_TIMES],
+  'arrow-up': [ArrowUpFlapIcon, ARROW_UP_TIMES],
 } as const;
 
 /** An animated icon that plays once when its closest `trigger` ancestor is hovered or focused. */

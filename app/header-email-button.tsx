@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type SyntheticEvent } from 'react';
 import { HoverIcon } from './hover-icon';
 
 /* Web3Forms public access key (safe to ship in client code); messages go to Denys's inbox. */
-const WEB3FORMS_KEY = '7d5bf069-9181-432f-86f8-18f3119aecea';
+export const WEB3FORMS_KEY = '7d5bf069-9181-432f-86f8-18f3119aecea';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 const SEND_LABEL: Record<Status, string> = {

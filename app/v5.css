@@ -1,0 +1,2472 @@
+/* Homepage V5 (Figma: Portfolio - 2026, "Homepage V5" 929:610, components 932:8458). Light only.
+   Fonts use display: block (and are preloaded in V5Shell): the page title sits on the curtain
+   from the first frame, and a frame in a fallback font reads as a flash. */
+@font-face {
+  font-family: 'Libre Baskerville';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('/assets/libre-baskerville-400-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Libre Baskerville';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('/assets/libre-baskerville-400-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Geist files are variable (100–900); allow Light (300) for the V5 body text. */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 300 500;
+  font-display: block;
+  src: url('/assets/geist-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 300 500;
+  font-display: block;
+  src: url('/assets/geist-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root:has(.v5) {
+  color-scheme: light;
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:has(.v5) {
+    scroll-behavior: auto;
+  }
+}
+body:has(.v5) {
+  background: #fff;
+}
+
+.v5 {
+  --white: #fff;
+  --grey-bg: #f7f7f7;
+  --grey-100: #f2f2f2;
+  --grey-200: #f0f0f0;
+  --grey-300: #e6e6e6;
+  --grey-400: #a6a6a6;
+  --grey-500: #808080;
+  --grey-600: #666666;
+  --grey-700: #1f1f1f;
+  /* Motion (Emil Kowalski's curves): strong ease-out for entering/UI, ease-in-out for on-screen moves. */
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  min-height: 100vh;
+  background: var(--white);
+  color: var(--grey-700);
+  font-family: 'Geist', system-ui, sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 15px;
+  line-height: 24px;
+}
+:where(.v5) a,
+:where(.v5) button {
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+}
+:where(.v5) button {
+  border: 0;
+  background: none;
+  padding: 0;
+}
+.v5 :is(a, button, [role='button']):focus-visible {
+  outline: 2px solid var(--grey-700);
+  outline-offset: 2px;
+}
+.v5 dl,
+.v5 dd {
+  margin: 0;
+}
+
+/* Undo the old homepage's element styles in globals.css. */
+.v5 main {
+  display: block;
+}
+.v5 .v5-footer {
+  border-top: 0;
+}
+
+/* Icons: SMIL icons stay hidden until paused at rest (see animated-icons.tsx). */
+.v5-icon,
+.v5-arrow-icon {
+  display: block;
+  flex: none;
+}
+.v5-icon:not([data-ready]),
+.v5-arrow-icon:not([data-ready]),
+.v5-xs-icon:not([data-ready]) {
+  visibility: hidden;
+}
+
+/* Top edge: progressive blur copied from ponder.dk. 100 px tall (Denys, 2026-12-21), eight stacked backdrop blurs
+   (0.5 → 25 px), each masked to its own band, strongest at the top. No white. */
+.v5-edge {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 100px;
+  z-index: 30;
+  pointer-events: none;
+}
+.v5-edge > span {
+  position: absolute;
+  inset: 0;
+}
+.v5-edge-blur-1 {
+  z-index: 1;
+  -webkit-backdrop-filter: blur(0.5px);
+  backdrop-filter: blur(0.5px);
+  -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 12.5%, #000 25%, transparent 37.5%);
+  mask-image: linear-gradient(to top, transparent 0%, #000 12.5%, #000 25%, transparent 37.5%);
+}
+.v5-edge-blur-2 {
+  z-index: 2;
+  -webkit-backdrop-filter: blur(0.390625px);
+  backdrop-filter: blur(0.390625px);
+  -webkit-mask-image: linear-gradient(to top, transparent 12.5%, #000 25%, #000 37.5%, transparent 50%);
+  mask-image: linear-gradient(to top, transparent 12.5%, #000 25%, #000 37.5%, transparent 50%);
+}
+.v5-edge-blur-3 {
+  z-index: 3;
+  -webkit-backdrop-filter: blur(0.78125px);
+  backdrop-filter: blur(0.78125px);
+  -webkit-mask-image: linear-gradient(to top, transparent 25%, #000 37.5%, #000 50%, transparent 62.5%);
+  mask-image: linear-gradient(to top, transparent 25%, #000 37.5%, #000 50%, transparent 62.5%);
+}
+.v5-edge-blur-4 {
+  z-index: 4;
+  -webkit-backdrop-filter: blur(1.5625px);
+  backdrop-filter: blur(1.5625px);
+  -webkit-mask-image: linear-gradient(to top, transparent 37.5%, #000 50%, #000 62.5%, transparent 75%);
+  mask-image: linear-gradient(to top, transparent 37.5%, #000 50%, #000 62.5%, transparent 75%);
+}
+.v5-edge-blur-5 {
+  z-index: 5;
+  -webkit-backdrop-filter: blur(3.125px);
+  backdrop-filter: blur(3.125px);
+  -webkit-mask-image: linear-gradient(to top, transparent 50%, #000 62.5%, #000 75%, transparent 87.5%);
+  mask-image: linear-gradient(to top, transparent 50%, #000 62.5%, #000 75%, transparent 87.5%);
+}
+.v5-edge-blur-6 {
+  z-index: 6;
+  -webkit-backdrop-filter: blur(6.25px);
+  backdrop-filter: blur(6.25px);
+  -webkit-mask-image: linear-gradient(to top, transparent 62.5%, #000 75%, #000 87.5%, transparent 100%);
+  mask-image: linear-gradient(to top, transparent 62.5%, #000 75%, #000 87.5%, transparent 100%);
+}
+.v5-edge-blur-7 {
+  z-index: 7;
+  -webkit-backdrop-filter: blur(12.5px);
+  backdrop-filter: blur(12.5px);
+  -webkit-mask-image: linear-gradient(to top, transparent 75%, #000 87.5%, #000 100%);
+  mask-image: linear-gradient(to top, transparent 75%, #000 87.5%, #000 100%);
+}
+.v5-edge-blur-8 {
+  z-index: 8;
+  -webkit-backdrop-filter: blur(25px);
+  backdrop-filter: blur(25px);
+  -webkit-mask-image: linear-gradient(to top, transparent 87.5%, #000 100%);
+  mask-image: linear-gradient(to top, transparent 87.5%, #000 100%);
+}
+
+/* Header */
+.v5-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  height: 60px;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.v5-logo {
+  width: 200px;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--grey-700);
+  transition: color 240ms ease;
+}
+/* Over something dark (LogoTone in v5-home.tsx). */
+.v5-logo[data-tone='dark'] {
+  color: var(--white);
+}
+.v5-nav {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 2px;
+  border-radius: 8px;
+  background: var(--grey-bg);
+}
+.v5-nav-item {
+  height: 32px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--grey-500);
+  transition: color 0.2s;
+}
+.v5-nav-item[aria-current] {
+  color: var(--grey-700);
+}
+a.v5-nav-item:hover {
+  color: var(--grey-700);
+}
+/* Header nav: the section stretches under the cursor, like the Contact plate. The hovered item
+   widens, its neighbours a little; the text keeps its size. */
+.v5-nav {
+  transition: box-shadow 260ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .v5-nav:hover {
+    box-shadow: 0 0 0 2px var(--grey-bg);
+  }
+  .v5-nav-item:hover {
+    padding-inline: 16px;
+  }
+  .v5-nav-item:hover + .v5-nav-item,
+  .v5-nav-item:has(+ .v5-nav-item:hover) {
+    padding-inline: 12px;
+  }
+}
+.v5-nav-item[aria-disabled='true'] {
+  cursor: default;
+}
+.v5-header-end {
+  position: relative;
+  width: 200px;
+  height: 36px;
+}
+
+/* Contact: the button grows into the panel. */
+.v5-contact {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 115px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--grey-bg);
+  overflow: hidden;
+  transition: width 0.45s var(--ease), height 0.45s var(--ease);
+}
+.v5-contact[data-open='true'] {
+  width: 320px;
+  height: 246px;
+}
+.v5-contact-toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 36px;
+  width: 115px;
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--grey-600); /* Button Contact, Default (Figma 932:8321) */
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.v5-contact:hover .v5-contact-toggle,
+.v5-contact-toggle:focus-visible {
+  color: var(--grey-700); /* Hover (932:8323) */
+}
+.v5-contact[data-open='true'] .v5-contact-toggle {
+  opacity: 0;
+  pointer-events: none;
+}
+.v5-contact-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 320px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.v5-contact[data-open='true'] .v5-contact-panel {
+  opacity: 1;
+  transition: opacity 0.3s 0.15s;
+}
+.v5-contact-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.v5-contact-title {
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: -0.02em;
+  color: var(--grey-700);
+}
+.v5-close {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 40px;
+  color: var(--grey-500);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.v5-close:hover {
+  color: var(--grey-700);
+}
+.v5-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--grey-500);
+}
+.v5-contact-list > div {
+  display: flex;
+  justify-content: space-between;
+  white-space: nowrap;
+}
+.v5-contact-sm {
+  display: flex;
+  gap: 12px;
+}
+.v5-text-link {
+  color: var(--grey-500);
+  transition: color 0.2s;
+}
+.v5-text-link:hover {
+  color: var(--grey-700);
+}
+
+/* Titles */
+.v5-ttl {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: center;
+}
+.v5-h {
+  margin: 0;
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--grey-700);
+}
+.v5-sub {
+  margin: 0;
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--grey-500);
+}
+
+/* Hero */
+.v5-hero {
+  width: min(690px, calc(100% - 40px));
+  margin: 0 auto;
+  padding-top: 248px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.v5-arrow-button {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 60px;
+  background: var(--grey-100);
+  color: var(--grey-500);
+  transition: color 0.2s;
+}
+.v5-arrow-button:hover {
+  color: var(--grey-700);
+}
+.v5-arrow-icon {
+  width: 12px;
+  height: 12px;
+}
+
+/* Showreel: 1400 × 700 frame, 4:3 video moves up while the frame passes the viewport. */
+.v5-showreel-wrap {
+  padding: 200px 20px 0;
+}
+.v5-showreel {
+  position: relative;
+  aspect-ratio: 1400 / 700;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #000;
+  cursor: pointer;
+  isolation: isolate;
+}
+/* Touch screens have no hover: keep the showreel button in the middle. */
+@media (hover: none) {
+  .v5-showreel .v5-card-cta {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .v5-showreel .v5-card-cta > span {
+    opacity: 1;
+    scale: 1;
+    filter: none;
+  }
+}
+.v5-showreel-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  will-change: transform;
+}
+
+.v5-player {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 72px 20px 20px;
+  background: rgba(10, 10, 10, 0.82);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  animation: v5-fade 0.3s ease-out;
+}
+.v5-player-video {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100dvh - 92px);
+  border-radius: 8px;
+}
+.v5-player-close {
+  position: absolute;
+  top: 12px;
+  right: 20px;
+  cursor: pointer;
+}
+@keyframes v5-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Work */
+.v5-work {
+  padding: 240px 20px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.v5-work-top {
+  width: min(690px, 100%);
+}
+.v5-tabs {
+  margin-top: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+.v5-tab {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: var(--grey-bg);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--grey-500);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.v5-tab:not([aria-selected='true']):hover {
+  color: var(--grey-700);
+}
+.v5-tab[aria-selected='true'] {
+  background: var(--grey-700);
+  color: var(--white);
+  cursor: default;
+}
+.v5-grid {
+  width: 100%;
+  margin-top: 200px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 20px;
+  row-gap: 58px;
+  animation: v5-fade 0.4s ease-out;
+}
+.v5-card > a {
+  display: block;
+}
+.v5-card-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 26px;
+  margin-bottom: 16px;
+}
+.v5-card-name img {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+/* Logo: grey by default, colour on hover (Denys, 2026-12-22). */
+.v5-card-logo {
+  position: relative;
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+.v5-card-logo img {
+  position: absolute;
+  inset: 0;
+  transition: opacity 200ms ease;
+}
+.v5-card-logo img + img {
+  opacity: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .v5-card a:hover .v5-card-logo img:first-child {
+    opacity: 0;
+  }
+  .v5-card a:hover .v5-card-logo img + img {
+    opacity: 1;
+  }
+}
+.v5-card-name h3 {
+  margin: 0;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--grey-700);
+}
+.v5-card-image {
+  aspect-ratio: 690 / 500;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--grey-bg);
+}
+/* Glass button that follows the pointer over a case card (same build as the showreel one). */
+.v5-card-image {
+  position: relative;
+}
+.v5-card-cta {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  pointer-events: none;
+  will-change: transform;
+}
+.v5-card-cta > span {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 20px;
+  border-radius: 8px;
+  background: rgb(31 31 31 / 0.22);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 0 0 0.7px rgb(255 255 255 / 0.18);
+  color: #fff;
+  font-size: 14px;
+  line-height: 20px;
+  white-space: nowrap;
+  opacity: 0;
+  scale: 0.9;
+  filter: blur(2px);
+  transition:
+    opacity 160ms ease,
+    scale 160ms ease,
+    filter 160ms ease;
+}
+[data-cta] > .v5-card-cta > span {
+  opacity: 1;
+  scale: 1;
+  filter: none;
+  transition:
+    opacity 220ms var(--ease-out),
+    scale 260ms var(--ease-out),
+    filter 220ms var(--ease-out);
+}
+.v5-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.v5-empty {
+  grid-column: 1 / -1;
+  margin: 0;
+  text-align: center;
+  color: var(--grey-500);
+}
+
+/* About */
+.v5-about {
+  width: min(580px, calc(100% - 40px));
+  margin: 0 auto;
+  padding-top: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  text-align: center;
+}
+.v5-about-text {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--grey-500);
+}
+.v5-about-text p {
+  margin: 0;
+}
+
+/* Footer */
+.v5-footer {
+  width: min(690px, calc(100% - 40px));
+  margin: 240px auto 0;
+  padding: 0 0 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  align-items: center;
+}
+.v5-social {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+.v5-button-grey {
+  height: 36px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  border-radius: 8px;
+  background: var(--grey-bg);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--grey-500);
+  transition: color 0.2s;
+}
+.v5-button-grey:hover {
+  color: var(--grey-700);
+}
+.v5-footer-name {
+  margin: 0;
+  color: var(--grey-500);
+}
+
+@media (max-width: 760px) {
+  .v5-logo,
+  .v5-header-end {
+    width: auto;
+  }
+  .v5-logo {
+    display: none;
+  }
+  .v5-header-end {
+    width: 115px;
+  }
+  .v5-contact[data-open='true'] {
+    width: min(320px, calc(100vw - 40px));
+  }
+  .v5-hero {
+    padding-top: 140px;
+  }
+  .v5-showreel-wrap {
+    padding-top: 80px;
+  }
+  .v5-work,
+  .v5-about {
+    padding-top: 120px;
+  }
+  .v5-grid {
+    margin-top: 60px;
+    grid-template-columns: 1fr;
+    row-gap: 40px;
+  }
+  .v5-footer {
+    margin-top: 120px;
+  }
+}
+
+/* Figma corner smoothing 60% (iOS). Browsers with corner-shape get a squircle; the radius is
+   scaled up because a squircle corner reads tighter than a circular one. Others keep plain radii. */
+@supports (corner-shape: squircle) {
+  .v5-nav,
+  .v5-contact,
+  .v5-showreel,
+  .v5-play,
+  .v5-tab,
+  .v5-card-image,
+  .v5-button-grey,
+  .v5-player-video,
+  .v5-player-close {
+    corner-shape: squircle;
+    border-radius: 13px;
+  }
+  .v5-nav-item {
+    corner-shape: squircle;
+    border-radius: 10px;
+  }
+}
+
+/* Static film grain over the whole page. */
+.v5-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 210; /* above the preloader curtain too */
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.2 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
+}
+
+/* Pencil trail behind the cursor. */
+.v5-trail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 55;
+  pointer-events: none;
+}
+
+/* Small text button with a 20px round icon (Figma "Button white small" + "Button arrow xs"). */
+.v5-small-button {
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--grey-700);
+}
+.v5-arrow-xs {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 60px;
+  background: var(--grey-200);
+  color: var(--grey-500);
+  transition: color 0.2s;
+}
+.v5-small-button:hover .v5-arrow-xs,
+.v5-fun-tile:hover .v5-arrow-xs,
+a:hover > .v5-arrow-xs {
+  color: var(--grey-700);
+}
+.v5-xs-icon {
+  width: 12px;
+  height: 12px;
+}
+
+/* About page */
+.v5-logos {
+  width: min(590px, calc(100% - 40px));
+  margin: 200px auto 0;
+  padding: 4px 0;
+  overflow: hidden;
+  /* Soft edges, 60px each side (Figma 945:19073 / 945:19075). */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 60px, #000 calc(100% - 60px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 60px, #000 calc(100% - 60px), transparent);
+}
+/* Two copies of the set side by side; the track moves by one copy, then loops. */
+.v5-logos-track {
+  display: flex;
+  width: max-content;
+  animation: v5-marquee 28s linear infinite;
+}
+.v5-logos:hover .v5-logos-track {
+  animation-play-state: paused;
+}
+.v5-logos-set {
+  margin: 0;
+  padding: 0 40px 0 0;
+  list-style: none;
+  display: flex;
+  gap: 40px;
+}
+@keyframes v5-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v5-logos-track {
+    animation: none;
+  }
+}
+/* Each logo is a window onto one sprite (about-logos.svg), painted with the text colour. */
+.v5-logo-mark {
+  height: 16px;
+  background: var(--grey-400); /* #A6A6A6, Figma logowall 945:19071 */
+  -webkit-mask: url('/assets/v5/about-logos.svg') no-repeat;
+  mask: url('/assets/v5/about-logos.svg') no-repeat;
+  -webkit-mask-size: 534px 16px;
+  mask-size: 534px 16px;
+  transition: background-color 0.2s;
+}
+.v5-logo-mark:hover {
+  background: var(--grey-700);
+}
+.v5-experience {
+  width: calc(100% - 40px);
+  margin: 80px auto 0;
+}
+.v5-exp-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.v5-exp {
+  position: relative;
+  min-height: 192px;
+  padding: 20px 20px 60px;
+  border-radius: 8px;
+  background: var(--grey-bg);
+  display: grid;
+  /* The body column starts at the card's horizontal centre (Denys, 2026-12-21).
+     Equal halves of the content box with no gap; the side paddings match, so the split is the centre. */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.v5-exp-head {
+  padding-right: 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+.v5-exp-logo {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 4px;
+}
+.v5-exp-name {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.v5-exp-title {
+  margin: 0;
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 500;
+  color: var(--grey-700);
+}
+.v5-exp-years {
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--grey-500);
+}
+.v5-exp-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--grey-600);
+}
+.v5-exp-summary {
+  margin: 0;
+}
+/* "More": the extra points unfold (height via the grid row, 0fr → 1fr) and fade in a beat later.
+   Closing is a little quicker and the text fades first. */
+.v5-exp-more {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-bottom: -8px; /* no extra gap while folded */
+  transition: grid-template-rows 440ms var(--ease-in-out);
+}
+.v5-exp[data-open] .v5-exp-more {
+  grid-template-rows: 1fr;
+  transition-duration: 520ms;
+}
+.v5-exp-more-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+.v5-exp-details {
+  margin: 12px 0 20px;
+  padding: 20px 0 0 22.5px;
+  border-top: 1px solid var(--grey-300);
+  list-style: disc;
+  opacity: 0;
+  transform: translateY(-6px);
+  filter: blur(2px);
+  transition:
+    opacity 200ms ease,
+    transform 300ms var(--ease-out),
+    filter 200ms ease;
+}
+.v5-exp[data-open] .v5-exp-details {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition:
+    opacity 360ms ease 160ms,
+    transform 520ms var(--ease-out) 120ms,
+    filter 360ms ease 160ms;
+}
+
+/* Tech stack cards (Figma 945:18779). */
+.v5-stack-list {
+  width: min(590px, 100%);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+.v5-stack-card {
+  padding: 24px;
+  border-radius: 8px;
+  background: var(--grey-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.v5-stack-label {
+  margin: 0;
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 22px;
+  letter-spacing: -0.02em;
+  color: var(--grey-500);
+}
+.v5-stack-tools {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+.v5-stack-tools li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--grey-700);
+}
+.v5-stack-tools img {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+/* Fun page: three columns of tiles. */
+.v5-fun {
+  width: calc(100% - 40px);
+  margin: 200px auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 20px;
+  align-items: start;
+}
+.v5-fun-col {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  will-change: transform;
+}
+.v5-fun-tile .v5-small-button {
+  font-size: 15px;
+  line-height: 24px;
+}
+.v5-fun-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.v5-fun-img {
+  display: block;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--grey-bg);
+}
+.v5-fun-img-tall {
+  aspect-ratio: 453 / 480;
+}
+.v5-fun-img-short {
+  aspect-ratio: 453 / 340;
+}
+.v5-fun-img-medium {
+  aspect-ratio: 453 / 400;
+}
+.v5-fun-img-xtall {
+  aspect-ratio: 453 / 560;
+}
+.v5-fun-img img {
+  /* Taller than the frame by 60px so the scroll parallax (--v5-py, +-30px) never shows an edge. */
+  width: 100%;
+  height: calc(100% + 60px);
+  margin-top: -30px;
+  object-fit: cover;
+  display: block;
+  transform: translate3d(0, var(--v5-py, 0px), 0) scale(var(--v5-fun-s, 1));
+  transition: --v5-fun-s 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@property --v5-fun-s {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 1;
+}
+.v5-fun-tile:hover .v5-fun-img img {
+  --v5-fun-s: 1.02;
+}
+
+@supports (corner-shape: squircle) {
+  .v5-exp,
+  .v5-fun-img {
+    corner-shape: squircle;
+    border-radius: 13px;
+  }
+}
+
+@media (max-width: 760px) {
+  .v5-logos {
+    margin-top: 80px;
+  }
+  .v5-experience {
+    margin-top: 40px;
+  }
+  .v5-exp {
+    grid-template-columns: 1fr;
+    row-gap: 16px;
+  }
+  .v5-exp-head {
+    padding-right: 0;
+  }
+  .v5-exp {
+    padding-bottom: 20px;
+    min-height: 0;
+  }
+  .v5-fun {
+    margin-top: 60px;
+    grid-template-columns: 1fr;
+    row-gap: 32px;
+  }
+}
+
+/* Case page (Figma "Case Active Lens AI" 936:689) */
+.v5-case-hero {
+  width: calc(100% - 40px);
+  margin: 160px auto 0;
+  padding: 20px;
+  border-radius: 8px;
+  background: var(--grey-bg);
+}
+.v5-case-bar {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  height: 48px;
+}
+.v5-case-bar .v5-small-button {
+  height: 24px;
+  font-size: 15px;
+  line-height: 24px;
+}
+.v5-case-nav {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  height: 48px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 8px;
+  background: #fff;
+}
+.v5-case-nav-sep {
+  width: 2px;
+  height: 16px;
+  margin: 0 4px;
+  border-radius: 6px;
+  background: var(--grey-200);
+}
+/* Logo bar, Figma "Header nav / New" (945:18700): no plates, the case you are on in colour,
+   the others greyscale. Hover works like a dock (after dmcg.co): the logo grows and takes a
+   little more room, its neighbours grow slightly, and it gets its colour back. */
+.v5-case-nav-item {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  transition: width 260ms var(--ease-out);
+}
+.v5-case-nav-item img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  border-radius: 3px;
+  filter: grayscale(1);
+  transition:
+    transform 260ms var(--ease-out),
+    filter 200ms ease;
+}
+.v5-case-nav-item[aria-current] img {
+  filter: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .v5-case-nav-item:hover {
+    width: 48px;
+  }
+  .v5-case-nav-item:hover img {
+    transform: scale(1.34);
+    filter: none;
+  }
+  .v5-case-nav-item:hover + .v5-case-nav-item,
+  .v5-case-nav-item:has(+ .v5-case-nav-item:hover) {
+    width: 42px;
+  }
+  .v5-case-nav-item:hover + .v5-case-nav-item img,
+  .v5-case-nav-item:has(+ .v5-case-nav-item:hover) img {
+    transform: scale(1.06);
+  }
+}
+/* Shared glass label under the logo bar (after dmcg.co). The wrapper slides between logos; the
+   pill grows from a dot and resizes to the name. */
+.v5-case-nav-label {
+  position: absolute;
+  top: 56px;
+  left: 0;
+  pointer-events: none;
+  transition: transform 380ms var(--ease-out);
+}
+.v5-case-nav-label-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  translate: -50% 0;
+  height: 28px;
+  width: 24px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.55);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 0 0 0.7px rgb(0 0 0 / 0.06);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--grey-700);
+  white-space: nowrap;
+  opacity: 0;
+  scale: 0.6;
+  transform-origin: 50% 50%;
+  transition:
+    width 380ms var(--ease-out),
+    opacity 160ms ease,
+    scale 160ms ease;
+}
+.v5-case-nav-label[data-on] .v5-case-nav-label-pill {
+  opacity: 1;
+  scale: 1;
+  transition:
+    width 380ms var(--ease-out),
+    opacity 200ms var(--ease-out),
+    scale 300ms var(--ease-out);
+}
+.v5-case-nav-label-measure {
+  position: absolute;
+  visibility: hidden;
+  font-size: 12px;
+  white-space: nowrap;
+}
+@media (hover: none) {
+  .v5-case-nav-label {
+    display: none;
+  }
+}
+.v5-case-head {
+  width: min(690px, 100%);
+  margin: 100px auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.v5-case-hero-image {
+  margin-top: 100px;
+  aspect-ratio: 1360 / 700;
+  overflow: hidden;
+  border-radius: 4px;
+}
+.v5-case-hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.v5-case {
+  width: min(926px, calc(100% - 40px));
+  margin: 100px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 100px;
+}
+.v5-case-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+.v5-case-section-intro {
+  gap: 80px;
+}
+.v5-case-text,
+.v5-case-cards,
+.v5-case-intro {
+  width: min(580px, 100%);
+}
+.v5-case-text {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.v5-case-h2 {
+  margin: 0;
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: -0.02em;
+  color: var(--grey-700);
+}
+.v5-case-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--grey-500);
+}
+.v5-case-body p,
+.v5-case-cards p {
+  margin: 0;
+}
+.v5-case-body .v5-case-lead {
+  color: var(--grey-700);
+}
+.v5-case-list {
+  margin: 0;
+  padding-left: 22.5px;
+  list-style: disc;
+}
+.v5-case-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  align-items: start;
+}
+.v5-case-cards[data-columns='3'] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.v5-case-card {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-radius: 8px;
+  background: var(--grey-bg);
+  color: var(--grey-500);
+}
+.v5-case-card .v5-case-card-title {
+  color: var(--grey-700);
+}
+.v5-case-image {
+  width: 100%;
+  aspect-ratio: 600 / 340;
+  overflow: hidden;
+  border-radius: 8px;
+}
+.v5-case-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.v5-case-images {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.v5-case-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.v5-case-h1 {
+  margin: 0 0 8px;
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+  color: var(--grey-700);
+}
+.v5-case-intro p {
+  margin: 0;
+  color: var(--grey-500);
+}
+.v5-case-meta {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.v5-case-meta-row {
+  padding-top: 16px;
+  border-top: 1px solid var(--grey-300);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.v5-case-meta dt {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--grey-500);
+}
+.v5-case-meta dd {
+  margin: 4px 0 0;
+  color: var(--grey-700);
+}
+.v5-case-meta a {
+  text-decoration: underline;
+  text-decoration-skip-ink: none;
+}
+.v5-case-decision {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+.v5-case-decisions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+@supports (corner-shape: squircle) {
+  .v5-case-hero,
+  .v5-case-nav,
+  .v5-case-nav-item,
+  .v5-case-card,
+  .v5-case-image {
+    corner-shape: squircle;
+    border-radius: 13px;
+  }
+}
+
+@media (max-width: 760px) {
+  .v5-case-hero {
+    margin-top: 80px;
+    padding: 12px;
+  }
+  .v5-case-bar {
+    height: auto;
+    flex-wrap: wrap;
+    row-gap: 12px;
+  }
+  .v5-case-nav {
+    position: static;
+    transform: none;
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 4px;
+  }
+  .v5-case-nav-sep {
+    display: none;
+  }
+  .v5-case-head,
+  .v5-case-hero-image {
+    margin-top: 48px;
+  }
+  .v5-case {
+    margin-top: 60px;
+    gap: 72px;
+  }
+  .v5-case-cards[data-columns='3'] {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Case sidebar: section list on the left, sticky while the case scrolls. */
+.v5-case-wrap {
+  position: relative;
+}
+.v5-case-side {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 20px;
+  width: 140px;
+}
+.v5-case-side ol {
+  position: sticky;
+  top: 100px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.v5-case-side a {
+  display: block;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--grey-400);
+  transition: color 0.2s;
+}
+.v5-case-side a:hover,
+.v5-case-side a[aria-current] {
+  color: var(--grey-700);
+}
+.v5-case-section {
+  scroll-margin-top: 100px;
+}
+@media (max-width: 1279px) {
+  .v5-case-side {
+    display: none;
+  }
+}
+
+/* ---------- Motion ----------
+   Quiet and quick: things rise 12px and fade in once as they enter the viewport,
+   buttons give under the finger, pages cross-fade. Transform and opacity only. */
+@keyframes v5-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* First screen: title, subtitle and arrow come in one after another. */
+.v5-hero > .v5-arrow-button,
+.v5-case-head > .v5-arrow-button,
+.v5-hero .v5-ttl > *,
+.v5-case-head .v5-ttl > * {
+  animation: v5-rise 700ms var(--ease-out) both;
+}
+.v5-hero .v5-ttl > :nth-child(2),
+.v5-case-head .v5-ttl > :nth-child(2) {
+  animation-delay: 70ms;
+}
+.v5-hero > .v5-arrow-button,
+.v5-case-head > .v5-arrow-button {
+  animation-delay: 140ms;
+}
+.v5-case-hero-image {
+  animation: v5-rise 800ms 120ms var(--ease-out) both;
+}
+
+/* Scroll reveal. Hidden only once the script is ready, so nothing is lost without JS. */
+.v5-reveal-ready [data-reveal]:not([data-settled]) {
+  transition:
+    opacity 1000ms var(--ease-out),
+    transform 1100ms var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.v5-reveal-ready [data-reveal]:not([data-revealed]) {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+/* Press feedback on everything clickable. */
+.v5-button-grey,
+.v5-tab,
+.v5-nav-item,
+.v5-small-button,
+.v5-arrow-button,
+.v5-contact-toggle,
+.v5-player-close {
+  transition-property: transform, color, background-color, opacity, box-shadow;
+  transition-duration: 160ms, 200ms, 200ms, 200ms, 260ms;
+  transition-timing-function: var(--ease-out);
+}
+
+/* Hover: the plate grows a little around the text (a spread shadow in the plate's own colour),
+   the text keeps its size. Same feel as the case logo dock. */
+@media (hover: hover) and (pointer: fine) {
+  .v5-button-grey:hover,
+  .v5-tab:not([aria-selected='true']):hover,
+  .v5-contact:not([data-open='true']):hover,
+  .v5-ask:not([aria-current]):hover {
+    box-shadow: 0 0 0 2px var(--grey-bg);
+  }
+
+  .v5-arrow-button:hover {
+    box-shadow: 0 0 0 2px var(--grey-100);
+  }
+  .v5-small-button:hover .v5-arrow-xs,
+  .v5-fun-tile:hover .v5-arrow-xs,
+  a:hover > .v5-arrow-xs {
+    box-shadow: 0 0 0 2px var(--grey-200);
+  }
+}
+.v5-nav-item {
+  transition-property: transform, color, padding;
+  transition-duration: 160ms, 200ms, 320ms;
+  transition-timing-function: var(--ease-out);
+}
+.v5-contact {
+  transition:
+    width 0.45s var(--ease),
+    height 0.45s var(--ease),
+    box-shadow 260ms var(--ease-out);
+}
+.v5-arrow-xs {
+  transition:
+    color 0.2s,
+    box-shadow 260ms var(--ease-out);
+}
+.v5-button-grey:active,
+.v5-tab:not([aria-selected='true']):active,
+.v5-nav-item:active,
+.v5-small-button:active,
+.v5-arrow-button:active,
+.v5-contact-toggle:active,
+.v5-ask:not([aria-current]):active,
+.v5-chat-tip:active,
+.v5-chat-write:active,
+.v5-write-send:active,
+.v5-player-close:active {
+  transform: scale(0.97);
+}
+
+/* Work cards: the picture leans in a little on hover. */
+.v5-card-image img {
+  transition: transform 600ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .v5-card a:hover .v5-card-image img {
+    transform: scale(1.02);
+  }
+}
+
+
+/* Pages cross-fade into each other (Chrome, Safari 18+). */
+
+@media (prefers-reduced-motion: reduce) {
+  .v5-hero > .v5-arrow-button,
+  .v5-case-head > .v5-arrow-button,
+  .v5-hero .v5-ttl > *,
+  .v5-case-head .v5-ttl > *,
+  .v5-case-hero-image {
+    animation: none;
+  }
+  .v5-exp-more,
+  .v5-exp-details {
+    transition-duration: 0ms !important;
+    transform: none !important;
+  }
+  .v5-reveal-ready [data-reveal]:not([data-revealed]) {
+    transform: none;
+  }
+  .v5-reveal-ready [data-reveal] {
+    transition: opacity 300ms ease;
+  }
+  .v5-card-image img,
+  .v5-fun-img img {
+    transition: none;
+  }
+}
+
+/* ---------- Preloader and page transitions ----------
+   One curtain: a white sheet, a grey frame (the card's box-shadow, so it moves with a single
+   transform) and a title in the middle.
+   Intro (first page of a visit): 0–600ms name rises · 850ms frame opens past the edges while
+   the name fades · 1200ms the sheet fades and the rendered page shows through.
+   Page (any later page, or after a click): starts closed with the page title, opens at 150ms.
+   Leaving (click on a V5 link): sheet fades in, frame closes, new title rises, then navigate. */
+.v5 {
+  --preload: 1450ms;
+}
+:root[data-v5-load='page'] .v5 {
+  --preload: 560ms;
+}
+.v5-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  overflow: hidden;
+  background: var(--white);
+  pointer-events: none;
+}
+.v5-curtain-card {
+  position: absolute;
+  inset: 20px;
+  border-radius: 8px;
+  box-shadow: 0 0 0 60px var(--grey-bg);
+}
+.v5-curtain-txt {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(690px, calc(100% - 40px));
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: center;
+}
+.v5-curtain-txt > * {
+  margin: 0;
+}
+
+/* Preloader */
+.v5-preloader {
+  animation: v5-curtain-out 300ms var(--ease-out) calc(var(--preload) - 50ms) both;
+}
+.v5-preloader .v5-curtain-card {
+  animation: v5-curtain-open 500ms var(--ease-in-out) calc(var(--preload) - 400ms) both;
+}
+.v5-preloader .v5-curtain-txt {
+  animation: v5-fade-out 250ms var(--ease-out) calc(var(--preload) - 400ms) both;
+}
+.v5-preloader-intro > * {
+  animation: v5-rise 600ms var(--ease-out) both;
+}
+.v5-preloader-intro > :nth-child(2) {
+  animation-delay: 70ms;
+}
+.v5-preloader-page,
+:root[data-v5-load='page'] .v5-preloader-intro {
+  display: none;
+}
+:root[data-v5-load='page'] .v5-preloader-page {
+  display: flex;
+}
+/* Nothing on the curtain or the first screen moves until the fonts are in. */
+:root:not([data-v5-go]) .v5-ch,
+:root:not([data-v5-go]) .v5-preloader,
+:root:not([data-v5-go]) .v5-preloader *,
+:root:not([data-v5-go]) .v5-hero > .v5-arrow-button,
+:root:not([data-v5-go]) .v5-case-head > .v5-arrow-button,
+:root:not([data-v5-go]) .v5-hero .v5-ttl > *,
+:root:not([data-v5-go]) .v5-case-head .v5-ttl > *,
+:root:not([data-v5-go]) .v5-case-hero-image {
+  animation-play-state: paused;
+}
+
+/* Typing: letters fade in from a light blur, 18ms apart, no movement. */
+.v5-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.v5-word {
+  white-space: nowrap;
+}
+.v5-ch {
+  display: inline-block;
+}
+@keyframes v5-type {
+  from {
+    opacity: 0;
+    filter: blur(2px);
+  }
+}
+/* Buttons, tabs and Contact: on hover a light blur sweeps across the label from left to right. */
+@keyframes v5-blur-sweep {
+  50% {
+    opacity: 0.7;
+    filter: blur(1.2px);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .v5-contact-toggle:hover .v5-ch,
+  .v5-ask:not([aria-current]):hover .v5-ch {
+    animation: v5-blur-sweep 520ms ease-in-out calc(var(--i) * 45ms) both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v5-contact-toggle:hover .v5-ch,
+  .v5-ask:hover .v5-ch {
+    animation: none;
+  }
+}
+
+
+/* The page title, lifted to the middle of the curtain, types in (first page of a visit) and
+   slides down into its place as the curtain opens. */
+/* The title keeps its own layer from start to end, so its text is drawn the same way while it
+   moves and after it stops (no flash when the browser hands it back to the page). It sits above
+   the curtain only until the curtain has gone, then drops back under the header. */
+:root[data-v5-lift] .v5-hero .v5-ttl,
+:root[data-v5-lift] .v5-case-head .v5-ttl {
+  position: relative;
+  will-change: transform;
+  animation:
+    v5-land 700ms var(--ease-in-out) calc(var(--preload) - 400ms) both,
+    v5-above 1ms linear calc(var(--preload) + 300ms) backwards;
+}
+@keyframes v5-above {
+  from,
+  to {
+    z-index: 201;
+  }
+}
+:root[data-v5-lift] .v5-hero .v5-ttl > *,
+:root[data-v5-lift] .v5-case-head .v5-ttl > * {
+  animation: none;
+}
+:root[data-v5-lift][data-v5-load='intro'] .v5-hero .v5-ch,
+:root[data-v5-lift][data-v5-load='intro'] .v5-case-head .v5-ch {
+  animation: v5-type 320ms var(--ease-out) calc(120ms + var(--i) * 18ms) both;
+}
+:root[data-v5-lift] .v5-preloader .v5-curtain-txt {
+  display: none;
+}
+:root:not([data-v5-go]) .v5-hero .v5-ttl,
+:root:not([data-v5-go]) .v5-case-head .v5-ttl {
+  animation-play-state: paused;
+}
+@keyframes v5-land {
+  from {
+    transform: translateY(var(--lift-y, 0px));
+  }
+}
+
+/* Headings type in when their block scrolls into view (same letters as the page title). A block
+   that is only a title (Short note) types without rising; other blocks rise while their
+   heading types. */
+.v5-reveal-ready .v5-about > [data-reveal]:not([data-revealed]) {
+  opacity: 1;
+  transform: none;
+}
+.v5-reveal-ready [data-reveal]:not([data-revealed]) .v5-ch {
+  opacity: 0;
+}
+.v5-reveal-ready [data-revealed] .v5-ch {
+  animation: v5-type 320ms var(--ease-out) calc(var(--reveal-delay, 0ms) + 80ms + var(--type-after, 0ms) + var(--i) * var(--type-step, 18ms)) both;
+}
+/* Labels on buttons, tabs and links don't type when they appear, only on hover (below). */
+.v5-reveal-ready [data-revealed] :where(a, button, [role='tab']) .v5-ch,
+.v5-reveal-ready [data-revealed]:where(a, button, [role='tab']) .v5-ch {
+  animation: none;
+}
+
+.v5-about-text {
+  --type-step: 4ms;
+  --type-after: 350ms; /* starts as the title finishes */
+}
+
+/* Header and the case bar come in with the page title, after the curtain. */
+.v5-header > *,
+.v5-case-bar {
+  animation: v5-rise 700ms var(--ease-out) both;
+  animation-delay: calc(var(--preload) + var(--rise-step, 0ms));
+}
+.v5-header > :nth-child(2) {
+  --rise-step: 50ms;
+}
+.v5-header > :nth-child(3) {
+  --rise-step: 100ms;
+}
+:root:not([data-v5-go]) .v5-header > *,
+:root:not([data-v5-go]) .v5-case-bar {
+  animation-play-state: paused;
+}
+
+/* Leaving */
+.v5-leave {
+  z-index: 202; /* over the lifted title of the page being left */
+  visibility: hidden;
+  opacity: 0;
+}
+.v5-leave .v5-curtain-card {
+  transform: scale(1.12);
+}
+/* Leaving: the page simply fades out (like ponder.dk), then the curtain closes over the blank page.
+   --v5-leave-fade matches LEAVE_FADE_MS in v5-home.tsx. */
+:root {
+  --v5-leave-fade: 260ms;
+}
+:root[data-v5-leaving] .v5 > main,
+:root[data-v5-leaving] .v5 > .v5-footer,
+:root[data-v5-leaving] .v5-robot {
+  animation: v5-fade-out var(--v5-leave-fade) ease both;
+  pointer-events: none;
+}
+.v5-leave[data-on] {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  animation: v5-fade-in 220ms var(--ease-out) var(--v5-leave-fade) both;
+}
+.v5-leave[data-on] .v5-curtain-card {
+  animation: v5-curtain-close 520ms var(--ease-in-out) var(--v5-leave-fade) both;
+}
+.v5-leave[data-on] .v5-ch {
+  animation: v5-type 320ms var(--ease-out) calc(var(--v5-leave-fade) + 180ms + var(--i) * 18ms) both;
+}
+
+@keyframes v5-curtain-open {
+  to {
+    transform: scale(1.12);
+  }
+}
+@keyframes v5-curtain-close {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes v5-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes v5-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes v5-curtain-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* The page's own entrance waits for the preloader. */
+.v5-hero > .v5-arrow-button,
+.v5-case-head > .v5-arrow-button,
+.v5-hero .v5-ttl > *,
+.v5-case-head .v5-ttl > *,
+.v5-case-hero-image {
+  animation-delay: calc(var(--preload) + var(--rise-step, 0ms));
+}
+.v5-hero .v5-ttl > :nth-child(2),
+.v5-case-head .v5-ttl > :nth-child(2) {
+  --rise-step: 70ms;
+}
+.v5-hero > .v5-arrow-button,
+.v5-case-head > .v5-arrow-button {
+  --rise-step: 140ms;
+}
+.v5-case-hero-image {
+  --rise-step: 120ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v5 {
+    --preload: 500ms;
+  }
+  .v5-preloader .v5-curtain-card,
+  .v5-preloader .v5-curtain-txt,
+  .v5-preloader-intro > *,
+  .v5-header > *,
+  .v5-case-bar,
+  .v5-ch {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+  :root[data-v5-lift] .v5-hero .v5-ttl,
+  :root[data-v5-lift] .v5-case-head .v5-ttl {
+    animation: none;
+  }
+}
+
+/* Buttons and tabs: the blur sweep (see v5-blur-sweep). */
+@media (hover: hover) and (pointer: fine) {
+  :is(.v5-tab:not([aria-selected='true']), .v5-button-grey, .v5-small-button, .v5-fun-tile):hover .v5-ch {
+    animation: v5-blur-sweep 520ms ease-in-out calc(var(--i) * 45ms) both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.v5-tab:not([aria-selected='true']), .v5-button-grey, .v5-small-button, .v5-fun-tile):hover .v5-ch {
+    animation: none;
+  }
+}
+
+/* Work cards: the same blur sweep on the card title and on the glass button when the card is
+   hovered (also the showreel button). */
+@media (hover: hover) and (pointer: fine) {
+  .v5-card a:hover .v5-card-name .v5-ch,
+  .v5 [data-cta] > .v5-card-cta .v5-ch {
+    animation: v5-blur-sweep 520ms ease-in-out calc(var(--i) * 45ms) both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v5-card a:hover .v5-card-name .v5-ch,
+  .v5 [data-cta] > .v5-card-cta .v5-ch {
+    animation: none;
+  }
+}
+
+/* Header: nav and Ask AI sit together in the middle (Figma 945:19171). */
+.v5-header-mid {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.v5-ask {
+  height: 36px;
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 8px;
+  background: var(--grey-bg);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--grey-500);
+  transition:
+    transform 160ms var(--ease-out),
+    color 0.2s,
+    box-shadow 260ms var(--ease-out);
+}
+.v5-ask:hover,
+.v5-ask[aria-current] {
+  color: var(--grey-700);
+}
+.v5-ask[aria-current] {
+  cursor: default;
+}
+@media (max-width: 460px) {
+  .v5-ask {
+    padding: 8px 10px;
+  }
+  .v5-ask-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* Chat page (Figma 945:19157, 952:19774). One screen, no footer: the title on top, the dialog
+   in the middle, the composer 40px from the bottom. */
+.v5-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.v5-no-footer {
+  min-height: 0;
+}
+.v5 .v5-chat {
+  width: min(590px, calc(100% - 40px));
+  height: 100dvh;
+  padding: 140px 0 40px;
+  gap: 0;
+  align-items: stretch;
+}
+.v5-chat > .v5-ttl {
+  /* Margin, not padding: the preloader centres the title by its box, and padding would put it
+     16px off the curtain's title, so it jumped before moving up. */
+  margin-bottom: 32px;
+  text-align: center;
+}
+.v5-chat-body {
+  position: relative;
+  border-top: 1px solid var(--grey-200);
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.v5-chat-list {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 40px 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 32px, #000 calc(100% - 24px), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 32px, #000 calc(100% - 24px), transparent 100%);
+}
+.v5-chat-list::-webkit-scrollbar {
+  display: none;
+}
+/* Short dialogs sit at the bottom, next to the composer. */
+.v5-chat-list > :first-child {
+  margin-top: auto;
+}
+.v5-chat-turn {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.v5-chat-q {
+  align-self: flex-end;
+  max-width: 440px;
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--grey-bg);
+  color: var(--grey-700);
+  animation: v5-chat-in 360ms var(--ease-out) both;
+}
+.v5-chat-a {
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: v5-chat-in 480ms var(--ease-out) both;
+}
+.v5-chat-a p {
+  margin: 0;
+  color: var(--grey-700);
+}
+.v5-chat-a .v5-chat-source {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--grey-500);
+}
+@keyframes v5-chat-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(2px);
+  }
+}
+.v5-chat-wait {
+  height: 24px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: v5-chat-in 200ms var(--ease-out) both;
+}
+.v5-chat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 4px);
+  gap: 1.5px;
+  flex-shrink: 0;
+}
+.v5-chat-grid span {
+  width: 4px;
+  height: 4px;
+  border-radius: 1px;
+  background: var(--grey-700);
+  opacity: 0.15;
+  animation: v5-pixel-on 650ms ease-in-out infinite;
+}
+@keyframes v5-pixel-on {
+  0%,
+  55%,
+  100% {
+    opacity: 0.15;
+  }
+  20% {
+    opacity: 1;
+  }
+}
+.v5-chat-wait-label {
+  font-size: 15px;
+  line-height: 24px;
+  color: transparent;
+  background: linear-gradient(90deg, var(--grey-400) 35%, var(--grey-700) 50%, var(--grey-400) 65%) 0 0 / 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: v5-shimmer-text 1.4s linear infinite;
+}
+@keyframes v5-shimmer-text {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+.v5-chat-wait-time {
+  font-size: 13px;
+  line-height: 24px;
+  color: var(--grey-400);
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: reduce) {
+  .v5-chat-grid span,
+  .v5-chat-wait-label {
+    animation: none;
+  }
+  .v5-chat-wait-label {
+    color: var(--grey-500);
+  }
+}
+.v5-chat-write {
+  height: 28px;
+  padding: 4px 6px;
+  border: 1px solid var(--grey-300);
+  border-radius: 4px;
+  background: var(--white);
+  color: var(--grey-500);
+  cursor: pointer;
+  vertical-align: baseline;
+  transition:
+    color 0.2s,
+    transform 160ms var(--ease-out);
+}
+.v5-chat-write:hover {
+  color: var(--grey-700);
+}
+.v5-chat-tips {
+  position: absolute;
+  inset: 40px 0 auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.v5-chat-tip {
+  padding: 9px 16px;
+  border: 1px solid var(--grey-300);
+  border-radius: 8px;
+  background: var(--white);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--grey-600);
+  cursor: pointer;
+  animation: v5-chat-in 480ms var(--ease-out) both;
+  animation-delay: calc(var(--preload, 0ms) + 500ms);
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    transform 160ms var(--ease-out);
+}
+.v5-chat-tips li:nth-child(2) .v5-chat-tip { animation-delay: calc(var(--preload, 0ms) + 550ms); }
+.v5-chat-tips li:nth-child(3) .v5-chat-tip { animation-delay: calc(var(--preload, 0ms) + 600ms); }
+.v5-chat-tips li:nth-child(4) .v5-chat-tip { animation-delay: calc(var(--preload, 0ms) + 650ms); }
+:root:not([data-v5-go]) .v5-chat-tip {
+  animation-play-state: paused;
+}
+.v5-chat-tip:hover {
+  color: var(--grey-700);
+  border-color: var(--grey-400);
+}
+.v5-chat-composer {
+  flex: none;
+  min-height: 50px;
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: var(--grey-100);
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    padding 200ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .v5-chat-composer:hover {
+    background: var(--grey-bg);
+    border-color: var(--grey-100);
+  }
+}
+/* Activated: the visitor is typing. Text turns dark, the dot becomes the send button. */
+.v5-chat-composer[data-active='true'] {
+  padding-right: 8px;
+  align-items: flex-start;
+  background: var(--grey-bg);
+  border-color: var(--grey-200);
+}
+.v5-chat-composer textarea {
+  flex: 1;
+  min-width: 0;
+  height: 24px;
+  max-height: 96px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  resize: none;
+  overflow-y: auto;
+  scrollbar-width: none;
+  font: inherit;
+  color: var(--grey-700);
+  caret-color: var(--grey-700);
+}
+.v5-chat-composer[data-active='true'] textarea {
+  margin-block: 4px; /* centred on the 32px button for one line, top-aligned for more */
+}
+.v5-chat-composer textarea::placeholder {
+  color: var(--grey-500);
+}
+.v5-chat-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--grey-400);
+}
+.v5-chat-send {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--grey-700);
+  color: var(--white);
+  cursor: pointer;
+  animation: v5-send-in 200ms var(--ease-out) both;
+  transition: transform 160ms var(--ease-out);
+}
+.v5-chat-send:active {
+  transform: scale(0.94);
+}
+.v5-chat-send:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+@keyframes v5-send-in {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+/* Robot with tea, bottom left. */
+.v5-robot {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  z-index: 5;
+  width: clamp(120px, calc((100vw - 630px) / 2), 240px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  cursor: pointer;
+  transform-origin: 50% 100%;
+  transition: transform 300ms var(--ease-out);
+  background: var(--white);
+  /* Soft edges: a blurred video picks up a grey rim at its box edge (Safari especially);
+     the mask fades the box edge out so no outline shows while the robots swap. */
+  -webkit-mask-image: radial-gradient(closest-side, #000 78%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 78%, transparent 100%);
+}
+.v5-robot video {
+  will-change: transform, opacity, filter;
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.06);
+  filter: blur(6px);
+  transition:
+    opacity 420ms ease,
+    transform 560ms var(--ease-out),
+    filter 420ms ease;
+}
+/* The robot that comes in zooms down from slightly larger and sharpens; the one leaving
+   zooms out the same way and blurs away, so the two never show as a hard cut. */
+.v5-robot video[data-on='true'] {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition:
+    opacity 420ms ease 120ms,
+    transform 640ms var(--ease-out) 80ms,
+    filter 480ms ease 120ms;
+}
+@media (hover: hover) and (pointer: fine) {
+  .v5-robot:hover {
+    transform: scale(0.95);
+  }
+}
+.v5-robot:active {
+  transform: scale(0.93);
+}
+@media (max-width: 900px) {
+  .v5-robot {
+    display: none;
+  }
+}
+
+/* "Write your message" popup (Figma 952:20201). */
+.v5-write {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 20px;
+  border: 0;
+  background: transparent;
+  place-items: center;
+}
+.v5-write[open] {
+  display: grid;
+}
+.v5-write::backdrop {
+  background: #0000000a;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.v5-write-card {
+  position: relative;
+  width: min(400px, 100%);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--grey-700);
+  font-family: 'Geist', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 24px;
+  animation: v5-write-in 260ms var(--ease-out) both;
+}
+@keyframes v5-write-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+.v5-write-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+.v5-write-head {
+  text-align: center;
+}
+.v5-write-head h2 {
+  margin: 0;
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+}
+.v5-write-head p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--grey-500);
+}
+.v5-write-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.v5-write-fields input,
+.v5-write-fields textarea {
+  width: 100%;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--grey-bg);
+  font: inherit;
+  color: var(--grey-700);
+  outline: 0;
+  resize: none;
+}
+.v5-write-fields textarea {
+  height: 92px;
+}
+.v5-write-fields :is(input, textarea)::placeholder {
+  color: var(--grey-500);
+}
+.v5-write-fields :is(input, textarea):focus-visible {
+  box-shadow: 0 0 0 1px var(--grey-300);
+}
+.v5-write-send {
+  align-self: center;
+  height: 36px;
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 8px;
+  background: var(--grey-bg);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--grey-700);
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  .v5-chat-q,
+  .v5-chat-a,
+  .v5-chat-tip,
+  .v5-write-card {
+    animation: none;
+  }
+  .v5-robot,
+  .v5-robot:hover,
+  .v5-robot video {
+    transform: none;
+  }
+}
+
