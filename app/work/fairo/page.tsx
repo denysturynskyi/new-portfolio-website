@@ -2,7 +2,7 @@ import { TypeText } from '../../v5-type';
 import type { Metadata } from 'next';
 import { CaseCards, CaseHero, CaseImage, CaseList, CaseNav, CaseText, CASE_LINKS } from '../../v5-case';
 import { CaseSidebar } from '../../v5-home';
-import { V5Shell } from '../../v5-shell';
+import { NoteSection, V5Shell } from '../../v5-shell';
 
 // V5 case page. Same layout as Active Lens; text and images unchanged from the previous Fairo page.
 export const metadata: Metadata = {
@@ -309,6 +309,16 @@ export default function FairoCase() {
           </section>
         </div>
       </div>
+
+      <NoteSection
+        id="note"
+        title="Enjoyed it, might say"
+        subtitle="Short note"
+        text={[
+          'Six months, a stack of old mockups, and a bank’s list of rules. Every new area meant the navigation had to shuffle over and make room.',
+          'Favourite bit: tax reports. Turning deadlines, payments and statuses into a few calm steps felt like tidying someone else’s messy desk.',
+        ]}
+      />
     </V5Shell>
   );
 }

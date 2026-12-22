@@ -218,5 +218,6 @@ export const pageTitles: Record<string, { title: string; sub?: string }> = {
   '/fun': { title: fun.title, sub: fun.subtitle },
   '/work/active-lens': { title: 'Active Lens AI', sub: 'AI call assistant' },
   '/work/fairo': { title: 'Fairo', sub: 'Finance app for freelancers' },
+  '/work/genfeed': { title: 'genFEED', sub: 'Platform for AI video creators' },
   '/chat': { title: chat.title, sub: chat.subtitle },
 };
