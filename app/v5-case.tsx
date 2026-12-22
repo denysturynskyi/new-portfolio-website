@@ -7,6 +7,16 @@ import { CaseNavLabel } from './v5-home';
 
 export type CaseLink = { id: string; label: string; logo: string; href?: string; logoBg?: 'grey' };
 
+/* All cases in the case logo bar, in Denys's order (Figma 941:17615). */
+export const CASE_LINKS: CaseLink[] = [
+  { id: 'active-lens', label: 'Active Lens AI', logo: '/assets/v5/case-logo-active-lens.svg', href: '/work/active-lens' },
+  { id: 'fairo', label: 'Fairo', logo: '/assets/v5/case-logo-raiffeisen.svg', href: '/work/fairo' },
+  { id: 'genfeed', label: 'genFEED', logo: '/assets/v5/case-logo-genfeed.png', href: '/work/genfeed' },
+  { id: 'retireus', label: 'RetireUS', logo: '/assets/v5/case-logo-retireus.svg', href: '/work/retireus' },
+  { id: 'cryptobiz', label: 'CryptoBiz', logo: '/assets/v5/logo-cryptobiz.svg', href: '/work/cryptobiz' },
+  { id: 'viber', label: 'Coming soon', logo: '/assets/v5/case-logo-viber.svg' },
+];
+
 /* Other cases as logo buttons; the current one is highlighted, the name shows on hover. */
 export function CaseNav({ cases, current }: { cases: CaseLink[]; current: string }) {
   return (
