@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { fun } from '../v5-content';
-import { FunTileCard, ScrollDownButton } from '../v5-home';
+import { FunParallax, FunTileCard, ScrollDownButton } from '../v5-home';
 import { NoteSection, SectionTitle, V5Shell } from '../v5-shell';
 
 export const metadata: Metadata = {
@@ -23,6 +23,7 @@ export default function FunPage() {
           </div>
         ))}
       </section>
+      <FunParallax target="fun-grid" />
       <NoteSection id="note" {...fun.note} />
     </V5Shell>
   );

@@ -956,3 +956,51 @@ export function CardCta({ label = 'Read the story' }: { label?: string }) {
     </span>
   );
 }
+
+/* Fun page scroll motion (after codrops "On-Scroll Columns & Rows"): while the grid crosses
+   the screen, column i drifts up by i * 10% of its own height, so the columns fall out of
+   step; each picture slides from +30px to -30px inside its frame while its card crosses the
+   screen. Linear and tied to scroll. Columns only when they sit side by side; nothing at all
+   for reduced motion. */
+export function FunParallax({ target }: { target: string }) {
+  useEffect(() => {
+    const grid = document.getElementById(target);
+    if (!grid || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const cols = Array.from(grid.querySelectorAll<HTMLElement>('.v5-fun-col'));
+    const imgs = Array.from(grid.querySelectorAll<HTMLElement>('.v5-fun-img img'));
+    const wide = matchMedia('(min-width: 761px)');
+    const clamp = (n: number) => Math.min(1, Math.max(0, n));
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const vh = innerHeight;
+      const g = grid.getBoundingClientRect();
+      const gp = clamp((vh - g.top) / (vh + g.height));
+      cols.forEach((col, i) => {
+        col.style.transform = wide.matches && i ? `translate3d(0, ${-gp * i * 10}%, 0)` : '';
+      });
+      for (const img of imgs) {
+        const r = img.parentElement!.getBoundingClientRect();
+        if (r.bottom < -100 || r.top > vh + 100) continue;
+        const p = clamp((vh - r.top) / (vh + r.height));
+        img.style.setProperty('--v5-py', `${(30 - p * 60).toFixed(1)}px`);
+      }
+    };
+    const queue = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    wide.addEventListener('change', queue);
+    return () => {
+      cancelAnimationFrame(raf);
+      removeEventListener('scroll', queue);
+      removeEventListener('resize', queue);
+      wide.removeEventListener('change', queue);
+      cols.forEach((c) => (c.style.transform = ''));
+      imgs.forEach((i) => i.style.removeProperty('--v5-py'));
+    };
+  }, [target]);
+  return null;
+}
