@@ -109,11 +109,7 @@ export function ChatClient() {
             <div key={m.id} className="v5-chat-turn">
               <p className="v5-chat-q">{m.q}</p>
               {m.pending ? (
-                <p className="v5-chat-wait" aria-label="Thinking">
-                  <span />
-                  <span />
-                  <span />
-                </p>
+                <ChatLoader />
               ) : (
                 <div className="v5-chat-a">
                   {m.unknown ? (
@@ -284,6 +280,35 @@ export function ChatRobot() {
       {ROBOTS.map((src, i) => (
         <video key={src} src={src} data-on={i === shown} autoPlay muted loop playsInline preload="auto" />
       ))}
+    </div>
+  );
+}
+
+/* Waiting for an answer (after beautifului.dev "Loading State", Drive variant): a 3x3 pixel
+   grid with a chevron wavefront driving right, a shimmering label and a live elapsed timer.
+   The 650ms cycle is shorter than the sweep, so two fronts are always in flight. Reduced
+   motion freezes the grid and the shimmer; the timer still ticks. */
+const CHEVRON = Array.from({ length: 9 }, (_, i) => ((i % 3) + Math.abs(Math.floor(i / 3) - 1)) * 90);
+
+function ChatLoader() {
+  const [ds, setDs] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setDs((d) => d + 1), 100);
+    return () => clearInterval(t);
+  }, []);
+  const s = ds / 10;
+  const elapsed = s < 60 ? `${s.toFixed(1)}s` : `${Math.floor(s / 60)}m ${(s % 60).toFixed(1)}s`;
+  return (
+    <div className="v5-chat-wait" role="status">
+      <span className="v5-chat-grid" aria-hidden="true">
+        {CHEVRON.map((d, i) => (
+          <span key={i} style={{ animationDelay: `${d}ms` }} />
+        ))}
+      </span>
+      <span className="v5-chat-wait-label">Thinking</span>
+      <span className="v5-chat-wait-time" aria-hidden="true">
+        {elapsed}
+      </span>
     </div>
   );
 }
