@@ -547,6 +547,29 @@ a.v5-nav-item:hover {
   width: 16px;
   height: 16px;
 }
+/* Logo: grey by default, colour on hover (Denys, 2026-12-22). */
+.v5-card-logo {
+  position: relative;
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+.v5-card-logo img {
+  position: absolute;
+  inset: 0;
+  transition: opacity 200ms ease;
+}
+.v5-card-logo img + img {
+  opacity: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .v5-card a:hover .v5-card-logo img:first-child {
+    opacity: 0;
+  }
+  .v5-card a:hover .v5-card-logo img + img {
+    opacity: 1;
+  }
+}
 .v5-card-name h3 {
   margin: 0;
   font-weight: 500;

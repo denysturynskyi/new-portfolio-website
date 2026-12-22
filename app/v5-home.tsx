@@ -355,7 +355,10 @@ export function WorkGrid() {
           const inner = (
             <>
               <div className="v5-card-name">
-                <img src={w.logo} width="16" height="16" alt="" />
+                <span className="v5-card-logo" aria-hidden="true">
+                  <img src={w.logoMono} width="16" height="16" alt="" />
+                  <img src={w.logo} width="16" height="16" alt="" />
+                </span>
                 <h3>
                   <TypeText text={w.title} />
                 </h3>
