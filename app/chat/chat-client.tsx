@@ -273,9 +273,9 @@ function WriteDialog({ open, onClose }: { open: boolean; onClose: () => void }) 
   );
 }
 
-/* Robot (4 s loops). Hover shrinks it a little; a click swaps it for the other robot
-   (tea / Chemex pour-over) with a soft zoom and blur. */
-const ROBOTS = ['/assets/v5/robot-tea.mp4', '/assets/v5/robot-chemex.mp4'];
+/* Robot (4 s loops). Hover shrinks it a little; a click swaps it for the next robot
+   (festive cocoa by default, then tea, then Chemex pour-over) with a soft zoom and blur. */
+const ROBOTS = ['/assets/v5/robot-cocoa.mp4', '/assets/v5/robot-tea.mp4', '/assets/v5/robot-chemex.mp4'];
 
 export function ChatRobot() {
   const [shown, setShown] = useState(0);
