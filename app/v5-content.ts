@@ -165,8 +165,8 @@ export type FunTile = {
   id: string;
   label: string;
   image: string;
-  /** 'tall' = 480px, 'short' = 340px in the 1440 design. */
-  size: 'tall' | 'short';
+  /** Height in the 1440 design: 'tall' 480px, 'medium' 400px, 'short' 340px, 'xtall' 560px. */
+  size: 'tall' | 'short' | 'medium' | 'xtall';
   href?: string;
 };
 
@@ -177,14 +177,20 @@ export const fun = {
     [
       { id: 'fairo', label: 'Instagram - Fairo App', image: '/assets/v5/fun-fairo.webp', size: 'tall', href: portfolio.instagram },
       { id: 'neuro-core-1', label: 'Dribbble - Neuro Core', image: '/assets/v5/fun-neuro-core-1.webp', size: 'short', href: portfolio.dribbble },
+      { id: 'zorg', label: 'Behance - ZORG Biogas', image: '/assets/v5/fun-zorg.webp', size: 'xtall', href: 'https://www.behance.net/gallery/153038985/ZORG-Website-design' },
+      { id: 'parabole', label: 'Dribbble - Parabole', image: '/assets/v5/fun-parabole.webp', size: 'medium', href: 'https://dribbble.com/shots/27481338-Parabole-Website-Design-for-the-VR-headset-product' },
     ],
     [
       { id: 'neuro-core-2', label: 'Dribbble - Neuro Core', image: '/assets/v5/fun-neuro-core-1.webp', size: 'short', href: portfolio.dribbble },
       { id: 'neuro-core-3', label: 'Dribbble - Neuro Core', image: '/assets/v5/fun-neuro-core-2.webp', size: 'short', href: portfolio.dribbble },
+      { id: 'cassiopeia', label: 'Dribbble - Cassiopeia', image: '/assets/v5/fun-cassiopeia.webp', size: 'tall', href: 'https://dribbble.com/shots/27485687-Cassiopeia-Website-Design-For-The-Premium-Private-Jet-Company' },
+      { id: 'world-of-heat', label: 'Behance - World of Heat', image: '/assets/v5/fun-world-of-heat.webp', size: 'medium', href: 'https://www.behance.net/gallery/144046905/World-of-Heat-Svit-Tepla' },
     ],
     [
       { id: 'neuro-core-4', label: 'Dribbble - Neuro Core', image: '/assets/v5/fun-neuro-core-2.webp', size: 'short', href: portfolio.dribbble },
       { id: 'work-process', label: 'Picture - Work process', image: '/assets/v5/fun-work-process.webp', size: 'tall' },
+      { id: 'lexus', label: 'Behance - Lexus', image: '/assets/v5/fun-lexus.webp', size: 'short', href: 'https://www.behance.net/gallery/154946149/Lexus' },
+      { id: 'nova-node', label: 'Dribbble - NOVA Node', image: '/assets/v5/fun-nova-node.webp', size: 'xtall', href: 'https://dribbble.com/shots/27681045-NOVA-Node-Website-Design-For-The-Modular-Core' },
     ],
   ] satisfies FunTile[][],
   note: {
