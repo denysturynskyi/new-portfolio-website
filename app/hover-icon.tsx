@@ -1,6 +1,11 @@
 'use client';
 import { useEffect, useRef } from 'react';
 import {
+  APPS_TIMES,
+  AppsGatherIcon,
+  ColumnsGatherIcon,
+  PANORAMA_TIMES,
+  PanoramaPanIcon,
   ARROW_DOWN_TIMES,
   ARROW_UP_TIMES,
   ArrowUpFlapIcon,
@@ -33,6 +38,9 @@ const ICONS = {
   reply: [ReplyCastIcon, BACK_ARROW_TIMES],
   sparkles: [SparklesSparkIcon, SPARKLES_TIMES],
   'arrow-up': [ArrowUpFlapIcon, ARROW_UP_TIMES],
+  apps: [AppsGatherIcon, APPS_TIMES],
+  columns: [ColumnsGatherIcon, APPS_TIMES],
+  panorama: [PanoramaPanIcon, PANORAMA_TIMES],
 } as const;
 
 /** An animated icon that plays once when its closest `trigger` ancestor is hovered or focused. */

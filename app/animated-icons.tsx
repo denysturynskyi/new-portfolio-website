@@ -529,3 +529,110 @@ export const ArrowUpFlapIcon = forwardRef<SVGSVGElement, SVGProps<SVGSVGElement>
     </svg>
   );
 });
+
+/* apps-gather (Gentleface "apps", MIT, https://gentleface.com/icons/apps) and a 4-column
+   twin drawn for the Fun page in the same style: the outer dots and then the inner ones fall
+   into the centre, which swells as it takes them, then they kick back out past their places
+   and settle. Rest at 0 s; play 0.25–1.85 s. */
+export const APPS_TIMES = [0.25, 1.85] as const;
+
+const GATHER_SPLINES = '0 0 1 1;.37 0 .63 1;.6 0 .9 .4;0 0 1 1;.15 .75 .25 1;.37 0 .63 1;0 0 1 1';
+const GATHER_R_SPLINES = '0 0 1 1;.6 0 .9 .4;0 0 1 1;.15 .75 .25 1;0 0 1 1';
+const GATHER_KEYS = {
+  outer: { move: '0;0.115;0.154;0.292;0.492;0.623;0.692;1', r: '0;0.154;0.292;0.492;0.569;1' },
+  inner: { move: '0;0.146;0.185;0.323;0.454;0.585;0.654;1', r: '0;0.185;0.323;0.454;0.531;1' },
+};
+
+function GatherDot({ x, y, r, cx, cy, group }: { x: number; y: number; r: number; cx: number; cy: number; group: 'outer' | 'inner' }) {
+  const k = GATHER_KEYS[group];
+  const path = (p: number, c: number) =>
+    [p, p, p + (p - c) * 0.1, c, c, p + (p - c) * 0.12, p, p].map((v) => +v.toFixed(3)).join(';');
+  const small = +(r * 0.6).toFixed(3);
+  return (
+    <circle fill="currentColor" stroke="none" cx={x} cy={y} r={r}>
+      <animate attributeName="cx" dur="2.6s" repeatCount="indefinite" keyTimes={k.move} values={path(x, cx)} calcMode="spline" keySplines={GATHER_SPLINES} />
+      <animate attributeName="cy" dur="2.6s" repeatCount="indefinite" keyTimes={k.move} values={path(y, cy)} calcMode="spline" keySplines={GATHER_SPLINES} />
+      <animate attributeName="r" dur="2.6s" repeatCount="indefinite" keyTimes={k.r} values={`${r};${r};${small};${small};${r};${r}`} calcMode="spline" keySplines={GATHER_R_SPLINES} />
+    </circle>
+  );
+}
+
+function GatherCore({ cx, cy, r, peak }: { cx: number; cy: number; r: number; peak: number }) {
+  return (
+    <circle fill="currentColor" stroke="none" cx={cx} cy={cy} r={r}>
+      <animate attributeName="r" dur="2.6s" repeatCount="indefinite" keyTimes="0;0.277;0.338;0.454;0.515;0.585;1" values={`${r};${r};${peak};${peak};${r ? r * 0.8 : 0};${r};${r}`} calcMode="spline" keySplines="0 0 1 1;.15 .75 .25 1;0 0 1 1;.6 0 .9 .4;.37 0 .63 1;0 0 1 1" />
+    </circle>
+  );
+}
+
+/** 3 × 3 dots (Gentleface apps, animated as apps-gather). */
+export const AppsGatherIcon = forwardRef<SVGSVGElement, SVGProps<SVGSVGElement>>(function AppsGatherIcon(props, ref) {
+  const at = [2.5, 7.5, 12.5];
+  return (
+    <svg ref={ref} {...svgBase} {...props}>
+      {at.flatMap((y, row) =>
+        at.map((x, col) =>
+          row === 1 && col === 1 ? (
+            <GatherCore key="c" cx={7.5} cy={7.5} r={1.5} peak={2.4} />
+          ) : (
+            <GatherDot key={`${x}-${y}`} x={x} y={y} r={1.5} cx={7.5} cy={7.5} group={row !== 1 && col !== 1 ? 'outer' : 'inner'} />
+          ),
+        ),
+      )}
+    </svg>
+  );
+});
+
+/** 4 × 3 dots (Denys's Figma icon for the four-column view), animated like apps-gather:
+    the outer columns gather first, the inner ones next, into a centre that swells. */
+export const ColumnsGatherIcon = forwardRef<SVGSVGElement, SVGProps<SVGSVGElement>>(function ColumnsGatherIcon(props, ref) {
+  const xs = [1.333, 5.778, 10.222, 14.667];
+  const ys = [3.385, 8, 12.615];
+  return (
+    <svg ref={ref} {...svgBase} {...props}>
+      <GatherCore cx={8} cy={8} r={0} peak={2.4} />
+      {ys.flatMap((y) =>
+        xs.map((x, col) => (
+          <GatherDot key={`${x}-${y}`} x={x} y={y} r={1.333} cx={8} cy={8} group={col === 0 || col === 3 ? 'outer' : 'inner'} />
+        )),
+      )}
+    </svg>
+  );
+});
+
+/* panorama-pan (Gentleface "panorama", MIT, https://gentleface.com/icons/panorama): the view
+   pans along the wide picture and back. Rest at 0 s; play 0.3–2.7 s. */
+export const PANORAMA_TIMES = [0.3, 2.7] as const;
+
+const PANO_EDGE = 'M1.5 13.513L1.5 2.487C5.418 5.171 10.582 5.171 14.5 2.487L14.5 13.513C10.582 10.829 5.418 10.829 1.5 13.513Z';
+const PANO_LEFT = 'M1.5 13.513L1.5 2.487C3.418 5.171 8.582 5.171 14.5 2.487L14.5 13.513C8.582 10.829 3.418 10.829 1.5 13.513Z';
+const PANO_RIGHT = 'M1.5 13.513L1.5 2.487C7.418 5.171 12.582 5.171 14.5 2.487L14.5 13.513C12.582 10.829 7.418 10.829 1.5 13.513Z';
+const PANO_D = [PANO_EDGE, PANO_EDGE, PANO_LEFT, PANO_EDGE, PANO_EDGE, PANO_RIGHT, PANO_EDGE, PANO_EDGE].join(';');
+const PANO_D_KEYS = '0;0.094;0.225;0.356;0.525;0.663;0.8;1';
+const PANO_D_SPLINES = '0 0 1 1;.37 0 .63 1;.37 0 .63 1;0 0 1 1;.37 0 .63 1;.37 0 .63 1;0 0 1 1';
+const PANO_T_KEYS = '0;0.094;0.356;0.525;0.8;0.862;1';
+const PANO_T_SPLINES = '0 0 1 1;.6 0 .25 1;0 0 1 1;.6 0 .25 1;.37 0 .63 1;0 0 1 1';
+
+export const PanoramaPanIcon = forwardRef<SVGSVGElement, SVGProps<SVGSVGElement>>(function PanoramaPanIcon(props, ref) {
+  const uid = useId().replace(/\W/g, '');
+  const edge = <animate attributeName="d" dur="3.2s" repeatCount="indefinite" keyTimes={PANO_D_KEYS} values={PANO_D} calcMode="spline" keySplines={PANO_D_SPLINES} />;
+  return (
+    <svg ref={ref} {...svgBase} {...props}>
+      <clipPath id={`${uid}pano`}>
+        <path d={PANO_EDGE}>{edge}</path>
+      </clipPath>
+      <path d={PANO_EDGE}>{edge}</path>
+      <g clipPath={`url(#${uid}pano)`}>
+        <g>
+          <animateTransform attributeName="transform" type="translate" dur="3.2s" repeatCount="indefinite" keyTimes={PANO_T_KEYS} values="0 0;0 0;-11 0;-11 0;.5 0;0 0;0 0" calcMode="spline" keySplines={PANO_T_SPLINES} />
+          <path d="M-1 14L1.5 11.5L4.439 8.561C5.025 7.975 5.975 7.975 6.561 8.561L9.614 11.614L12 14" />
+          <path d="M14.5 14L19.439 9.061C20.025 8.475 20.975 8.475 21.561 9.061L26 13.5" />
+        </g>
+        <g>
+          <animateTransform attributeName="transform" type="translate" dur="3.2s" repeatCount="indefinite" keyTimes={PANO_T_KEYS} values="0 0;0 0;-5.5 0;-5.5 0;.25 0;0 0;0 0" calcMode="spline" keySplines={PANO_T_SPLINES} />
+          <path fill="currentColor" stroke="none" d="M10 7C10 6.448 10.448 6 11 6C11.552 6 12 6.448 12 7C12 7.552 11.552 8 11 8C10.448 8 10 7.552 10 7Z" />
+        </g>
+      </g>
+    </svg>
+  );
+});

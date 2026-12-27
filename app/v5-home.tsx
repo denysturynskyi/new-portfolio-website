@@ -961,7 +961,7 @@ export function CardCta({ label = 'Read the story' }: { label?: string }) {
    step; each picture slides from +30px to -30px inside its frame while its card crosses the
    screen. Linear and tied to scroll. Columns only when they sit side by side; nothing at all
    for reduced motion. */
-export function FunParallax({ target }: { target: string }) {
+export function FunParallax({ target, layout = '' }: { target: string; layout?: string }) {
   useEffect(() => {
     const grid = document.getElementById(target);
     if (!grid || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -1000,6 +1000,65 @@ export function FunParallax({ target }: { target: string }) {
       cols.forEach((c) => (c.style.transform = ''));
       imgs.forEach((i) => i.style.removeProperty('--v5-py'));
     };
-  }, [target]);
+  }, [target, layout]);
   return null;
+}
+
+/* Fun page views (Figma 973:989): three columns (apps icon), four smaller columns (Denys's
+   4-column dot icon) and an infinite gallery (panorama icon) that is not built yet. The four
+   columns are dealt from the three-column order read row by row, so the photos stay mid-page. */
+type FunView = 'three' | 'four';
+
+const FUN_VIEWS = [
+  { id: 'three', icon: 'apps', label: 'Three columns' },
+  { id: 'four', icon: 'columns', label: 'Four columns' },
+  { id: 'gallery', icon: 'panorama', label: 'Infinite gallery, coming soon' },
+] as const;
+
+function regroup(columns: FunTile[][], n: number) {
+  const rows = Math.max(...columns.map((c) => c.length));
+  const flat: FunTile[] = [];
+  for (let r = 0; r < rows; r++) for (const c of columns) if (c[r]) flat.push(c[r]);
+  const out: FunTile[][] = Array.from({ length: n }, () => []);
+  flat.forEach((t, i) => out[i % n].push(t));
+  return out;
+}
+
+export function FunGallery({ columns }: { columns: FunTile[][] }) {
+  const [view, setView] = useState<FunView>('three');
+  const cols = view === 'four' ? regroup(columns, 4) : columns;
+  return (
+    <>
+      <div className="v5-tabs v5-fun-tabs" role="tablist" aria-label="Gallery view">
+        {FUN_VIEWS.map((v) => {
+          const soon = v.id === 'gallery';
+          return (
+            <button
+              key={v.id}
+              type="button"
+              role="tab"
+              aria-selected={view === v.id}
+              aria-disabled={soon || undefined}
+              aria-label={v.label}
+              title={soon ? 'Coming soon' : undefined}
+              className="v5-tab v5-tab-icon"
+              onClick={() => !soon && setView(v.id)}
+            >
+              <HoverIcon name={v.icon} trigger=".v5-tab" />
+            </button>
+          );
+        })}
+      </div>
+      <section id="fun-grid" className="v5-fun" data-view={view} aria-label="Side work" key={view}>
+        {cols.map((col, i) => (
+          <div key={i} className="v5-fun-col">
+            {col.map((tile) => (
+              <FunTileCard key={tile.id} tile={tile} />
+            ))}
+          </div>
+        ))}
+      </section>
+      <FunParallax target="fun-grid" layout={view} />
+    </>
+  );
 }
