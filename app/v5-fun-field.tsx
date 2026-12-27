@@ -1,5 +1,5 @@
 'use client';
-import { Children, useEffect, useLayoutEffect, useRef, type ReactNode } from 'react';
+import { Children, useLayoutEffect, useRef, type ReactNode } from 'react';
 
 /* Fun page, third tab: an endless field of cards that fills the screen and moves in any
    direction (drag with a throw, wheel or trackpad, arrow keys). There is one set of cards:
@@ -38,19 +38,53 @@ export function fieldNeighbours(i: number, n: number) {
   ].map(([c, r]) => mod(r, rows) * COLS + mod(c, COLS));
 }
 
+/* Places on screen when the field opens, as fractions of the screen (card centres). */
+const OPENING: Array<[place: number, x: number, y: number]> = [
+  [COLS + 1, 0.5, 0.42],
+  [COLS, 0.1, 0.2],
+  [COLS + 2, 0.8, 0.15],
+  [2 * COLS, 0.17, 0.7],
+  [2 * COLS + 2, 0.83, 0.68],
+  [2 * COLS + 1, 0.43, 0.95],
+];
+const OPENING_NARROW: typeof OPENING = [
+  [COLS + 1, 0.5, 0.45],
+  [2 * COLS + 1, 0.4, 0.85],
+];
+
+/** Swaps the cards that are on screen now into the opening places nearest to them, so they travel
+    into the field instead of being replaced. `at` gives a card's centre in the same fractions. */
+export function openWith<T>(cards: T[], at: (card: T) => { x: number; y: number } | null, narrow: boolean) {
+  const out = [...cards];
+  const pairs = cards.flatMap((card) => {
+    const c = at(card);
+    return c ? (narrow ? OPENING_NARROW : OPENING).map(([place, x, y]) => ({ card, place, d: Math.hypot(c.x - x, c.y - y) })) : [];
+  });
+  const cardsDone = new Set<T>();
+  const placesDone = new Set<number>();
+  for (const { card, place } of pairs.sort((a, b) => a.d - b.d)) {
+    if (cardsDone.has(card) || placesDone.has(place) || place >= out.length) continue;
+    cardsDone.add(card);
+    placesDone.add(place);
+    const i = out.indexOf(card);
+    [out[i], out[place]] = [out[place], out[i]];
+  }
+  return out;
+}
+
 export function FunField({ children }: { children: ReactNode }) {
   const root = useRef<HTMLElement>(null);
   const layer = useRef<HTMLDivElement>(null);
   const cards = Children.toArray(children);
 
-  // In the layout phase, so FunGallery measures the tabs and the page with this already applied.
+  // Both in the layout phase: FunGallery then measures the tabs and the cards in their places.
   useLayoutEffect(() => {
     const page = document.documentElement;
     page.classList.add('v5-field-open');
     return () => page.classList.remove('v5-field-open');
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = root.current;
     const field = layer.current;
     if (!el || !field) return;
@@ -63,7 +97,7 @@ export function FunField({ children }: { children: ReactNode }) {
     let vh = 0;
     const pos = { x: 0, y: 0 };
     const goal = { x: 0, y: 0 };
-    let scale = reduce ? 1 : DRAG_SCALE;
+    let scale = 1;
     let scaleGoal = 1;
     let raf = 0;
     let last = 0;
@@ -139,7 +173,6 @@ export function FunField({ children }: { children: ReactNode }) {
     pos.x = goal.x = (vw - CARD_W * unit) / 2 - first.x;
     pos.y = goal.y = (vh - 250 * unit) / 2 - 50 * unit - first.y;
     draw();
-    wake();
 
     let pointer = -1;
     let dragging = false;
@@ -243,24 +276,26 @@ export function FunField({ children }: { children: ReactNode }) {
   }, [cards.length]);
 
   return (
-    <>
-      <section ref={root} id="fun-grid" className="v5-field" aria-label="Side work, infinite gallery">
-        <div ref={layer} className="v5-field-layer">
-          {cards.map((card, i) => (
-            <div key={i} className="v5-field-card">
-              {card}
-            </div>
-          ))}
-        </div>
-      </section>
-      {/* The header's blur on the other three sides; the header brings the top one. */}
-      {(['bottom', 'left', 'right'] as const).map((side) => (
-        <div key={side} className={`v5-edge v5-edge-${side}`} aria-hidden="true">
-          {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
-            <span key={n} className={`v5-edge-blur-${n}`} />
-          ))}
-        </div>
-      ))}
-    </>
+    <section ref={root} id="fun-grid" className="v5-field" aria-label="Side work, infinite gallery">
+      <div ref={layer} className="v5-field-layer">
+        {cards.map((card, i) => (
+          <div key={i} className="v5-field-card">
+            {card}
+          </div>
+        ))}
+      </div>
+    </section>
   );
+}
+
+/* The header's blur on the other three sides; the header brings the top one. Always in the page,
+   so it can fade in and out with the gallery. */
+export function FieldEdges() {
+  return (['bottom', 'left', 'right'] as const).map((side) => (
+    <div key={side} className={`v5-edge v5-edge-side v5-edge-${side}`} aria-hidden="true">
+      {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
+        <span key={n} className={`v5-edge-blur-${n}`} />
+      ))}
+    </div>
+  ));
 }

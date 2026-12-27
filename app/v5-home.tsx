@@ -1,7 +1,8 @@
 'use client';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { HoverIcon } from './hover-icon';
-import { FunField, fieldNeighbours } from './v5-fun-field';
+import { FieldEdges, FunField, fieldNeighbours, openWith } from './v5-fun-field';
+import { morph, snapshot, type FunSnapshot } from './v5-fun-morph';
 import { TYPE_STEP_MS, TypeText, typeLength } from './v5-type';
 import { about, filters, home, pageTitles, works, type Experience, type FunTile, type WorkCategory } from './v5-content';
 import { portfolio } from './content';
@@ -577,11 +578,12 @@ function ExperienceRow({ item, open, onToggle }: { item: Experience; open: boole
 }
 
 /* Fun: a tile with its label. Linked tiles get the animated forward arrow. */
-export function FunTileCard({ tile }: { tile: FunTile }) {
+export function FunTileCard({ tile, eager = false }: { tile: FunTile; eager?: boolean }) {
   const body = (
     <>
       <span className={`v5-fun-img v5-fun-img-${tile.size}`}>
-        <img src={tile.image} alt="" loading="lazy" />
+        {/* After a view switch the picture must be there in the first frame of the move. */}
+        <img src={tile.image} alt="" loading={eager ? 'eager' : 'lazy'} decoding={eager ? 'sync' : 'async'} />
       </span>
       <span className="v5-small-button">
         <span>
@@ -596,11 +598,11 @@ export function FunTileCard({ tile }: { tile: FunTile }) {
     </>
   );
   return tile.href ? (
-    <a className="v5-fun-tile" href={tile.href} target="_blank" rel="noopener noreferrer">
+    <a className="v5-fun-tile" data-tile={tile.id} href={tile.href} target="_blank" rel="noopener noreferrer">
       {body}
     </a>
   ) : (
-    <div className="v5-fun-tile">{body}</div>
+    <div className="v5-fun-tile" data-tile={tile.id}>{body}</div>
   );
 }
 
@@ -968,13 +970,16 @@ export function CardCta({ label = 'Read the story' }: { label?: string }) {
   );
 }
 
+/* Asks FunParallax to place everything at once instead of on the next frame. */
+const FUN_PLACE = 'v5-fun-place';
+
 /* Fun page scroll motion (after codrops "On-Scroll Columns & Rows"): while the grid crosses
    the screen, column i drifts up by i * 10% of its own height, so the columns fall out of
-   step; each picture slides from +30px to -30px inside its frame while its card crosses the
+   step; each picture slides from up to +30px to -30px inside its frame while its card crosses the
    screen. Linear and tied to scroll. Columns only when they sit side by side; nothing at all
    for reduced motion. */
 export function FunParallax({ target, layout = '' }: { target: string; layout?: string }) {
-  useEffect(() => {
+  useLayoutEffect(() => {
     const grid = document.getElementById(target);
     if (!grid || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const cols = Array.from(grid.querySelectorAll<HTMLElement>('.v5-fun-col'));
@@ -994,7 +999,9 @@ export function FunParallax({ target, layout = '' }: { target: string; layout?: 
         const r = img.parentElement!.getBoundingClientRect();
         if (r.bottom < -100 || r.top > vh + 100) continue;
         const p = clamp((vh - r.top) / (vh + r.height));
-        img.style.setProperty('--v5-py', `${(30 - p * 60).toFixed(1)}px`);
+        // Up to 30px, but never past the crop (--v5-fun-z in v5.css).
+        const most = Math.min(30, r.height * (img.closest('.v5-fun-img-vertical') ? 0.05 : 0.09));
+        img.style.setProperty('--v5-py', `${(most - p * most * 2).toFixed(1)}px`);
       }
     };
     const queue = () => {
@@ -1003,11 +1010,13 @@ export function FunParallax({ target, layout = '' }: { target: string; layout?: 
     update();
     addEventListener('scroll', queue, { passive: true });
     addEventListener('resize', queue);
+    addEventListener(FUN_PLACE, update);
     wide.addEventListener('change', queue);
     return () => {
       cancelAnimationFrame(raf);
       removeEventListener('scroll', queue);
       removeEventListener('resize', queue);
+      removeEventListener(FUN_PLACE, update);
       wide.removeEventListener('change', queue);
       cols.forEach((c) => (c.style.transform = ''));
       imgs.forEach((i) => i.style.removeProperty('--v5-py'));
@@ -1063,39 +1072,75 @@ export function FunGallery({ columns }: { columns: FunTile[][] }) {
   const cols = view === 'four' ? regroup(columns, 4) : columns;
 
   const tabs = useRef<HTMLDivElement>(null);
-  const tabsFrom = useRef<number | null>(null);
-  const leftGallery = useRef(false);
+  // Where the tabs and the cards were when the switch was pressed.
+  const before = useRef<{ tabsTop: number; cards: FunSnapshot; gallery: boolean } | null>(null);
+  const [switched, setSwitched] = useState(false);
+  const [fieldTiles, setFieldTiles] = useState<FunTile[]>([]);
 
   const change = (next: FunView) => {
-    if (next === view) return;
-    tabsFrom.current = tabs.current?.getBoundingClientRect().top ?? null;
-    leftGallery.current = view === 'gallery';
+    const el = root.current;
+    if (next === view || !el || !tabs.current) return;
+    const cards = snapshot(el);
+    if (next === 'gallery') {
+      const at = (tile: FunTile) => {
+        const c = cards.get(tile.id);
+        return c ? { x: (c.left + c.width / 2) / innerWidth, y: (c.top + c.height / 2) / innerHeight } : null;
+      };
+      setFieldTiles(openWith(spread(rowByRow(columns)), at, innerWidth <= 760));
+    }
+    before.current = {
+      tabsTop: tabs.current.getBoundingClientRect().top,
+      cards,
+      gallery: view === 'gallery',
+    };
+    // The page keeps its height under the gallery, so nothing shifts while it fades over.
+    el.style.minHeight = next === 'gallery' ? `${el.offsetHeight}px` : '';
+    setSwitched(true);
     setView(next);
+  };
+
+  // Every picture is ready by the time a tab is pressed.
+  const warm = useRef(false);
+  const preload = () => {
+    if (warm.current) return;
+    warm.current = true;
+    for (const tile of columns.flat()) new Image().src = tile.image;
   };
 
   useLayoutEffect(() => {
     const el = tabs.current;
-    if (!el || tabsFrom.current === null) return;
+    const from = before.current;
+    before.current = null;
+    if (!el || !root.current || !from) return;
     // The column views differ in height and order, so a switch made mid-scroll restarts at the
     // first row. The gallery hides the page, so leaving it always lands there.
-    const grid = root.current?.querySelector('.v5-fun');
+    const grid = root.current.querySelector('.v5-fun');
     if (grid) {
       const start = grid.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(grid).scrollMarginTop);
-      if (leftGallery.current || scrollY > start) scrollTo({ top: start, behavior: 'instant' });
+      if (from.gallery || scrollY > start) scrollTo({ top: start, behavior: 'instant' });
+      dispatchEvent(new Event(FUN_PLACE));
     }
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    morph(root.current, from.cards);
     // The gallery pins the tabs under the header: they glide there instead of jumping.
-    const by = tabsFrom.current - el.getBoundingClientRect().top;
-    tabsFrom.current = null;
-    if (Math.abs(by) < 1 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const by = from.tabsTop - el.getBoundingClientRect().top;
+    if (Math.abs(by) < 1) return;
     el.animate([{ transform: `translateY(${by}px)` }, { transform: 'none' }], {
-      duration: 420,
-      easing: 'cubic-bezier(0.23, 1, 0.32, 1)',
+      duration: 720,
+      easing: 'cubic-bezier(0.32, 0.72, 0, 1)',
     });
   }, [view]);
 
   return (
-    <div ref={root}>
-      <div ref={tabs} className="v5-tabs v5-fun-tabs" role="tablist" aria-label="Gallery view">
+    <div ref={root} className="v5-fun-root">
+      <div
+        ref={tabs}
+        className="v5-tabs v5-fun-tabs"
+        role="tablist"
+        aria-label="Gallery view"
+        onPointerEnter={preload}
+        onFocus={preload}
+      >
         {FUN_VIEWS.map((v) => (
           <button
             key={v.id}
@@ -1112,8 +1157,8 @@ export function FunGallery({ columns }: { columns: FunTile[][] }) {
       </div>
       {view === 'gallery' ? (
         <FunField>
-          {spread(rowByRow(columns)).map((tile) => (
-            <FunTileCard key={tile.id} tile={tile} />
+          {fieldTiles.map((tile) => (
+            <FunTileCard key={tile.id} tile={tile} eager={switched} />
           ))}
         </FunField>
       ) : (
@@ -1122,7 +1167,7 @@ export function FunGallery({ columns }: { columns: FunTile[][] }) {
             {cols.map((col, i) => (
               <div key={i} className="v5-fun-col">
                 {col.map((tile) => (
-                  <FunTileCard key={tile.id} tile={tile} />
+                  <FunTileCard key={tile.id} tile={tile} eager={switched} />
                 ))}
               </div>
             ))}
@@ -1130,6 +1175,7 @@ export function FunGallery({ columns }: { columns: FunTile[][] }) {
           <FunParallax target="fun-grid" layout={view} />
         </>
       )}
+      <FieldEdges />
     </div>
   );
 }

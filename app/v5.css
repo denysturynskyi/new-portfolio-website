@@ -201,6 +201,19 @@ body:has(.v5) {
   width: 100px;
   height: auto;
 }
+/* The layers fade one by one: opacity on their parent would switch the blur off while it runs. */
+.v5-edge-side > span {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 360ms ease,
+    visibility 0s 360ms;
+}
+:root.v5-field-open .v5-edge-side > span {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 500ms ease 200ms;
+}
 @media (max-width: 760px) {
   .v5-edge-left,
   .v5-edge-right {
@@ -1027,6 +1040,10 @@ a:hover > .v5-arrow-xs {
 }
 
 /* Fun page: view tabs (Figma 973:1101), then three or four columns of tiles. */
+.v5-fun-root {
+  display: flow-root; /* keeps the tabs' top margin inside, see FunGallery's minHeight */
+  overflow-anchor: none; /* the cards change places, so the browser must not chase one */
+}
 /* The tabs stick under the header (its buttons end at 48px) until the gallery ends. */
 .v5-fun-tabs {
   position: sticky;
@@ -1050,7 +1067,6 @@ a:hover > .v5-arrow-xs {
   grid-template-columns: repeat(3, 1fr);
   column-gap: 20px;
   align-items: start;
-  animation: v5-fade 0.4s ease-out;
 }
 .v5-fun[data-view='four'] {
   grid-template-columns: repeat(4, 1fr);
@@ -1083,14 +1099,17 @@ a:hover > .v5-arrow-xs {
   aspect-ratio: 4 / 3;
 }
 .v5-fun-img img {
-  /* Taller than the frame by 60px so the scroll parallax (--v5-py, +-30px) never shows an edge. */
+  /* Zoomed in a little (--v5-fun-z) so the scroll parallax (--v5-py) never shows an edge. */
+  --v5-fun-z: 1.18;
   width: 100%;
-  height: calc(100% + 60px);
-  margin-top: -30px;
+  height: 100%;
   object-fit: cover;
   display: block;
-  transform: translate3d(0, var(--v5-py, 0px), 0) scale(var(--v5-fun-s, 1));
+  transform: translate3d(0, var(--v5-py, 0px), 0) scale(calc(var(--v5-fun-z) * var(--v5-fun-s, 1)));
   transition: --v5-fun-s 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.v5-fun-img-vertical img {
+  --v5-fun-z: 1.1;
 }
 @property --v5-fun-s {
   syntax: '<number>';
@@ -1150,7 +1169,12 @@ a:hover > .v5-arrow-xs {
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
-  animation: v5-fade 0.4s ease-out;
+  animation: v5-field-in 360ms ease-out; /* only the sheet fades, the cards travel */
+}
+@keyframes v5-field-in {
+  from {
+    background-color: transparent;
+  }
 }
 .v5-field[data-dragging] {
   cursor: grabbing;
@@ -1170,8 +1194,7 @@ a:hover > .v5-arrow-xs {
   width: calc(225px * var(--field-unit, 1));
 }
 .v5-field .v5-fun-img img {
-  height: 100%;
-  margin-top: 0;
+  --v5-fun-z: 1;
 }
 .v5-field[data-dragging] .v5-fun-tile {
   pointer-events: none;
@@ -1182,6 +1205,7 @@ a:hover > .v5-arrow-xs {
 }
 :root.v5-field-open :is(.v5-hero, .v5-about, .v5-footer) {
   visibility: hidden;
+  transition: visibility 0s 360ms; /* once the gallery's sheet has covered them */
 }
 :root.v5-field-open .v5-fun-tabs {
   position: fixed;

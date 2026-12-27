@@ -43,7 +43,8 @@ const ICONS = {
   panorama: [PanoramaPanIcon, PANORAMA_TIMES],
 } as const;
 
-/** An animated icon that plays once when its closest `trigger` ancestor is hovered or focused. */
+/** An animated icon that plays once when its closest `trigger` ancestor is hovered or gets keyboard
+    focus. The active tab and the current page's link stay still. */
 export function HoverIcon({
   name,
   trigger,
@@ -61,7 +62,11 @@ export function HoverIcon({
     restAt(svg, 0);
     const host = svg?.closest(trigger);
     if (!host) return;
-    const play = () => playRange(svg, times, 0);
+    const play = (e: Event) => {
+      if (host.matches('[aria-selected="true"], [aria-current]')) return;
+      if (e.type === 'focusin' && !(e.target as Element).matches(':focus-visible')) return;
+      playRange(svg, times, 0);
+    };
     host.addEventListener('pointerenter', play);
     host.addEventListener('focusin', play);
     return () => {
