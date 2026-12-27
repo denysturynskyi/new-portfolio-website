@@ -497,7 +497,6 @@ export function PencilTrail() {
 }
 
 // Placeholder until each row gets its own text (Denys, 2026-12-20): the Qream points.
-const PLACEHOLDER_DETAILS = about.experience.find((e) => e.id === 'qream')?.details ?? [];
 
 /* About: the experience rows, a classic accordion. Each row opens and closes on its own, and
    only the content below it moves, so the page never scrolls or jumps (Denys, 2026-12-21). */
@@ -522,7 +521,7 @@ export function ExperienceList({ items }: { items: Experience[] }) {
 
 function ExperienceRow({ item, open, onToggle }: { item: Experience; open: boolean; onToggle: () => void }) {
   const panelId = `exp-${item.id}-more`;
-  const details = item.details ?? PLACEHOLDER_DETAILS;
+  const details = item.details ?? [];
   const hasMore = details.length > 0;
   return (
     <li className="v5-exp" data-exp={item.id} data-open={open ? '' : undefined}>

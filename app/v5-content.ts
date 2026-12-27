@@ -63,7 +63,7 @@ export type Experience = {
   years: string;
   logo: string;
   summary: string;
-  /** Extra points shown after "More". Rows without their own use the Qream text for now. */
+  /** Extra points shown after "More" (from Denys's CV). Rows without them have no "More". */
   details?: string[];
 };
 
@@ -82,10 +82,14 @@ export const about = {
     {
       id: 'genfeed',
       title: 'Product Designer at genFEED',
-      years: '2026 - 2026',
+      years: '2026 - Present',
       logo: '/assets/v5/exp-genfeed.png',
       summary:
         'Sole product designer at an early-stage platform for AI video creators, working directly with the founder. I lead the design process, from research and the web redesign to the design system, a partner integration, and the first mobile app.',
+      details: [
+        'Own product UX/UI for an AI video creator platform, covering product discovery, UX/UI audit, user journeys, competitor research, hypotheses and experiments.',
+        'Redesigned key creator journeys including onboarding, first upload, creator profiles and sharing, focusing on registration, engagement and retention.',
+      ],
     },
     {
       id: 'afternow',
@@ -103,14 +107,14 @@ export const about = {
       summary:
         'Worked across fintech, banking, healthcare, B2B SaaS, AI, and crypto/Web3 products. I handled end-to-end design, from UX flows and complex dashboards to high-fidelity UI, design systems, and developer handoff.',
       details: [
-        'Led product design for Raiffeisen Bank’s international mobile banking platform, improving complex financial workflows and contributing to 158,000 logins in Ukraine and 51,000 logins in Romania.',
-        'Contributed to the redesign of Viber for Business, improving usability, consistency, user interaction, and conversion. The website averaged 53,436 monthly visits, 31,405 unique visitors, 56.9% organic traffic, and +7.64% referral traffic across a 3-month period.',
-        'Owned UX/UI design for Retire.US over 4 years, building the SaaS platform, website, and design system from scratch. Improved onboarding and user flows, contributing to +22% MoM traffic growth and supporting engagement for a mobile-dominant audience (76%+ mobile traffic).',
-        'Led redesign of GMKA (Med & Ed Tech platform), transforming it into a scalable knowledge hub for healthcare professionals. Restructured content architecture, contributing to +268% traffic growth (from 60K to 224K users), 300K+ annual clicks, and 14.3M impressions in Google Search.',
-        'Owned product redesign for Active Lens, a desktop AI meeting assistant, simplifying navigation, restructuring core UX flows, creating a scalable design system, and integrating real-time AI features such as voice commands, participant insights, entity detection, and action suggestions.',
-        'Designed data-heavy dashboards and visualization flows for the American Central Bank, improving data clarity and supporting faster, more informed decision-making for enterprise users.',
-        'Worked across fintech, crypto, AI, and healthtech products, delivering UX/UI solutions for web and mobile platforms including DoxDom, Cryptobiz, CryptoToGo, Elleven and GoodMorningApp.',
-        'Partnered with cross-functional teams to define product features, align user needs, business goals, and technical constraints, and support product launches across multiple regions. Collaborated with international stakeholders, presented design decisions, and contributed to product strategy, roadmap discussions, and scalable design solutions.',
+        'Led product design for Raiffeisen Bank’s international mobile banking platform across Ukraine and Romania, designing complex financial workflows within compliance and security constraints; contributed to 158,000 logins in Ukraine and 51,000 in Romania.',
+        'Owned the redesign of Active Lens, a desktop AI meeting assistant; restructured core workflows, built a scalable design system and designed real-time AI features including voice commands, participant insights, entity detection and action suggestions.',
+        'Owned UX/UI for Retire.US over 4 years, designing the B2B SaaS platform and design system from scratch in Figma, including reusable components and variables; contributed to +22% MoM traffic growth with a 76%+ mobile audience.',
+        'Redesigned GMKA, a MedTech and EdTech platform for healthcare professionals; restructured information architecture at system level; +268% traffic growth from 60K to 224K users and 14.3M Google Search impressions.',
+        'Contributed to the Viber for Business redesign, improving information architecture, usability, responsive experiences and conversion-focused product pages; 53,436 monthly visits and 56.9% organic traffic.',
+        'Designed data-heavy dashboards for a US central-banking client, plus fintech and crypto products including DoxDom, CryptoBiz and CryptoToGo, translating complex financial data and workflows into clear interfaces.',
+        'Designed multi-layered roles and permissions across SaaS products, covering user access, actions, states and edge cases; built scalable design systems and reusable component patterns across web and mobile products.',
+        'Worked closely with product owners, stakeholders and engineers throughout discovery, design and delivery; applied WCAG AA with a practical understanding of HTML/CSS and component-based architecture.',
       ],
     },
     {
@@ -120,6 +124,9 @@ export const about = {
       logo: '/assets/v5/exp-vintage.png',
       summary:
         'Worked on corporate and e-commerce projects for large clients, including Subaru, Toyota and Lexus dealers. Focused on UX/UI, complex product structures, and responsive design.',
+      details: [
+        'Designed corporate and e-commerce experiences for large Ukrainian clients (Subaru, Toyota and Lexus dealers, Svit Tepla, Zorg Biogas) with complex product structures and service catalogs. Worked directly with clients and presented concepts in executive meetings.',
+      ],
     },
     {
       id: 'web-mosaica',
