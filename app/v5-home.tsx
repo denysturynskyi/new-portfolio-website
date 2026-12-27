@@ -8,11 +8,11 @@ import { about, filters, home, pageTitles, works, type Experience, type FunTile,
 import { portfolio } from './content';
 import { SignaturePad } from './signature-pad';
 
-/* Top-of-page progressive blur, as on ponder.dk: eight masked backdrop-blur layers. */
+/* Top-of-page progressive blur: masked backdrop-blur layers (v5.css). */
 export function ScrollEdge() {
   return (
     <div className="v5-edge" aria-hidden="true">
-      {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
+      {[1, 2, 3].map((n) => (
         <span key={n} className={`v5-edge-blur-${n}`} />
       ))}
     </div>
@@ -579,11 +579,24 @@ function ExperienceRow({ item, open, onToggle }: { item: Experience; open: boole
 
 /* Fun: a tile with its label. Linked tiles get the animated forward arrow. */
 export function FunTileCard({ tile, eager = false }: { tile: FunTile; eager?: boolean }) {
+  // Pictures load as the page is scrolled to them. The browser's own lazy loading starts so far
+  // ahead that it fetches the whole page at once.
+  const img = useRef<HTMLImageElement>(null);
+  const [near, setNear] = useState(eager);
+  useEffect(() => {
+    const el = img.current;
+    if (near || !el) return;
+    const seen = new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && setNear(true), {
+      rootMargin: '500px 0px',
+    });
+    seen.observe(el);
+    return () => seen.disconnect();
+  }, [near]);
   const body = (
     <>
       <span className={`v5-fun-img v5-fun-img-${tile.size}`}>
         {/* After a view switch the picture must be there in the first frame of the move. */}
-        <img src={tile.image} alt="" loading={eager ? 'eager' : 'lazy'} decoding={eager ? 'sync' : 'async'} />
+        <img ref={img} src={near ? tile.image : undefined} alt="" decoding={eager ? 'sync' : 'async'} />
       </span>
       <span className="v5-small-button">
         <span>

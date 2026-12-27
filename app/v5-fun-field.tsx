@@ -81,7 +81,7 @@ export function FunField({ children }: { children: ReactNode }) {
   useLayoutEffect(() => {
     const page = document.documentElement;
     page.classList.add('v5-field-open');
-    return () => page.classList.remove('v5-field-open');
+    return () => page.classList.remove('v5-field-open', 'v5-field-moving');
   }, []);
 
   useLayoutEffect(() => {
@@ -101,6 +101,7 @@ export function FunField({ children }: { children: ReactNode }) {
     let scaleGoal = 1;
     let raf = 0;
     let last = 0;
+    let dragging = false;
 
     const home = (i: number) => {
       const col = i % COLS;
@@ -142,8 +143,18 @@ export function FunField({ children }: { children: ReactNode }) {
       }
       draw();
       raf = still ? 0 : requestAnimationFrame(tick);
+      if (still) settle();
+    };
+    // The side blur steps aside while the field moves (v5.css) and returns once it has rested.
+    let rest = 0;
+    const settle = () => {
+      clearTimeout(rest);
+      rest = window.setTimeout(() => {
+        if (!raf && !dragging) document.documentElement.classList.remove('v5-field-moving');
+      }, 140);
     };
     const wake = () => {
+      document.documentElement.classList.add('v5-field-moving');
       if (raf) return;
       last = performance.now();
       raf = requestAnimationFrame(tick);
@@ -175,7 +186,6 @@ export function FunField({ children }: { children: ReactNode }) {
     draw();
 
     let pointer = -1;
-    let dragging = false;
     let dragged = false;
     let from = { x: 0, y: 0 };
     let trail: Array<{ x: number; y: number; t: number }> = [];
@@ -262,6 +272,7 @@ export function FunField({ children }: { children: ReactNode }) {
     addEventListener('resize', measure);
     return () => {
       cancelAnimationFrame(raf);
+      clearTimeout(rest);
       el.removeEventListener('pointerdown', down);
       el.removeEventListener('pointermove', drag);
       el.removeEventListener('pointerup', up);
@@ -293,7 +304,7 @@ export function FunField({ children }: { children: ReactNode }) {
 export function FieldEdges() {
   return (['bottom', 'left', 'right'] as const).map((side) => (
     <div key={side} className={`v5-edge v5-edge-side v5-edge-${side}`} aria-hidden="true">
-      {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
+      {[1, 2, 3].map((n) => (
         <span key={n} className={`v5-edge-blur-${n}`} />
       ))}
     </div>
