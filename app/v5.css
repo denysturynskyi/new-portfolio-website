@@ -114,14 +114,14 @@ body:has(.v5) {
   visibility: hidden;
 }
 
-/* Edge blur: progressive, 100 px deep (Denys, 2026-12-21), strongest at the screen's edge. No white.
+/* Edge blur: progressive, 120 px deep (Denys, 2026-12-27), strongest at the screen's edge. No white.
    The look of ponder.dk's eight stacked layers (0.5 to 25 px) in three: every backdrop blur is
    redone on each frame that something moves under it, so there are few of them and each one
    covers only the depth where it shows. */
 .v5-edge {
   position: fixed;
   inset: 0 0 auto;
-  height: 100px;
+  height: 120px;
   z-index: 30;
   pointer-events: none;
 }
@@ -136,17 +136,17 @@ body:has(.v5) {
 }
 .v5-edge-blur-1 {
   --blur: 2px;
-  --depth: 74%;
+  --depth: 100%;
   --full: 45%;
 }
 .v5-edge-blur-2 {
   --blur: 7px;
-  --depth: 52%;
+  --depth: 70%;
   --full: 50%;
 }
 .v5-edge-blur-3 {
   --blur: 20px;
-  --depth: 28%;
+  --depth: 38%;
   --full: 80%;
 }
 /* Header */
