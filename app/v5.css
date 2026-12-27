@@ -131,8 +131,8 @@ body:has(.v5) {
   height: var(--depth);
   -webkit-backdrop-filter: blur(var(--blur));
   backdrop-filter: blur(var(--blur));
-  -webkit-mask-image: linear-gradient(var(--edge-to, to top), transparent, #000 var(--full));
-  mask-image: linear-gradient(var(--edge-to, to top), transparent, #000 var(--full));
+  -webkit-mask-image: linear-gradient(to top, transparent, #000 var(--full));
+  mask-image: linear-gradient(to top, transparent, #000 var(--full));
 }
 .v5-edge-blur-1 {
   --blur: 2px;
@@ -149,57 +149,6 @@ body:has(.v5) {
   --depth: 28%;
   --full: 80%;
 }
-/* The infinite gallery on Fun has the same blur on the other three sides. */
-.v5-edge-bottom {
-  --edge-to: to bottom;
-  inset: auto 0 0;
-}
-.v5-edge-bottom > span {
-  inset: auto 0 0;
-}
-.v5-edge-left {
-  --edge-to: to left;
-  inset: 0 auto 0 0;
-  width: 100px;
-  height: auto;
-}
-.v5-edge-left > span {
-  inset: 0 auto 0 0;
-  width: var(--depth);
-  height: auto;
-}
-.v5-edge-right {
-  --edge-to: to right;
-  inset: 0 0 0 auto;
-  width: 100px;
-  height: auto;
-}
-.v5-edge-right > span {
-  inset: 0 0 0 auto;
-  width: var(--depth);
-  height: auto;
-}
-/* The layers fade one by one: opacity on their parent would switch the blur off while it runs. */
-.v5-edge-side > span {
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    opacity 160ms ease,
-    visibility 0s 160ms;
-}
-/* Only while the gallery rests: these three sides are its heaviest part to move. */
-:root.v5-field-open:not(.v5-field-moving) .v5-edge-side > span {
-  opacity: 1;
-  visibility: visible;
-  transition: opacity 420ms ease;
-}
-@media (max-width: 760px) {
-  .v5-edge-left,
-  .v5-edge-right {
-    width: 48px;
-  }
-}
-
 /* Header */
 .v5-header {
   position: fixed;

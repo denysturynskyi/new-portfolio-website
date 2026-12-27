@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { HoverIcon } from './hover-icon';
-import { FieldEdges, FunField, fieldNeighbours, openWith } from './v5-fun-field';
+import { FunField, fieldNeighbours, openWith } from './v5-fun-field';
 import { morph, snapshot, type FunSnapshot } from './v5-fun-morph';
 import { TYPE_STEP_MS, TypeText, typeLength } from './v5-type';
 import { about, filters, home, pageTitles, works, type Experience, type FunTile, type WorkCategory } from './v5-content';
@@ -1188,7 +1188,6 @@ export function FunGallery({ columns }: { columns: FunTile[][] }) {
           <FunParallax target="fun-grid" layout={view} />
         </>
       )}
-      <FieldEdges />
     </div>
   );
 }
