@@ -1,6 +1,7 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { HoverIcon } from './hover-icon';
+import { FunField, fieldNeighbours } from './v5-fun-field';
 import { TYPE_STEP_MS, TypeText, typeLength } from './v5-type';
 import { about, filters, home, pageTitles, works, type Experience, type FunTile, type WorkCategory } from './v5-content';
 import { portfolio } from './content';
@@ -1005,22 +1006,43 @@ export function FunParallax({ target, layout = '' }: { target: string; layout?: 
 }
 
 /* Fun page views (Figma 973:989): three columns (apps icon), four smaller columns (Denys's
-   4-column dot icon) and an infinite gallery (panorama icon) that is not built yet. The four
-   columns are dealt from the three-column order read row by row, so the photos stay mid-page. */
-type FunView = 'three' | 'four';
+   4-column dot icon) and the infinite gallery (panorama icon, FunField). Four columns take
+   the three-column order read row by row, so the photos stay mid-page. */
+type FunView = 'three' | 'four' | 'gallery';
 
-const FUN_VIEWS = [
+const FUN_VIEWS: Array<{ id: FunView; icon: 'apps' | 'columns' | 'panorama'; label: string }> = [
   { id: 'three', icon: 'apps', label: 'Three columns' },
   { id: 'four', icon: 'columns', label: 'Four columns' },
-  { id: 'gallery', icon: 'panorama', label: 'Infinite gallery, coming soon' },
-] as const;
+  { id: 'gallery', icon: 'panorama', label: 'Infinite gallery' },
+];
 
-function regroup(columns: FunTile[][], n: number) {
+function rowByRow(columns: FunTile[][]) {
   const rows = Math.max(...columns.map((c) => c.length));
   const flat: FunTile[] = [];
   for (let r = 0; r < rows; r++) for (const c of columns) if (c[r]) flat.push(c[r]);
+  return flat;
+}
+
+function regroup(columns: FunTile[][], n: number) {
   const out: FunTile[][] = Array.from({ length: n }, () => []);
-  flat.forEach((t, i) => out[i % n].push(t));
+  rowByRow(columns).forEach((t, i) => out[i % n].push(t));
+  return out;
+}
+
+/* Order for the infinite gallery: picks tiles one by one so that shots of the same project
+   (same label) and photos don't end up next to each other. */
+function spread(tiles: FunTile[]) {
+  const kind = (t: FunTile) => (t.size === 'vertical' ? 'photo' : t.label);
+  const left = [...tiles];
+  const out: FunTile[] = [];
+  while (left.length) {
+    const count = (t: FunTile) => left.filter((x) => kind(x) === kind(t)).length;
+    const near = fieldNeighbours(out.length, tiles.length).map((i) => out[i]).filter(Boolean).map(kind);
+    const free = left.filter((t) => !near.includes(kind(t)));
+    // The most common project first, so it doesn't pile up at the end.
+    const next = (free.length ? free : left).reduce((a, b) => (count(b) > count(a) ? b : a));
+    out.push(...left.splice(left.indexOf(next), 1));
+  }
   return out;
 }
 
@@ -1029,48 +1051,74 @@ export function FunGallery({ columns }: { columns: FunTile[][] }) {
   const root = useRef<HTMLDivElement>(null);
   const cols = view === 'four' ? regroup(columns, 4) : columns;
 
-  // The views differ in height and order, so a switch made mid-scroll restarts at the first row.
+  const tabs = useRef<HTMLDivElement>(null);
+  const tabsFrom = useRef<number | null>(null);
+  const leftGallery = useRef(false);
+
   const change = (next: FunView) => {
     if (next === view) return;
+    tabsFrom.current = tabs.current?.getBoundingClientRect().top ?? null;
+    leftGallery.current = view === 'gallery';
     setView(next);
-    const grid = root.current?.querySelector('#fun-grid');
-    if (!grid) return;
-    const start = grid.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(grid).scrollMarginTop);
-    if (scrollY > start) scrollTo({ top: start, behavior: 'instant' });
   };
+
+  useLayoutEffect(() => {
+    const el = tabs.current;
+    if (!el || tabsFrom.current === null) return;
+    // The column views differ in height and order, so a switch made mid-scroll restarts at the
+    // first row. The gallery hides the page, so leaving it always lands there.
+    const grid = root.current?.querySelector('.v5-fun');
+    if (grid) {
+      const start = grid.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(grid).scrollMarginTop);
+      if (leftGallery.current || scrollY > start) scrollTo({ top: start, behavior: 'instant' });
+    }
+    // The gallery pins the tabs under the header: they glide there instead of jumping.
+    const by = tabsFrom.current - el.getBoundingClientRect().top;
+    tabsFrom.current = null;
+    if (Math.abs(by) < 1 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    el.animate([{ transform: `translateY(${by}px)` }, { transform: 'none' }], {
+      duration: 420,
+      easing: 'cubic-bezier(0.23, 1, 0.32, 1)',
+    });
+  }, [view]);
 
   return (
     <div ref={root}>
-      <div className="v5-tabs v5-fun-tabs" role="tablist" aria-label="Gallery view">
-        {FUN_VIEWS.map((v) => {
-          const soon = v.id === 'gallery';
-          return (
-            <button
-              key={v.id}
-              type="button"
-              role="tab"
-              aria-selected={view === v.id}
-              aria-disabled={soon || undefined}
-              aria-label={v.label}
-              title={soon ? 'Coming soon' : undefined}
-              className="v5-tab v5-tab-icon"
-              onClick={() => v.id !== 'gallery' && change(v.id)}
-            >
-              <HoverIcon name={v.icon} trigger=".v5-tab" />
-            </button>
-          );
-        })}
-      </div>
-      <section id="fun-grid" className="v5-fun" data-view={view} aria-label="Side work" key={view}>
-        {cols.map((col, i) => (
-          <div key={i} className="v5-fun-col">
-            {col.map((tile) => (
-              <FunTileCard key={tile.id} tile={tile} />
-            ))}
-          </div>
+      <div ref={tabs} className="v5-tabs v5-fun-tabs" role="tablist" aria-label="Gallery view">
+        {FUN_VIEWS.map((v) => (
+          <button
+            key={v.id}
+            type="button"
+            role="tab"
+            aria-selected={view === v.id}
+            aria-label={v.label}
+            className="v5-tab v5-tab-icon"
+            onClick={() => change(v.id)}
+          >
+            <HoverIcon name={v.icon} trigger=".v5-tab" />
+          </button>
         ))}
-      </section>
-      <FunParallax target="fun-grid" layout={view} />
+      </div>
+      {view === 'gallery' ? (
+        <FunField>
+          {spread(rowByRow(columns)).map((tile) => (
+            <FunTileCard key={tile.id} tile={tile} />
+          ))}
+        </FunField>
+      ) : (
+        <>
+          <section id="fun-grid" className="v5-fun" data-view={view} aria-label="Side work" key={view}>
+            {cols.map((col, i) => (
+              <div key={i} className="v5-fun-col">
+                {col.map((tile) => (
+                  <FunTileCard key={tile.id} tile={tile} />
+                ))}
+              </div>
+            ))}
+          </section>
+          <FunParallax target="fun-grid" layout={view} />
+        </>
+      )}
     </div>
   );
 }

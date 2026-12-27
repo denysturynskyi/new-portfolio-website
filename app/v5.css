@@ -131,57 +131,81 @@ body:has(.v5) {
   z-index: 1;
   -webkit-backdrop-filter: blur(0.5px);
   backdrop-filter: blur(0.5px);
-  -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 12.5%, #000 25%, transparent 37.5%);
-  mask-image: linear-gradient(to top, transparent 0%, #000 12.5%, #000 25%, transparent 37.5%);
+  -webkit-mask-image: linear-gradient(var(--edge-to, to top), transparent 0%, #000 12.5%, #000 25%, transparent 37.5%);
+  mask-image: linear-gradient(var(--edge-to, to top), transparent 0%, #000 12.5%, #000 25%, transparent 37.5%);
 }
 .v5-edge-blur-2 {
   z-index: 2;
   -webkit-backdrop-filter: blur(0.390625px);
   backdrop-filter: blur(0.390625px);
-  -webkit-mask-image: linear-gradient(to top, transparent 12.5%, #000 25%, #000 37.5%, transparent 50%);
-  mask-image: linear-gradient(to top, transparent 12.5%, #000 25%, #000 37.5%, transparent 50%);
+  -webkit-mask-image: linear-gradient(var(--edge-to, to top), transparent 12.5%, #000 25%, #000 37.5%, transparent 50%);
+  mask-image: linear-gradient(var(--edge-to, to top), transparent 12.5%, #000 25%, #000 37.5%, transparent 50%);
 }
 .v5-edge-blur-3 {
   z-index: 3;
   -webkit-backdrop-filter: blur(0.78125px);
   backdrop-filter: blur(0.78125px);
-  -webkit-mask-image: linear-gradient(to top, transparent 25%, #000 37.5%, #000 50%, transparent 62.5%);
-  mask-image: linear-gradient(to top, transparent 25%, #000 37.5%, #000 50%, transparent 62.5%);
+  -webkit-mask-image: linear-gradient(var(--edge-to, to top), transparent 25%, #000 37.5%, #000 50%, transparent 62.5%);
+  mask-image: linear-gradient(var(--edge-to, to top), transparent 25%, #000 37.5%, #000 50%, transparent 62.5%);
 }
 .v5-edge-blur-4 {
   z-index: 4;
   -webkit-backdrop-filter: blur(1.5625px);
   backdrop-filter: blur(1.5625px);
-  -webkit-mask-image: linear-gradient(to top, transparent 37.5%, #000 50%, #000 62.5%, transparent 75%);
-  mask-image: linear-gradient(to top, transparent 37.5%, #000 50%, #000 62.5%, transparent 75%);
+  -webkit-mask-image: linear-gradient(var(--edge-to, to top), transparent 37.5%, #000 50%, #000 62.5%, transparent 75%);
+  mask-image: linear-gradient(var(--edge-to, to top), transparent 37.5%, #000 50%, #000 62.5%, transparent 75%);
 }
 .v5-edge-blur-5 {
   z-index: 5;
   -webkit-backdrop-filter: blur(3.125px);
   backdrop-filter: blur(3.125px);
-  -webkit-mask-image: linear-gradient(to top, transparent 50%, #000 62.5%, #000 75%, transparent 87.5%);
-  mask-image: linear-gradient(to top, transparent 50%, #000 62.5%, #000 75%, transparent 87.5%);
+  -webkit-mask-image: linear-gradient(var(--edge-to, to top), transparent 50%, #000 62.5%, #000 75%, transparent 87.5%);
+  mask-image: linear-gradient(var(--edge-to, to top), transparent 50%, #000 62.5%, #000 75%, transparent 87.5%);
 }
 .v5-edge-blur-6 {
   z-index: 6;
   -webkit-backdrop-filter: blur(6.25px);
   backdrop-filter: blur(6.25px);
-  -webkit-mask-image: linear-gradient(to top, transparent 62.5%, #000 75%, #000 87.5%, transparent 100%);
-  mask-image: linear-gradient(to top, transparent 62.5%, #000 75%, #000 87.5%, transparent 100%);
+  -webkit-mask-image: linear-gradient(var(--edge-to, to top), transparent 62.5%, #000 75%, #000 87.5%, transparent 100%);
+  mask-image: linear-gradient(var(--edge-to, to top), transparent 62.5%, #000 75%, #000 87.5%, transparent 100%);
 }
 .v5-edge-blur-7 {
   z-index: 7;
   -webkit-backdrop-filter: blur(12.5px);
   backdrop-filter: blur(12.5px);
-  -webkit-mask-image: linear-gradient(to top, transparent 75%, #000 87.5%, #000 100%);
-  mask-image: linear-gradient(to top, transparent 75%, #000 87.5%, #000 100%);
+  -webkit-mask-image: linear-gradient(var(--edge-to, to top), transparent 75%, #000 87.5%, #000 100%);
+  mask-image: linear-gradient(var(--edge-to, to top), transparent 75%, #000 87.5%, #000 100%);
 }
 .v5-edge-blur-8 {
   z-index: 8;
   -webkit-backdrop-filter: blur(25px);
   backdrop-filter: blur(25px);
-  -webkit-mask-image: linear-gradient(to top, transparent 87.5%, #000 100%);
-  mask-image: linear-gradient(to top, transparent 87.5%, #000 100%);
+  -webkit-mask-image: linear-gradient(var(--edge-to, to top), transparent 87.5%, #000 100%);
+  mask-image: linear-gradient(var(--edge-to, to top), transparent 87.5%, #000 100%);
+}
+
+/* The infinite gallery on Fun has the same blur on the other three sides. */
+.v5-edge-bottom {
+  --edge-to: to bottom;
+  inset: auto 0 0;
+}
+.v5-edge-left {
+  --edge-to: to left;
+  inset: 0 auto 0 0;
+  width: 100px;
+  height: auto;
+}
+.v5-edge-right {
+  --edge-to: to right;
+  inset: 0 0 0 auto;
+  width: 100px;
+  height: auto;
+}
+@media (max-width: 760px) {
+  .v5-edge-left,
+  .v5-edge-right {
+    width: 48px;
+  }
 }
 
 /* Header */
@@ -1017,9 +1041,6 @@ a:hover > .v5-arrow-xs {
   align-items: center;
   justify-content: center;
 }
-.v5-tab-icon[aria-disabled='true'] {
-  cursor: default;
-}
 .v5-fun {
   width: calc(100% - 40px);
   margin: 80px auto 0;
@@ -1114,6 +1135,58 @@ a:hover > .v5-arrow-xs {
     grid-template-columns: 1fr;
     row-gap: 32px;
   }
+}
+
+/* Infinite gallery (third Fun tab, app/v5-fun-field.tsx): fills the screen under the header and
+   the tabs. All horizontal cards are one size and all vertical cards are one size. */
+.v5-field {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  background: var(--white);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  animation: v5-fade 0.4s ease-out;
+}
+.v5-field[data-dragging] {
+  cursor: grabbing;
+}
+.v5-field-layer {
+  position: absolute;
+  inset: 0;
+}
+.v5-field-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(300px * var(--field-unit, 1));
+  will-change: transform;
+}
+.v5-field-card:has(.v5-fun-img-vertical) {
+  width: calc(225px * var(--field-unit, 1));
+}
+.v5-field .v5-fun-img img {
+  height: 100%;
+  margin-top: 0;
+}
+.v5-field[data-dragging] .v5-fun-tile {
+  pointer-events: none;
+}
+/* The page behind stays put and out of reach. */
+:root.v5-field-open {
+  overflow: hidden;
+}
+:root.v5-field-open :is(.v5-hero, .v5-about, .v5-footer) {
+  visibility: hidden;
+}
+:root.v5-field-open .v5-fun-tabs {
+  position: fixed;
+  left: 0;
+  right: 0;
+  margin-top: 0;
 }
 
 /* Case page (Figma "Case Active Lens AI" 936:689) */
