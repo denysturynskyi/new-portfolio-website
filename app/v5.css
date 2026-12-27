@@ -1002,8 +1002,13 @@ a:hover > .v5-arrow-xs {
 }
 
 /* Fun page: view tabs (Figma 973:1101), then three or four columns of tiles. */
+/* The tabs stick under the header (its buttons end at 48px) until the gallery ends. */
 .v5-fun-tabs {
-  margin-top: 160px;
+  position: sticky;
+  top: 56px;
+  z-index: 35; /* over the cards and the top blur, under the header */
+  width: fit-content;
+  margin: 160px auto 0;
 }
 .v5-tab-icon {
   width: 40px;
@@ -1018,6 +1023,7 @@ a:hover > .v5-arrow-xs {
 .v5-fun {
   width: calc(100% - 40px);
   margin: 80px auto 0;
+  scroll-margin-top: 108px;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   column-gap: 20px;

@@ -1026,9 +1026,21 @@ function regroup(columns: FunTile[][], n: number) {
 
 export function FunGallery({ columns }: { columns: FunTile[][] }) {
   const [view, setView] = useState<FunView>('three');
+  const root = useRef<HTMLDivElement>(null);
   const cols = view === 'four' ? regroup(columns, 4) : columns;
+
+  // The views differ in height and order, so a switch made mid-scroll restarts at the first row.
+  const change = (next: FunView) => {
+    if (next === view) return;
+    setView(next);
+    const grid = root.current?.querySelector('#fun-grid');
+    if (!grid) return;
+    const start = grid.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(grid).scrollMarginTop);
+    if (scrollY > start) scrollTo({ top: start, behavior: 'instant' });
+  };
+
   return (
-    <>
+    <div ref={root}>
       <div className="v5-tabs v5-fun-tabs" role="tablist" aria-label="Gallery view">
         {FUN_VIEWS.map((v) => {
           const soon = v.id === 'gallery';
@@ -1042,7 +1054,7 @@ export function FunGallery({ columns }: { columns: FunTile[][] }) {
               aria-label={v.label}
               title={soon ? 'Coming soon' : undefined}
               className="v5-tab v5-tab-icon"
-              onClick={() => !soon && setView(v.id)}
+              onClick={() => v.id !== 'gallery' && change(v.id)}
             >
               <HoverIcon name={v.icon} trigger=".v5-tab" />
             </button>
@@ -1059,6 +1071,6 @@ export function FunGallery({ columns }: { columns: FunTile[][] }) {
         ))}
       </section>
       <FunParallax target="fun-grid" layout={view} />
-    </>
+    </div>
   );
 }
