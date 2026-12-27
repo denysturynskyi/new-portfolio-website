@@ -172,8 +172,8 @@ export type FunTile = {
   id: string;
   label: string;
   image: string;
-  /** Height in the 1440 design: 'tall' 480px, 'medium' 400px, 'short' 340px, 'xtall' 560px. */
-  size: 'tall' | 'short' | 'medium' | 'xtall';
+  /** 'vertical' (3:4) is only for personal photos, 'horizontal' (4:3) only for Dribbble shots. */
+  size: 'vertical' | 'horizontal';
   href?: string;
 };
 
@@ -182,22 +182,20 @@ export const fun = {
   subtitle: 'When there’s nothing to do',
   columns: [
     [
-      { id: 'fairo', label: 'Instagram - Fairo App', image: '/assets/v5/fun-fairo.webp', size: 'tall', href: portfolio.instagram },
-      { id: 'neuro-core-1', label: 'Dribbble - Neuro Core', image: '/assets/v5/fun-neuro-core-1.webp', size: 'short', href: portfolio.dribbble },
-      { id: 'zorg', label: 'Behance - ZORG Biogas', image: '/assets/v5/fun-zorg.webp', size: 'xtall', href: 'https://www.behance.net/gallery/153038985/ZORG-Website-design' },
-      { id: 'parabole', label: 'Dribbble - Parabole', image: '/assets/v5/fun-parabole.webp', size: 'medium', href: 'https://dribbble.com/shots/27481338-Parabole-Website-Design-for-the-VR-headset-product' },
+      { id: 'office', label: 'Picture - Office', image: '/assets/v5/fun-photo-office.webp', size: 'vertical' },
+      { id: 'neuro-core-1', label: 'Dribbble - Neuro Core', image: '/assets/v5/fun-neuro-core-1.webp', size: 'horizontal', href: 'https://dribbble.com/shots/27615540-NeuroCore-Website-Design-For-The-AI-Sports-Company' },
+      { id: 'parabole', label: 'Dribbble - Parabole', image: '/assets/v5/fun-parabole.webp', size: 'horizontal', href: 'https://dribbble.com/shots/27481338-Parabole-Website-Design-for-the-VR-headset-product' },
     ],
     [
-      { id: 'neuro-core-2', label: 'Dribbble - Neuro Core', image: '/assets/v5/fun-neuro-core-1.webp', size: 'short', href: portfolio.dribbble },
-      { id: 'neuro-core-3', label: 'Dribbble - Neuro Core', image: '/assets/v5/fun-neuro-core-2.webp', size: 'short', href: portfolio.dribbble },
-      { id: 'cassiopeia', label: 'Dribbble - Cassiopeia', image: '/assets/v5/fun-cassiopeia.webp', size: 'tall', href: 'https://dribbble.com/shots/27485687-Cassiopeia-Website-Design-For-The-Premium-Private-Jet-Company' },
-      { id: 'world-of-heat', label: 'Behance - World of Heat', image: '/assets/v5/fun-world-of-heat.webp', size: 'medium', href: 'https://www.behance.net/gallery/144046905/World-of-Heat-Svit-Tepla' },
+      { id: 'cassiopeia', label: 'Dribbble - Cassiopeia', image: '/assets/v5/fun-cassiopeia.webp', size: 'horizontal', href: 'https://dribbble.com/shots/27485687-Cassiopeia-Website-Design-For-The-Premium-Private-Jet-Company' },
+      { id: 'street', label: 'Picture - Street', image: '/assets/v5/fun-photo-street.webp', size: 'vertical' },
+      { id: 'everglow', label: 'Dribbble - Everglow', image: '/assets/v5/fun-everglow.webp', size: 'horizontal', href: 'https://dribbble.com/shots/27611909-Everglow-Website-Design-For-The-Video-Production-Studio' },
     ],
     [
-      { id: 'neuro-core-4', label: 'Dribbble - Neuro Core', image: '/assets/v5/fun-neuro-core-2.webp', size: 'short', href: portfolio.dribbble },
-      { id: 'work-process', label: 'Picture - Work process', image: '/assets/v5/fun-work-process.webp', size: 'tall' },
-      { id: 'lexus', label: 'Behance - Lexus', image: '/assets/v5/fun-lexus.webp', size: 'short', href: 'https://www.behance.net/gallery/154946149/Lexus' },
-      { id: 'nova-node', label: 'Dribbble - NOVA Node', image: '/assets/v5/fun-nova-node.webp', size: 'xtall', href: 'https://dribbble.com/shots/27681045-NOVA-Node-Website-Design-For-The-Modular-Core' },
+      { id: 'neuro-core-2', label: 'Dribbble - Neuro Core', image: '/assets/v5/fun-neuro-core-2.webp', size: 'horizontal', href: 'https://dribbble.com/shots/27615543-NeuroCore-Website-Design-For-The-AI-Sports-Company' },
+      { id: 'opticargo', label: 'Dribbble - OptiCargo', image: '/assets/v5/fun-opticargo.webp', size: 'horizontal', href: 'https://dribbble.com/shots/27676260-OptiCargo-Website-Design-For-The-Logistic-Company' },
+      { id: 'work-process', label: 'Picture - Work process', image: '/assets/v5/fun-work-process.webp', size: 'vertical' },
+      { id: 'nova-node', label: 'Dribbble - NOVA Node', image: '/assets/v5/fun-nova-node.webp', size: 'horizontal', href: 'https://dribbble.com/shots/27681045-NOVA-Node-Website-Design-For-The-Modular-Core' },
     ],
   ] satisfies FunTile[][],
   note: {

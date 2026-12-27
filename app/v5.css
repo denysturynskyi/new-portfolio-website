@@ -1031,17 +1031,11 @@ a:hover > .v5-arrow-xs {
   border-radius: 8px;
   background: var(--grey-bg);
 }
-.v5-fun-img-tall {
-  aspect-ratio: 453 / 480;
+.v5-fun-img-vertical {
+  aspect-ratio: 3 / 4;
 }
-.v5-fun-img-short {
-  aspect-ratio: 453 / 340;
-}
-.v5-fun-img-medium {
-  aspect-ratio: 453 / 400;
-}
-.v5-fun-img-xtall {
-  aspect-ratio: 453 / 560;
+.v5-fun-img-horizontal {
+  aspect-ratio: 4 / 3;
 }
 .v5-fun-img img {
   /* Taller than the frame by 60px so the scroll parallax (--v5-py, +-30px) never shows an edge. */
