@@ -5,6 +5,7 @@ import { FunField, fieldNeighbours } from './v5-fun-field';
 import { TYPE_STEP_MS, TypeText, typeLength } from './v5-type';
 import { about, filters, home, pageTitles, works, type Experience, type FunTile, type WorkCategory } from './v5-content';
 import { portfolio } from './content';
+import { SignaturePad } from './signature-pad';
 
 /* Top-of-page progressive blur, as on ponder.dk: eight masked backdrop-blur layers. */
 export function ScrollEdge() {
@@ -140,7 +141,11 @@ export function ContactButton() {
   const toggle = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      // On low screens the panel scrolls; back at the top, or the button would stay scrolled away.
+      root.current?.scrollTo(0, 0);
+      return;
+    }
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setOpen(false);
@@ -203,6 +208,7 @@ export function ContactButton() {
             </dd>
           </div>
         </dl>
+        <SignaturePad />
         <dl className="v5-contact-list">
           <div>
             <dt>SM:</dt>
@@ -468,6 +474,11 @@ export function PencilTrail() {
 
     const move = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse') return;
+      // The drawing pad in Contact has its own ink.
+      if ((e.target as Element | null)?.closest?.('.sig')) {
+        leave();
+        return;
+      }
       target = { x: e.clientX, y: e.clientY + window.scrollY };
       if (!pen) pen = { ...target };
       start();

@@ -296,7 +296,8 @@ a.v5-nav-item:hover {
 }
 .v5-contact[data-open='true'] {
   width: 320px;
-  height: 246px;
+  height: min(485px, calc(100dvh - 24px));
+  overflow-y: auto;
 }
 .v5-contact-toggle {
   position: absolute;
@@ -2564,3 +2565,195 @@ a:hover > .v5-arrow-xs {
   }
 }
 
+
+/* ══ Signature pad (Contact panel, Figma 973:1135) ════════════
+   From Bencho (bencho.dev/blocks/signature), MIT; see app/signature-pad.tsx. */
+.sig-frame {
+  display: grid;
+  place-items: center;
+  margin: 0 -10px; /* wider than the text column by 10 on each side */
+}
+.sig {
+  position: relative;
+  flex: none;
+  /* folding into the pill, and opening back out: one long
+     quint-out glide, no overshoot — a card this size bouncing
+     read as a jolt, not a landing */
+  transition:
+    width 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: var(--r);
+  overflow: hidden;
+  background: var(--white);
+  color: var(--grey-700);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: crosshair;
+}
+.sig-ink {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+  color: var(--grey-700);
+  transition: color 260ms ease;
+}
+/* on its way: the ink settles to a soft tint of itself before
+   the pad folds it away */
+.sig[data-settled] .sig-ink {
+  color: color-mix(in srgb, var(--grey-700) 30%, var(--white));
+}
+.sig-line {
+  position: absolute;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.16;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
+.sig-hint {
+  position: absolute;
+  top: 140px;
+  left: 0;
+  right: 0;
+  font-size: 12px;
+  line-height: 16px;
+  pointer-events: none;
+  text-align: center;
+  opacity: 0.38;
+  transition: opacity 220ms ease;
+}
+/* The line and the hint only invite; the first touch clears the paper. */
+.sig[data-started] :is(.sig-hint, .sig-line) {
+  opacity: 0;
+}
+/* sent: the drawing shrinks WITH the card, on the same
+   curve, into the middle of the pill — and fades as it goes, so
+   by the time it would be too small to read it is gone */
+.sig[data-settled] {
+  cursor: default;
+}
+.sig-face {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  transition:
+    scale 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 420ms ease 220ms;
+}
+.sig[data-sent] .sig-face {
+  scale: 0.35;
+  opacity: 0;
+  transition:
+    scale 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 420ms ease 160ms;
+}
+.sig-said {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.sig-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  width: 100%;
+  justify-content: center;
+  font-size: 14px;
+  line-height: 20px;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+  /* in once the pill has nearly arrived */
+  animation: sig-said 320ms ease 420ms both;
+}
+.sig-check:not([data-ready]) {
+  visibility: hidden;
+}
+.sig-button {
+  position: absolute;
+  right: 10px;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: var(--inner);
+  background: var(--grey-bg);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--grey-600);
+  cursor: pointer;
+  opacity: 0;
+  scale: 0.95;
+  pointer-events: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    opacity 160ms ease,
+    scale 200ms var(--ease-out),
+    color 200ms ease;
+}
+.sig-clear {
+  top: 10px;
+}
+.sig-send {
+  bottom: 10px;
+}
+.sig[data-inked] .sig-button {
+  opacity: 1;
+  scale: 1;
+  pointer-events: auto;
+}
+/* "Sending..." stays readable while the ink softens. */
+.sig[data-settled]:not([data-sent]) .sig-send {
+  opacity: 1;
+  scale: 1;
+}
+.sig-button:hover {
+  color: var(--grey-700);
+}
+.sig[data-inked] .sig-button:active {
+  scale: 0.97;
+}
+:is(.sig-button, .sig-pill):focus-visible {
+  outline: 2px solid var(--grey-700);
+  outline-offset: -2px;
+}
+@keyframes sig-said {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sig,
+  .sig-face,
+  .sig[data-sent] .sig-face {
+    transition: none;
+  }
+}
+
+/* The page behind the emailed link. */
+.v5-drawing {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: var(--grey-bg);
+}
+.v5-drawing-card {
+  position: relative;
+  width: min(900px, 100%);
+  aspect-ratio: 300 / 179;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--white);
+  overflow: hidden;
+  color: var(--grey-500);
+}

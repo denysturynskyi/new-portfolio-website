@@ -636,3 +636,20 @@ export const PanoramaPanIcon = forwardRef<SVGSVGElement, SVGProps<SVGSVGElement>
     </svg>
   );
 });
+
+/** check-write (Gentleface, MIT): the tick writes itself from nothing, 0.55–1.3 s. */
+export const CHECK_TIMES = [0.55, 1.3] as const;
+
+const CHECK_KEYS = '0;0.136;0.2;0.232;0.234;0.309;0.311;0.364;0.386;0.477;1';
+
+export const CheckWriteIcon = forwardRef<SVGSVGElement, SVGProps<SVGSVGElement>>(function CheckWriteIcon(props, ref) {
+  return (
+    <svg ref={ref} {...svgBase} {...props}>
+      <path d="M2.5 8.5L5.5 11.5L12.5 4.5" pathLength="1">
+        <animate attributeName="stroke-dasharray" dur="2.2s" repeatCount="indefinite" keyTimes={CHECK_KEYS} values="1.05 2;1.05 2;.3 2;.14 2;0 2;0 2;.14 2;.3 2;.31 2;1.05 2;1.05 2" calcMode="spline" keySplines="0 0 1 1;.6 0 .9 .4;.6 0 .9 .4;0 0 1 1;0 0 1 1;0 0 1 1;.37 0 .63 1;0 0 1 1;.15 .75 .25 1;0 0 1 1" />
+        <animate attributeName="visibility" calcMode="discrete" dur="2.2s" repeatCount="indefinite" keyTimes="0;0.232;0.311" values="visible;hidden;visible" />
+        <animate attributeName="d" dur="2.2s" repeatCount="indefinite" keyTimes="0;0.436;0.482;0.545;1" values="M2.5 8.5L5.5 11.5L12.5 4.5;M2.5 8.5L5.5 11.5L12.5 4.5;M2.5 8.5L5.5 11.5L12.9 4.1;M2.5 8.5L5.5 11.5L12.5 4.5;M2.5 8.5L5.5 11.5L12.5 4.5" calcMode="spline" keySplines="0 0 1 1;.15 .75 .25 1;.37 0 .63 1;0 0 1 1" />
+      </path>
+    </svg>
+  );
+});
