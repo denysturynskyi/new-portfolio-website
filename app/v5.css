@@ -543,6 +543,58 @@ a.v5-nav-item:hover {
   line-height: 24px;
   color: var(--grey-700);
 }
+.v5-card-name h3 {
+  flex: none;
+}
+/* Industry tags opposite the title (Figma 975:1039). With a mouse they come in on hover; touch
+   screens have no hover, so there they stay visible. A tag that has no room drops to a second
+   line, which is cut off. */
+.v5-card-tags {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+  overflow: hidden;
+}
+.v5-card-tags > span {
+  height: 26px;
+  padding: 0 9px;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--grey-200);
+  border-radius: 4px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--grey-500);
+  white-space: nowrap;
+}
+@media (hover: hover) and (pointer: fine) {
+  .v5-card-tags > span {
+    opacity: 0;
+    transform: translateX(-6px);
+    transition:
+      opacity 140ms ease,
+      transform 140ms ease;
+  }
+  .v5-card a:is(:hover, :focus-visible) .v5-card-tags > span {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 220ms var(--ease-out),
+      transform 260ms var(--ease-out);
+  }
+  .v5-card a:hover .v5-card-tags > span + span {
+    transition-delay: 40ms;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
+  .v5-card-tags > span {
+    transform: none;
+  }
+}
 .v5-card-image {
   aspect-ratio: 690 / 500;
   border-radius: 8px;

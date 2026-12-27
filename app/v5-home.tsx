@@ -370,6 +370,11 @@ export function WorkGrid() {
                 <h3>
                   <TypeText text={w.title} />
                 </h3>
+                <span className="v5-card-tags">
+                  {w.tags.map((tag) => (
+                    <span key={tag}>{tag}</span>
+                  ))}
+                </span>
               </div>
               <div className="v5-card-image">
                 <img src={w.image} alt="" loading="lazy" />
