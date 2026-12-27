@@ -27,9 +27,6 @@ import { WEB3FORMS_KEY } from './header-email-button';
    Every segment is its own short curve with its own width. An
    SVG is crisp at any scale and its ink is currentColor. */
 
-/* where the line is, in the block's own pixels */
-const LINE_Y = 128;
-const INSET = 28;
 /* what the pad folds into */
 const PILL_W = 112;
 const PILL_H = 40;
@@ -318,9 +315,12 @@ export function SignaturePad({
             card: sent, it shrinks with the card into the pill's
             middle instead of being cut off by its edges */}
         <div className="sig-face" style={{ width: W, height: H }}>
-          <span className="sig-line" style={{ top: LINE_Y, left: INSET, right: INSET }} aria-hidden="true" />
           <span className="sig-hint" aria-hidden="true">
-            Draw something
+            <span>
+              Draw me a cat. Or a potato.
+              <br />
+              I won’t judge.
+            </span>
           </span>
           <Ink strokes={strokes.current} cut={cut ?? Infinity} label={inked ? 'Your drawing' : 'Empty drawing pad'} />
         </div>

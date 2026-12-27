@@ -2614,7 +2614,10 @@ a:hover > .v5-arrow-xs {
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
-  cursor: crosshair;
+  /* Gentleface "pencil" (solid, MIT) with a white outline for dark ink; the hot spot is its tip. */
+  cursor:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 24 24'%3E%3Cpath fill='%231f1f1f' stroke='%23fff' stroke-width='2' stroke-linejoin='round' paint-order='stroke' d='M14.97 4.47C15.228 4.211 15.524 4.01 15.86 3.865C16.223 3.707 16.604 3.629 17 3.629C17.396 3.629 17.777 3.707 18.14 3.865C18.476 4.01 18.772 4.211 19.03 4.47C19.289 4.728 19.49 5.024 19.635 5.36C19.793 5.723 19.871 6.104 19.871 6.5C19.871 6.896 19.793 7.277 19.635 7.64C19.49 7.976 19.289 8.272 19.03 8.53L11.061 16.5L7 12.439L14.97 4.47ZM9.852 17.413L4.335 20.171C4.15 20.263 3.959 20.277 3.763 20.212C3.566 20.146 3.422 20.021 3.329 19.835C3.276 19.729 3.25 19.617 3.25 19.5C3.25 19.383 3.276 19.271 3.329 19.165L6.087 13.648L9.852 17.413Z'/%3E%3C/svg%3E") 4 23,
+    crosshair;
 }
 .sig-ink {
   position: absolute;
@@ -2631,28 +2634,22 @@ a:hover > .v5-arrow-xs {
 .sig[data-settled] .sig-ink {
   color: color-mix(in srgb, var(--grey-700) 30%, var(--white));
 }
-.sig-line {
-  position: absolute;
-  height: 1px;
-  background: currentColor;
-  opacity: 0.16;
-  pointer-events: none;
-  transition: opacity 220ms ease;
-}
 .sig-hint {
   position: absolute;
-  top: 140px;
-  left: 0;
-  right: 0;
-  font-size: 12px;
-  line-height: 16px;
-  pointer-events: none;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-size: 14px;
+  line-height: 22px;
+  letter-spacing: -0.02em;
+  color: var(--grey-500);
   text-align: center;
-  opacity: 0.38;
+  pointer-events: none;
   transition: opacity 220ms ease;
 }
-/* The line and the hint only invite; the first touch clears the paper. */
-.sig[data-started] :is(.sig-hint, .sig-line) {
+/* The hint only invites; the first touch clears the paper. */
+.sig[data-started] .sig-hint {
   opacity: 0;
 }
 /* sent: the drawing shrinks WITH the card, on the same
