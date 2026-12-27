@@ -136,17 +136,17 @@ body:has(.v5) {
 }
 .v5-edge-blur-1 {
   --blur: 2px;
-  --depth: 100%;
+  --depth: 74%;
   --full: 45%;
 }
 .v5-edge-blur-2 {
   --blur: 7px;
-  --depth: 70%;
+  --depth: 52%;
   --full: 50%;
 }
 .v5-edge-blur-3 {
   --blur: 20px;
-  --depth: 38%;
+  --depth: 28%;
   --full: 80%;
 }
 /* Header */
