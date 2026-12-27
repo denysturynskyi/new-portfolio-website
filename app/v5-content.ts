@@ -97,7 +97,14 @@ export const about = {
       years: '2026 - 2026',
       logo: '/assets/v5/exp-afternow.png',
       summary:
-        'Joined Afternow for two months to take a client website from first concept to approved design. I shaped the concept, designed about 20 pages, built the design system, and made product visuals and an animation storyboard.',
+        'Joined Afternow for two months and took a client website from first concept to approved design.',
+      details: [
+        'Shaped the concept and designed UI for ~20 internal pages, so the site works as one clear story.',
+        'Built the design system from scratch to keep the design consistent and easy for developers to pick up.',
+        'Created product visuals and an animation storyboard to show the product in action.',
+        'Worked closely with the PM, developer, brand designer and design lead, and reviewed the build against the design during development.',
+        'Jumped in to support other active projects when the team needed an extra pair of hands.',
+      ],
     },
     {
       id: 'qream',
