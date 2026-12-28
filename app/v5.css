@@ -419,6 +419,16 @@ a.v5-nav-item:hover {
   display: block;
   will-change: transform;
 }
+/* Phones: the frame has the video's own 4:3, so the whole picture shows and nothing is left to move. */
+@media (max-width: 760px) {
+  .v5-showreel {
+    aspect-ratio: 4 / 3;
+  }
+  .v5-showreel-video {
+    height: 100%;
+    will-change: auto;
+  }
+}
 
 .v5-player {
   position: fixed;
