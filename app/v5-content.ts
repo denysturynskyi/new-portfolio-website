@@ -19,6 +19,9 @@ export type Work = {
   logoMono: string;
   /** Cover without its size ending: the files are `-1080.webp` and `-1800.webp`. */
   image: string;
+  /** The cover is separate layers: `-bg.webp` (first frame of the video), `-bg.mp4` (plays on hover)
+      and `-screen-1080/-1800.webp` (app screen on a transparent 2070x1500 canvas). */
+  layered?: boolean;
   categories: WorkCategory[];
   /** Two industry tags opposite the title, shown on hover (Figma 975:1039). */
   tags: [string, string];
@@ -32,7 +35,7 @@ export const works: Work[] = [
   { id: 'fairo', title: 'Fairo', logo: '/assets/v5/case-logo-raiffeisen.svg', logoMono: '/assets/v5/mono/fairo.svg', image: '/assets/v5/cover-fairo', categories: ['mobile-apps'], tags: ['Fintech', 'Accounting'], href: '/work/fairo' },
   { id: 'retireus', title: 'RetireUS', logo: '/assets/v5/case-logo-retireus.svg', logoMono: '/assets/v5/mono/retireus.svg', image: '/assets/v5/cover-retireus', categories: ['web-apps'], tags: ['Fintech', 'Retirement'], href: '/work/retireus' },
   { id: 'genfeed', title: 'genFEED', logo: '/assets/v5/case-logo-genfeed.png', logoMono: '/assets/v5/mono/genfeed.svg', image: '/assets/v5/cover-genfeed', categories: ['web-apps', 'mobile-apps'], tags: ['AI', 'Media'], href: '/work/genfeed' },
-  { id: 'cryptobiz', title: 'CryptoBiz', logo: '/assets/v5/logo-cryptobiz.svg', logoMono: '/assets/v5/mono/cryptobiz.svg', image: '/assets/v5/cover-cryptobiz', categories: ['web-apps', 'mobile-apps'], tags: ['Crypto', 'Media'], href: '/work/cryptobiz' },
+  { id: 'cryptobiz', title: 'CryptoBiz', logo: '/assets/v5/logo-cryptobiz.svg', logoMono: '/assets/v5/mono/cryptobiz.svg', image: '/assets/v5/cover-cryptobiz', layered: true, categories: ['web-apps', 'mobile-apps'], tags: ['Crypto', 'Media'], href: '/work/cryptobiz' },
   { id: 'viber', title: 'Viber', logo: '/assets/v5/case-logo-viber.svg', logoMono: '/assets/v5/mono/viber.svg', image: '/assets/v5/cover-viber', categories: ['websites'], tags: ['Messaging', 'B2B'] },
 ];
 
