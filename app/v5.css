@@ -1,0 +1,3347 @@
+/* Homepage V5 (Figma: Portfolio - 2026, "Homepage V5" 929:610, components 932:8458). Light only.
+   Fonts use display: block (and are preloaded in V5Shell): the page title sits on the curtain
+   from the first frame, and a frame in a fallback font reads as a flash. */
+@font-face {
+  font-family: 'Libre Baskerville';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('/assets/libre-baskerville-400-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Libre Baskerville';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('/assets/libre-baskerville-400-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Geist files are variable (100–900); allow Light (300) for the V5 body text. */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 300 500;
+  font-display: block;
+  src: url('/assets/geist-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 300 500;
+  font-display: block;
+  src: url('/assets/geist-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root:has(.v5) {
+  color-scheme: light;
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:has(.v5) {
+    scroll-behavior: auto;
+  }
+}
+body:has(.v5) {
+  background: #fff;
+}
+
+.v5 {
+  --white: #fff;
+  --grey-bg: #f7f7f7;
+  --grey-100: #f2f2f2;
+  --grey-200: #f0f0f0;
+  --grey-300: #e6e6e6;
+  --grey-400: #a6a6a6;
+  --grey-500: #808080;
+  --grey-600: #666666;
+  --grey-700: #1f1f1f;
+  /* Motion (Emil Kowalski's curves): strong ease-out for entering/UI, ease-in-out for on-screen moves. */
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  min-height: 100vh;
+  background: var(--white);
+  color: var(--grey-700);
+  font-family: 'Geist', system-ui, sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 15px;
+  line-height: 24px;
+}
+:where(.v5) a,
+:where(.v5) button {
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+}
+:where(.v5) button {
+  border: 0;
+  background: none;
+  padding: 0;
+}
+.v5 :is(a, button, [role='button']):focus-visible {
+  outline: 2px solid var(--grey-700);
+  outline-offset: 2px;
+}
+.v5 dl,
+.v5 dd {
+  margin: 0;
+}
+
+/* Undo the old homepage's element styles in globals.css. */
+.v5 main {
+  display: block;
+}
+.v5 .v5-footer {
+  border-top: 0;
+}
+
+/* Icons: SMIL icons stay hidden until paused at rest (see animated-icons.tsx). */
+.v5-icon,
+.v5-arrow-icon {
+  display: block;
+  flex: none;
+}
+.v5-icon:not([data-ready]),
+.v5-arrow-icon:not([data-ready]),
+.v5-xs-icon:not([data-ready]) {
+  visibility: hidden;
+}
+
+/* Edge blur: progressive, 120 px deep (Denys, 2026-12-27), strongest at the screen's edge. No white.
+   The look of ponder.dk's eight stacked layers (0.5 to 25 px) in three: every backdrop blur is
+   redone on each frame that something moves under it, so there are few of them and each one
+   covers only the depth where it shows. */
+.v5-edge {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 120px;
+  z-index: 30;
+  pointer-events: none;
+}
+.v5-edge > span {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--depth);
+  -webkit-backdrop-filter: blur(var(--blur));
+  backdrop-filter: blur(var(--blur));
+  -webkit-mask-image: linear-gradient(to top, transparent, #000 var(--full));
+  mask-image: linear-gradient(to top, transparent, #000 var(--full));
+}
+.v5-edge-blur-1 {
+  --blur: 2px;
+  --depth: 74%;
+  --full: 45%;
+}
+.v5-edge-blur-2 {
+  --blur: 7px;
+  --depth: 52%;
+  --full: 50%;
+}
+.v5-edge-blur-3 {
+  --blur: 20px;
+  --depth: 28%;
+  --full: 80%;
+}
+/* Header */
+.v5-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  height: 60px;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.v5-logo {
+  width: 200px;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--grey-700);
+  transition: color 240ms ease;
+}
+/* Over something dark (LogoTone in v5-home.tsx). */
+.v5-logo[data-tone='dark'] {
+  color: var(--white);
+}
+.v5-nav {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 2px;
+  border-radius: 8px;
+  background: var(--grey-bg);
+}
+.v5-nav-item {
+  height: 32px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--grey-600);
+  transition: color 0.2s;
+}
+.v5-nav-item[aria-current] {
+  color: var(--grey-700);
+}
+a.v5-nav-item:hover {
+  color: var(--grey-700);
+}
+/* Header nav: the section stretches under the cursor, like the Contact plate. The hovered item
+   widens, its neighbours a little; the text keeps its size. */
+.v5-nav {
+  transition: box-shadow 260ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .v5-nav:hover {
+    box-shadow: 0 0 0 2px var(--grey-bg);
+  }
+  .v5-nav-item:hover {
+    padding-inline: 16px;
+  }
+  .v5-nav-item:hover + .v5-nav-item,
+  .v5-nav-item:has(+ .v5-nav-item:hover) {
+    padding-inline: 12px;
+  }
+}
+.v5-nav-item[aria-disabled='true'] {
+  cursor: default;
+}
+.v5-header-end {
+  position: relative;
+  width: 200px;
+  height: 36px;
+}
+
+/* Contact: the button grows into the panel. */
+.v5-contact {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 115px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--grey-bg);
+  overflow: hidden;
+  transition: width 0.45s var(--ease), height 0.45s var(--ease);
+}
+.v5-contact[data-open='true'] {
+  width: 320px;
+  height: min(485px, calc(100dvh - 24px));
+  overflow-y: auto;
+}
+.v5-contact-toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 36px;
+  width: 115px;
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--grey-600); /* Button Contact, Default (Figma 932:8321) */
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.v5-contact:hover .v5-contact-toggle,
+.v5-contact-toggle:focus-visible {
+  color: var(--grey-700); /* Hover (932:8323) */
+}
+.v5-contact[data-open='true'] .v5-contact-toggle {
+  opacity: 0;
+  pointer-events: none;
+}
+.v5-contact-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 320px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.v5-contact[data-open='true'] .v5-contact-panel {
+  opacity: 1;
+  transition: opacity 0.3s 0.15s;
+}
+.v5-contact-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.v5-contact-title {
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: -0.02em;
+  color: var(--grey-700);
+}
+.v5-close {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 40px;
+  color: var(--grey-600);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.v5-close:hover {
+  color: var(--grey-700);
+}
+.v5-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--grey-600);
+}
+.v5-contact-list > div {
+  display: flex;
+  justify-content: space-between;
+  white-space: nowrap;
+}
+.v5-contact-sm {
+  display: flex;
+  gap: 12px;
+}
+.v5-text-link {
+  color: var(--grey-600);
+  transition: color 0.2s;
+}
+.v5-text-link:hover {
+  color: var(--grey-700);
+}
+
+/* Titles */
+.v5-ttl {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: center;
+}
+.v5-h {
+  margin: 0;
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--grey-700);
+}
+.v5-sub {
+  margin: 0;
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--grey-600);
+}
+
+/* Hero */
+.v5-hero {
+  width: min(690px, calc(100% - 40px));
+  margin: 0 auto;
+  padding-top: 248px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.v5-arrow-button {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 60px;
+  background: var(--grey-100);
+  color: var(--grey-600);
+  transition: color 0.2s;
+}
+.v5-arrow-button:hover {
+  color: var(--grey-700);
+}
+.v5-arrow-icon {
+  width: 12px;
+  height: 12px;
+}
+
+/* Showreel: 1400 × 800 frame (1440 screen), 4:3 video moves up while the frame passes the viewport. */
+.v5-showreel-wrap {
+  padding: 200px 20px 0;
+}
+.v5-showreel {
+  position: relative;
+  aspect-ratio: 1400 / 800;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #000;
+  cursor: pointer;
+  isolation: isolate;
+}
+/* Touch screens have no hover: keep the showreel button in the middle. */
+@media (hover: none) {
+  .v5-showreel .v5-card-cta {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .v5-showreel .v5-card-cta > span {
+    opacity: 1;
+    scale: 1;
+    filter: none;
+  }
+}
+.v5-showreel-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  will-change: transform;
+}
+/* Phones: the frame has the video's own 4:3, so the whole picture shows and nothing is left to move. */
+@media (max-width: 760px) {
+  .v5-showreel {
+    aspect-ratio: 4 / 3;
+  }
+  .v5-showreel-video {
+    height: 100%;
+    will-change: auto;
+  }
+}
+
+.v5-player {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 72px 20px 20px;
+  background: rgba(10, 10, 10, 0.82);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  animation: v5-fade 0.3s ease-out;
+}
+.v5-player-video {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100dvh - 92px);
+  border-radius: 8px;
+}
+.v5-player-close {
+  position: absolute;
+  top: 12px;
+  right: 20px;
+  cursor: pointer;
+}
+/* On a computer the video takes the whole height but 10px at the top and the bottom;
+   Close lies over it. */
+@media (min-width: 761px) {
+  .v5-player {
+    padding: 10px 20px;
+  }
+  .v5-player-video {
+    /* the showreel is 4:3; a window narrower than that keeps 20px at the sides instead */
+    height: min(100dvh - 20px, (100vw - 40px) * 0.75);
+    max-height: none;
+    aspect-ratio: 4 / 3;
+  }
+  .v5-player-close {
+    top: 22px;
+    right: 32px;
+  }
+}
+@keyframes v5-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Work */
+.v5-work {
+  padding: 240px 20px 0;
+  scroll-margin-top: -180px; /* a link to the cases skips the empty space above their title */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.v5-work-top {
+  width: min(690px, 100%);
+}
+.v5-tabs {
+  margin-top: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+.v5-tab {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: var(--grey-bg);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--grey-600);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.v5-tab:not([aria-selected='true']):hover {
+  color: var(--grey-700);
+}
+.v5-tab[aria-selected='true'] {
+  background: var(--grey-700);
+  color: var(--white);
+  cursor: default;
+}
+.v5-grid {
+  width: 100%;
+  margin-top: 200px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 20px;
+  row-gap: 58px;
+  animation: v5-fade 0.4s ease-out;
+}
+.v5-card > a {
+  display: block;
+}
+.v5-card-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 26px;
+  margin-bottom: 16px;
+}
+.v5-card-name img {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+/* Logo: grey by default, colour on hover (Denys, 2026-12-22). */
+.v5-card-logo {
+  position: relative;
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+.v5-card-logo img {
+  position: absolute;
+  inset: 0;
+  transition: opacity 200ms ease;
+}
+.v5-card-logo img + img {
+  opacity: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .v5-card > :is(a, div):hover .v5-card-logo img:first-child {
+    opacity: 0;
+  }
+  .v5-card > :is(a, div):hover .v5-card-logo img + img {
+    opacity: 1;
+  }
+}
+.v5-card-name h3 {
+  margin: 0;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--grey-700);
+}
+.v5-card-name h3 {
+  flex: none;
+}
+/* A card without a case page yet. With a mouse the glass button says it instead. */
+.v5-card-soon {
+  flex: none;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--grey-600);
+}
+@media (hover: hover) and (pointer: fine) {
+  .v5-card-soon {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+}
+/* Industry tags opposite the title (Figma 975:1039). With a mouse they come in on hover; touch
+   screens have no hover, so there they stay visible. A tag that has no room drops to a second
+   line, which is cut off. */
+.v5-card-tags {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+  overflow: hidden;
+}
+.v5-card-tags > span {
+  height: 26px;
+  padding: 0 9px;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--grey-200);
+  border-radius: 4px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--grey-600);
+  white-space: nowrap;
+}
+@media (hover: hover) and (pointer: fine) {
+  .v5-card-tags > span {
+    opacity: 0;
+    transform: translateX(-6px);
+    transition:
+      opacity 140ms ease,
+      transform 140ms ease;
+  }
+  .v5-card > :is(a, div):is(:hover, :focus-visible) .v5-card-tags > span {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 220ms var(--ease-out),
+      transform 260ms var(--ease-out);
+  }
+  .v5-card > :is(a, div):hover .v5-card-tags > span + span {
+    transition-delay: 40ms;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
+  .v5-card-tags > span {
+    transform: none;
+  }
+}
+.v5-card-image {
+  aspect-ratio: 690 / 500;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--grey-bg);
+}
+/* Glass button that follows the pointer over a case card (same build as the showreel one). */
+.v5-card-image {
+  position: relative;
+}
+.v5-card-cta {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  pointer-events: none;
+  will-change: transform;
+}
+.v5-card-cta > span {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 20px;
+  border-radius: 8px;
+  background: rgb(31 31 31 / 0.22);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 0 0 0.7px rgb(255 255 255 / 0.18);
+  color: #fff;
+  font-size: 14px;
+  line-height: 20px;
+  white-space: nowrap;
+  opacity: 0;
+  scale: 0.9;
+  filter: blur(2px);
+  transition:
+    opacity 160ms ease,
+    scale 160ms ease,
+    filter 160ms ease;
+}
+/* Darker on the case cards: their covers have white screens under the button. */
+.v5-card .v5-card-cta > span {
+  background: rgb(31 31 31 / 0.6);
+}
+[data-cta] > .v5-card-cta > span {
+  opacity: 1;
+  scale: 1;
+  filter: none;
+  transition:
+    opacity 220ms var(--ease-out),
+    scale 260ms var(--ease-out),
+    filter 220ms var(--ease-out);
+}
+.v5-card-image :is(img, video) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Layered cover (v5-card-cover.tsx): the video and the app screen lie over the still background. */
+.v5-card-shift {
+  position: relative;
+  height: 100%;
+}
+.v5-card-image :is(video, video + img, .v5-card-shift + img, .v5-card-waves, .v5-card-playing) {
+  position: absolute;
+  inset: 0;
+}
+/* Room for the scroll parallax (CardParallax): 3% of the height each way, plus a hair. */
+@media (min-width: 761px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .v5-card-shift {
+    scale: 1.065;
+    will-change: translate;
+  }
+  /* The Viber laptop almost touches the right edge, so the zoom grows to the left. */
+  .v5-card-shift[data-plain] {
+    transform-origin: 90% 50%;
+  }
+}
+.v5-card-waves {
+  width: 100%;
+  height: 100%;
+}
+/* Mouse only: without hover the picture would never move, so phones don't load it. */
+.v5-card-playing {
+  display: none;
+}
+.v5-card-playing > div {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 1.2% / 2.1%;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .v5-card-playing {
+    display: block;
+  }
+}
+.v5-card-image video {
+  opacity: 0;
+}
+.v5-card-image video[data-on] {
+  opacity: 1;
+}
+.v5-empty {
+  grid-column: 1 / -1;
+  margin: 0;
+  text-align: center;
+  color: var(--grey-600);
+}
+
+/* About */
+.v5-about {
+  width: min(580px, calc(100% - 40px));
+  margin: 0 auto;
+  padding-top: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  text-align: center;
+}
+.v5-about-text {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--grey-600);
+}
+.v5-about-text p {
+  margin: 0;
+}
+
+/* Footer */
+.v5-footer {
+  width: min(690px, calc(100% - 40px));
+  margin: 240px auto 0;
+  padding: 0 0 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  align-items: center;
+}
+.v5-social {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+.v5-button-grey {
+  height: 36px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  border-radius: 8px;
+  background: var(--grey-bg);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--grey-600);
+  transition: color 0.2s;
+}
+.v5-button-grey:hover {
+  color: var(--grey-700);
+}
+.v5-footer-name {
+  margin: 0;
+  color: var(--grey-600);
+}
+
+@media (max-width: 760px) {
+  .v5-logo,
+  .v5-header-end {
+    width: auto;
+  }
+  .v5-logo {
+    display: none;
+  }
+  .v5-header-end {
+    width: 111px;
+  }
+  .v5-contact[data-open='true'] {
+    width: min(320px, calc(100vw - 40px));
+  }
+  .v5-hero {
+    padding-top: 140px;
+  }
+  .v5-showreel-wrap {
+    padding-top: 80px;
+  }
+  .v5-work,
+  .v5-about {
+    padding-top: 120px;
+  }
+  .v5-work {
+    scroll-margin-top: -90px;
+  }
+  .v5-grid {
+    margin-top: 60px;
+    grid-template-columns: 1fr;
+    row-gap: 40px;
+  }
+  .v5-footer {
+    margin-top: 120px;
+  }
+}
+
+/* Figma corner smoothing 60% (iOS). Browsers with corner-shape get a squircle; the radius is
+   scaled up because a squircle corner reads tighter than a circular one. Others keep plain radii. */
+@supports (corner-shape: squircle) {
+  .v5-nav,
+  .v5-contact,
+  .v5-showreel,
+  .v5-play,
+  .v5-tab,
+  .v5-card-image,
+  .v5-button-grey,
+  .v5-player-video,
+  .v5-player-close {
+    corner-shape: squircle;
+    border-radius: 13px;
+  }
+  .v5-nav-item {
+    corner-shape: squircle;
+    border-radius: 10px;
+  }
+}
+
+/* Static film grain over the whole page. */
+.v5-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 210; /* above the preloader curtain too */
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.2 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
+}
+
+/* Pencil trail behind the cursor. */
+.v5-trail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 55;
+  pointer-events: none;
+}
+
+/* Small text button with a 20px round icon (Figma "Button white small" + "Button arrow xs"). */
+.v5-small-button {
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--grey-700);
+}
+.v5-arrow-xs {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 60px;
+  background: var(--grey-200);
+  color: var(--grey-600);
+  transition: color 0.2s;
+}
+.v5-small-button:hover .v5-arrow-xs,
+.v5-fun-tile:hover .v5-arrow-xs,
+a:hover > .v5-arrow-xs {
+  color: var(--grey-700);
+}
+.v5-xs-icon {
+  width: 12px;
+  height: 12px;
+}
+
+/* About page */
+.v5-logos {
+  width: min(590px, calc(100% - 40px));
+  margin: 200px auto 0;
+  padding: 4px 0;
+  overflow: hidden;
+  /* Soft edges, 60px each side (Figma 945:19073 / 945:19075). */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 60px, #000 calc(100% - 60px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 60px, #000 calc(100% - 60px), transparent);
+}
+/* Two copies of the set side by side; the track moves by one copy, then loops. */
+.v5-logos-track {
+  display: flex;
+  width: max-content;
+  animation: v5-marquee 28s linear infinite;
+}
+.v5-logos:hover .v5-logos-track {
+  animation-play-state: paused;
+}
+.v5-logos-set {
+  margin: 0;
+  padding: 0 40px 0 0;
+  list-style: none;
+  display: flex;
+  gap: 40px;
+}
+@keyframes v5-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v5-logos-track {
+    animation: none;
+  }
+}
+/* Each logo is a window onto one sprite (about-logos.svg), painted with the text colour. */
+.v5-logo-mark {
+  height: 16px;
+  background: var(--grey-400); /* #A6A6A6, Figma logowall 945:19071 */
+  -webkit-mask: url('/assets/v5/about-logos.svg') no-repeat;
+  mask: url('/assets/v5/about-logos.svg') no-repeat;
+  -webkit-mask-size: 534px 16px;
+  mask-size: 534px 16px;
+  transition: background-color 0.2s;
+}
+.v5-logo-mark:hover {
+  background: var(--grey-700);
+}
+.v5-experience {
+  width: calc(100% - 40px);
+  margin: 80px auto 0;
+}
+.v5-exp-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.v5-exp {
+  position: relative;
+  min-height: 192px;
+  padding: 20px 20px 60px;
+  border-radius: 8px;
+  background: var(--grey-bg);
+  display: grid;
+  /* The body column starts at the card's horizontal centre (Denys, 2026-12-21).
+     Equal halves of the content box with no gap; the side paddings match, so the split is the centre. */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.v5-exp-head {
+  padding-right: 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+.v5-exp-logo {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 4px;
+}
+.v5-exp-name {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.v5-exp-title {
+  margin: 0;
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 500;
+  color: var(--grey-700);
+}
+.v5-exp-years {
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--grey-600);
+}
+.v5-exp-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--grey-600);
+}
+.v5-exp-summary {
+  margin: 0;
+}
+/* "More": the extra points unfold (height via the grid row, 0fr → 1fr) and fade in a beat later.
+   Closing is a little quicker and the text fades first. */
+.v5-exp-more {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-bottom: -8px; /* no extra gap while folded */
+  transition: grid-template-rows 440ms var(--ease-in-out);
+}
+.v5-exp[data-open] .v5-exp-more {
+  grid-template-rows: 1fr;
+  transition-duration: 520ms;
+}
+.v5-exp-more-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+.v5-exp-details {
+  margin: 12px 0 20px;
+  padding: 20px 0 0 22.5px;
+  border-top: 1px solid var(--grey-300);
+  list-style: disc;
+  opacity: 0;
+  transform: translateY(-6px);
+  filter: blur(2px);
+  transition:
+    opacity 200ms ease,
+    transform 300ms var(--ease-out),
+    filter 200ms ease;
+}
+.v5-exp[data-open] .v5-exp-details {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition:
+    opacity 360ms ease 160ms,
+    transform 520ms var(--ease-out) 120ms,
+    filter 360ms ease 160ms;
+}
+
+/* Tech stack cards (Figma 945:18779). */
+.v5-stack-list {
+  width: min(590px, 100%);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+.v5-stack-card {
+  padding: 24px;
+  border-radius: 8px;
+  background: var(--grey-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.v5-stack-label {
+  margin: 0;
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 22px;
+  letter-spacing: -0.02em;
+  color: var(--grey-600);
+}
+.v5-stack-tools {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+.v5-stack-tools li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--grey-700);
+}
+.v5-stack-tools img {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+/* Fun page: view tabs (Figma 973:1101), then three or four columns of tiles. */
+.v5-fun-root {
+  display: flow-root; /* keeps the tabs' top margin inside, see FunGallery's minHeight */
+  overflow-anchor: none; /* the cards change places, so the browser must not chase one */
+}
+/* The tabs stick under the header (its buttons end at 48px) until the gallery ends. */
+.v5-fun-tabs {
+  position: sticky;
+  top: 56px;
+  z-index: 35; /* over the cards and the top blur, under the header */
+  width: fit-content;
+  margin: 160px auto 0;
+}
+.v5-tab-icon {
+  width: 40px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.v5-fun {
+  width: calc(100% - 40px);
+  margin: 80px auto 0;
+  scroll-margin-top: 108px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 20px;
+  align-items: start;
+}
+.v5-fun[data-view='four'] {
+  grid-template-columns: repeat(4, 1fr);
+}
+.v5-fun-col {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  will-change: transform;
+}
+.v5-fun-tile .v5-small-button {
+  font-size: 15px;
+  line-height: 24px;
+}
+.v5-fun-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.v5-fun-img {
+  display: block;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--grey-bg);
+}
+.v5-fun-img-vertical {
+  aspect-ratio: 3 / 4;
+}
+.v5-fun-img-horizontal {
+  aspect-ratio: 4 / 3;
+}
+.v5-fun-img img {
+  /* Zoomed in a little (--v5-fun-z) so the scroll parallax (--v5-py) never shows an edge. */
+  --v5-fun-z: 1.18;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: translate3d(0, var(--v5-py, 0px), 0) scale(calc(var(--v5-fun-z) * var(--v5-fun-s, 1)));
+  transition: --v5-fun-s 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.v5-fun-img-vertical img {
+  --v5-fun-z: 1.1;
+}
+@property --v5-fun-s {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 1;
+}
+.v5-fun-tile:hover .v5-fun-img img {
+  --v5-fun-s: 1.02;
+}
+
+@supports (corner-shape: squircle) {
+  .v5-exp,
+  .v5-fun-img {
+    corner-shape: squircle;
+    border-radius: 13px;
+  }
+}
+
+@media (max-width: 760px) {
+  .v5-logos {
+    margin-top: 80px;
+  }
+  .v5-experience {
+    margin-top: 40px;
+  }
+  .v5-exp {
+    grid-template-columns: 1fr;
+    row-gap: 16px;
+  }
+  .v5-exp-head {
+    padding-right: 0;
+  }
+  .v5-exp {
+    padding-bottom: 20px;
+    min-height: 0;
+  }
+  .v5-fun-tabs {
+    margin-top: 60px;
+  }
+  /* One column on phones: cards or the infinite gallery. */
+  .v5-fun-tabs .v5-tab[data-view='four'] {
+    display: none;
+  }
+  .v5-fun,
+  .v5-fun[data-view='four'] {
+    margin-top: 40px;
+    grid-template-columns: 1fr;
+    row-gap: 32px;
+  }
+}
+
+/* Infinite gallery (third Fun tab, app/v5-fun-field.tsx): fills the screen under the header and
+   the tabs. All horizontal cards are one size and all vertical cards are one size. */
+.v5-field {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  background: var(--white);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  animation: v5-field-in 360ms ease-out; /* only the sheet fades, the cards travel */
+}
+@keyframes v5-field-in {
+  from {
+    background-color: transparent;
+  }
+}
+.v5-field[data-dragging] {
+  cursor: grabbing;
+}
+.v5-field-layer {
+  position: absolute;
+  inset: 0;
+}
+.v5-field-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(300px * var(--field-unit, 1));
+  will-change: transform;
+}
+.v5-field-card:has(.v5-fun-img-vertical) {
+  width: calc(225px * var(--field-unit, 1));
+}
+.v5-field .v5-fun-img img {
+  --v5-fun-z: 1;
+}
+.v5-field[data-dragging] .v5-fun-tile {
+  pointer-events: none;
+}
+/* Map of the gallery (Figma 990:36538), computers only: the frame is the screen, the box is one
+   full set of cards. */
+.v5-field-map {
+  position: absolute;
+  bottom: 20px;
+  left: calc(50% - 80px);
+  box-sizing: border-box;
+  width: 160px;
+  height: 100px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: rgb(247 247 247 / 10%);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  cursor: grab;
+  touch-action: none;
+  animation: v5-field-map-in 360ms ease-out;
+}
+.v5-field-map:active {
+  cursor: grabbing;
+}
+@keyframes v5-field-map-in {
+  from {
+    opacity: 0;
+  }
+}
+/* The border sits on top, so the frame passes under it. */
+.v5-field-map::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid #e6e6e6;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.v5-field-map-corners i {
+  position: absolute;
+  box-sizing: border-box;
+  width: 8px;
+  height: 8px;
+  border: 0 solid #e6e6e6;
+}
+.v5-field-map-corners i:nth-child(1) {
+  top: 6px;
+  left: 6px;
+  border-width: 1px 0 0 1px;
+  border-top-left-radius: 2px;
+}
+.v5-field-map-corners i:nth-child(2) {
+  top: 6px;
+  right: 6px;
+  border-width: 1px 1px 0 0;
+  border-top-right-radius: 2px;
+}
+.v5-field-map-corners i:nth-child(3) {
+  bottom: 6px;
+  left: 6px;
+  border-width: 0 0 1px 1px;
+  border-bottom-left-radius: 2px;
+}
+.v5-field-map-corners i:nth-child(4) {
+  right: 6px;
+  bottom: 6px;
+  border-width: 0 1px 1px 0;
+  border-bottom-right-radius: 2px;
+}
+/* Four copies one map apart, so a frame that crosses an edge shows on both sides. */
+.v5-field-map-view {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.v5-field-map-view i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: 60px;
+  height: 40px;
+  border: 1px solid #e6e6e6;
+  border-radius: 2px;
+  background: var(--white);
+}
+.v5-field-map-view i:nth-child(2n) {
+  left: -160px;
+}
+.v5-field-map-view i:nth-child(n + 3) {
+  top: -100px;
+}
+@media (max-width: 760px) {
+  .v5-field-map {
+    display: none;
+  }
+}
+/* The page behind stays put and out of reach. */
+:root.v5-field-open {
+  overflow: hidden;
+}
+:root.v5-field-open :is(.v5-hero, .v5-about, .v5-footer) {
+  visibility: hidden;
+  transition: visibility 0s 360ms; /* once the gallery's sheet has covered them */
+}
+:root.v5-field-open .v5-fun-tabs {
+  position: fixed;
+  left: 0;
+  right: 0;
+  margin-top: 0;
+}
+
+/* Case page (Figma "Case Active Lens AI" 936:689) */
+.v5-case-hero {
+  width: calc(100% - 40px);
+  margin: 160px auto 0;
+  padding: 20px;
+  border-radius: 8px;
+  background: var(--grey-bg);
+}
+.v5-case-bar {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  height: 48px;
+}
+.v5-case-bar .v5-small-button {
+  height: 24px;
+  font-size: 15px;
+  line-height: 24px;
+}
+.v5-case-nav {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  height: 48px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 8px;
+  background: #fff;
+}
+.v5-case-nav-sep {
+  width: 2px;
+  height: 16px;
+  margin: 0 4px;
+  border-radius: 6px;
+  background: var(--grey-200);
+}
+/* Logo bar, Figma "Header nav / New" (945:18700): no plates, the case you are on in colour,
+   the others greyscale. Hover works like a dock (after dmcg.co): the logo grows and takes a
+   little more room, its neighbours grow slightly, and it gets its colour back. */
+.v5-case-nav-item {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  transition: width 260ms var(--ease-out);
+}
+.v5-case-nav-item img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  border-radius: 3px;
+  filter: grayscale(1);
+  transition:
+    transform 260ms var(--ease-out),
+    filter 200ms ease;
+}
+.v5-case-nav-item[aria-current] img {
+  filter: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .v5-case-nav-item:hover {
+    width: 48px;
+  }
+  .v5-case-nav-item:hover img {
+    transform: scale(1.34);
+    filter: none;
+  }
+  .v5-case-nav-item:hover + .v5-case-nav-item,
+  .v5-case-nav-item:has(+ .v5-case-nav-item:hover) {
+    width: 42px;
+  }
+  .v5-case-nav-item:hover + .v5-case-nav-item img,
+  .v5-case-nav-item:has(+ .v5-case-nav-item:hover) img {
+    transform: scale(1.06);
+  }
+}
+/* Shared glass label under the logo bar (after dmcg.co). The wrapper slides between logos; the
+   pill grows from a dot and resizes to the name. */
+.v5-case-nav-label {
+  position: absolute;
+  top: 56px;
+  left: 0;
+  pointer-events: none;
+  transition: transform 380ms var(--ease-out);
+}
+.v5-case-nav-label-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  translate: -50% 0;
+  height: 28px;
+  width: 24px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.55);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 0 0 0.7px rgb(0 0 0 / 0.06);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--grey-700);
+  white-space: nowrap;
+  opacity: 0;
+  scale: 0.6;
+  transform-origin: 50% 50%;
+  transition:
+    width 380ms var(--ease-out),
+    opacity 160ms ease,
+    scale 160ms ease;
+}
+.v5-case-nav-label[data-on] .v5-case-nav-label-pill {
+  opacity: 1;
+  scale: 1;
+  transition:
+    width 380ms var(--ease-out),
+    opacity 200ms var(--ease-out),
+    scale 300ms var(--ease-out);
+}
+.v5-case-nav-label-measure {
+  position: absolute;
+  visibility: hidden;
+  font-size: 12px;
+  white-space: nowrap;
+}
+@media (hover: none) {
+  .v5-case-nav-label {
+    display: none;
+  }
+}
+.v5-case-head {
+  width: min(690px, 100%);
+  margin: 100px auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.v5-case-hero-image {
+  margin-top: 100px;
+  aspect-ratio: 1360 / 700;
+  overflow: hidden;
+  border-radius: 4px;
+}
+.v5-case-hero-layers {
+  position: relative;
+  height: 100%;
+  will-change: transform; /* parallax, v5-hero-image.tsx */
+}
+.v5-case-hero-layers :is(img, video) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.v5-case-hero-layers video:not([data-on]) {
+  opacity: 0;
+}
+/* The cover's 2070x1500 canvas, centred. At this width the app window is 930 of 1360 px, as in Figma. */
+.v5-case-hero-screen {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 80.88%;
+  aspect-ratio: 2070 / 1500;
+  transform: translate(-50%, -50%);
+}
+.v5-case-hero-image[data-photo] .v5-case-hero-screen {
+  width: 100%;
+}
+.v5-case-hero-screen .v5-card-waves {
+  position: absolute;
+  inset: 0;
+}
+/* Phones: the whole cover, as on the homepage card, so the screen is not tiny. */
+@media (max-width: 760px) {
+  .v5-case-hero-image {
+    aspect-ratio: 2070 / 1500;
+  }
+  .v5-case-hero-image .v5-case-hero-screen {
+    width: 100%;
+  }
+}
+.v5-case {
+  width: min(926px, calc(100% - 40px));
+  margin: 100px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 100px;
+}
+.v5-case-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+.v5-case-section-intro {
+  gap: 80px;
+}
+.v5-case-text,
+.v5-case-cards,
+.v5-case-intro {
+  width: min(580px, 100%);
+}
+.v5-case-text {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.v5-case-h2 {
+  margin: 0;
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: -0.02em;
+  color: var(--grey-700);
+}
+.v5-case-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--grey-600);
+}
+.v5-case-body p,
+.v5-case-cards p {
+  margin: 0;
+}
+.v5-case-body .v5-case-lead {
+  color: var(--grey-700);
+}
+.v5-case-list {
+  margin: 0;
+  padding-left: 22.5px;
+  list-style: disc;
+}
+.v5-case-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  align-items: start;
+}
+.v5-case-cards[data-columns='3'] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.v5-case-card {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-radius: 8px;
+  background: var(--grey-bg);
+  color: var(--grey-600);
+}
+.v5-case-card .v5-case-card-title {
+  color: var(--grey-700);
+}
+.v5-case-image {
+  width: 100%;
+  aspect-ratio: 600 / 340;
+  overflow: hidden;
+  border-radius: 8px;
+}
+.v5-case-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.v5-case-image-cards {
+  align-items: stretch;
+}
+.v5-case-image-cards .v5-case-card {
+  padding: 8px 8px 16px;
+}
+.v5-case-image-cards .v5-case-card > p {
+  padding: 0 8px;
+}
+.v5-case-image-cards .v5-case-image {
+  margin-bottom: 12px;
+  border-radius: 4px;
+}
+.v5-case-flow {
+  --gap: 28px;
+  --line: var(--grey-400);
+  box-sizing: border-box;
+  width: min(580px, 100%);
+  margin: 0;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 64px var(--gap);
+  border-radius: 8px;
+  background: var(--grey-bg);
+  list-style: none;
+}
+.v5-case-flow li {
+  position: relative;
+  min-height: 96px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-radius: 4px;
+  background: var(--white);
+  color: var(--grey-600);
+}
+.v5-case-flow p {
+  margin: 0;
+}
+.v5-case-flow .v5-case-card-title {
+  color: var(--grey-700);
+}
+.v5-case-flow p:not(.v5-case-card-title) {
+  font-size: 14px;
+  line-height: 20px;
+}
+.v5-case-flow-arrow {
+  position: absolute;
+  top: calc(50% - 8px);
+  left: calc(100% + var(--gap) / 2 - 8px);
+  color: var(--line);
+}
+.v5-case-flow li:nth-child(3n) .v5-case-flow-arrow {
+  display: none;
+}
+/* From the middle of the third card, back under the row, to the middle of the next one. */
+.v5-case-flow-turn {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 50%;
+  width: calc(200% + 2 * var(--gap));
+  height: 44px;
+  color: var(--line);
+}
+.v5-case-flow-turn::before,
+.v5-case-flow-turn::after {
+  content: '';
+  position: absolute;
+  box-sizing: border-box;
+  border: 0 solid currentColor;
+}
+.v5-case-flow-turn::before {
+  inset: 0 0 50% 8px;
+  border-width: 0 1px 1px 0;
+  border-bottom-right-radius: 8px;
+}
+.v5-case-flow-turn::after {
+  top: calc(50% - 1px);
+  bottom: 2px;
+  left: 0;
+  width: 8px;
+  border-width: 1px 0 0 1px;
+  border-top-left-radius: 8px;
+}
+.v5-case-flow-turn-arrow {
+  position: absolute;
+  bottom: 0;
+  left: -7.5px;
+  transform: rotate(90deg);
+  clip-path: inset(0 0 0 55%); /* only the head: the line is drawn above */
+}
+.v5-case-images {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+.v5-case-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.v5-case-h1 {
+  margin: 0 0 8px;
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+  color: var(--grey-700);
+}
+.v5-case-intro p {
+  margin: 0;
+  color: var(--grey-600);
+}
+.v5-case-meta {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.v5-case-meta-row {
+  padding-top: 16px;
+  border-top: 1px solid var(--grey-300);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.v5-case-meta dt {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--grey-600);
+}
+.v5-case-meta dd {
+  margin: 4px 0 0;
+  color: var(--grey-700);
+}
+.v5-case-meta a {
+  text-decoration: underline;
+  text-decoration-skip-ink: none;
+}
+.v5-case-decision {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+.v5-case-decisions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+@supports (corner-shape: squircle) {
+  .v5-case-hero,
+  .v5-case-nav,
+  .v5-case-nav-item,
+  .v5-case-card,
+  .v5-case-flow,
+  .v5-case-image {
+    corner-shape: squircle;
+    border-radius: 13px;
+  }
+}
+
+@media (max-width: 760px) {
+  .v5-case-hero {
+    margin-top: 80px;
+    padding: 12px;
+  }
+  .v5-case-bar {
+    height: auto;
+    flex-wrap: wrap;
+    row-gap: 12px;
+  }
+  .v5-case-nav {
+    position: static;
+    transform: none;
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 4px;
+  }
+  .v5-case-nav-sep {
+    display: none;
+  }
+  .v5-case-head,
+  .v5-case-hero-image {
+    margin-top: 48px;
+  }
+  .v5-case {
+    margin-top: 60px;
+    gap: 72px;
+  }
+  /* Narrow cards wrap to different lengths; neighbours keep one height. */
+  .v5-case-cards {
+    align-items: stretch;
+  }
+  .v5-case-image-cards,
+  .v5-case-cards[data-columns='3'] {
+    grid-template-columns: 1fr;
+  }
+  .v5-case-flow {
+    padding: 16px;
+    grid-template-columns: 1fr;
+    row-gap: 32px;
+  }
+  .v5-case-flow li {
+    min-height: 0;
+  }
+  .v5-case-flow li:nth-child(n) .v5-case-flow-arrow {
+    display: block;
+    top: calc(100% + 8px);
+    left: calc(50% - 8px);
+    transform: rotate(90deg);
+  }
+  .v5-case-flow-turn {
+    display: none;
+  }
+}
+
+/* Case sidebar: section list on the left, sticky while the case scrolls. */
+.v5-case-wrap {
+  position: relative;
+}
+.v5-case-side {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 20px;
+  width: 160px;
+}
+.v5-case-side ol {
+  position: sticky;
+  top: 100px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.v5-case-side a {
+  display: block;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--grey-500); /* Denys's one exception to the Grey 600 rule */
+  transition: color 0.2s;
+}
+.v5-case-side a:hover,
+.v5-case-side a[aria-current] {
+  color: var(--grey-700);
+}
+.v5-case-section {
+  scroll-margin-top: 100px;
+}
+@media (max-width: 1279px) {
+  .v5-case-side {
+    display: none;
+  }
+}
+
+/* ---------- Motion ----------
+   Quiet and quick: things rise 12px and fade in once as they enter the viewport,
+   buttons give under the finger, pages cross-fade. Transform and opacity only. */
+@keyframes v5-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* First screen: title, subtitle and arrow come in one after another. */
+.v5-hero > .v5-arrow-button,
+.v5-case-head > .v5-arrow-button,
+.v5-hero .v5-ttl > *,
+.v5-case-head .v5-ttl > * {
+  animation: v5-rise 700ms var(--ease-out) both;
+}
+.v5-hero .v5-ttl > :nth-child(2),
+.v5-case-head .v5-ttl > :nth-child(2) {
+  animation-delay: 70ms;
+}
+.v5-hero > .v5-arrow-button,
+.v5-case-head > .v5-arrow-button {
+  animation-delay: 140ms;
+}
+.v5-case-hero-image {
+  animation: v5-rise 800ms 120ms var(--ease-out) both;
+}
+
+/* Scroll reveal. Hidden only once the script is ready, so nothing is lost without JS. */
+.v5-reveal-ready [data-reveal]:not([data-settled]) {
+  transition:
+    opacity 1000ms var(--ease-out),
+    transform 1100ms var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.v5-reveal-ready [data-reveal]:not([data-revealed]) {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+/* Press feedback on everything clickable. */
+.v5-button-grey,
+.v5-tab,
+.v5-nav-item,
+.v5-small-button,
+.v5-arrow-button,
+.v5-contact-toggle,
+.v5-player-close {
+  transition-property: transform, color, background-color, opacity, box-shadow;
+  transition-duration: 160ms, 200ms, 200ms, 200ms, 260ms;
+  transition-timing-function: var(--ease-out);
+}
+
+/* Hover: the plate grows a little around the text (a spread shadow in the plate's own colour),
+   the text keeps its size. Same feel as the case logo dock. */
+@media (hover: hover) and (pointer: fine) {
+  .v5-button-grey:hover,
+  .v5-tab:not([aria-selected='true']):hover,
+  .v5-contact:not([data-open='true']):hover,
+  .v5-ask:not([aria-current]):hover {
+    box-shadow: 0 0 0 2px var(--grey-bg);
+  }
+
+  .v5-arrow-button:hover {
+    box-shadow: 0 0 0 2px var(--grey-100);
+  }
+  .v5-small-button:hover .v5-arrow-xs,
+  .v5-fun-tile:hover .v5-arrow-xs,
+  a:hover > .v5-arrow-xs {
+    box-shadow: 0 0 0 2px var(--grey-200);
+  }
+}
+.v5-nav-item {
+  transition-property: transform, color, padding;
+  transition-duration: 160ms, 200ms, 320ms;
+  transition-timing-function: var(--ease-out);
+}
+.v5-contact {
+  transition:
+    width 0.45s var(--ease),
+    height 0.45s var(--ease),
+    box-shadow 260ms var(--ease-out);
+}
+.v5-arrow-xs {
+  transition:
+    color 0.2s,
+    box-shadow 260ms var(--ease-out);
+}
+.v5-button-grey:active,
+.v5-tab:not([aria-selected='true']):active,
+.v5-nav-item:active,
+.v5-small-button:active,
+.v5-arrow-button:active,
+.v5-contact-toggle:active,
+.v5-ask:not([aria-current]):active,
+.v5-chat-tip:active,
+.v5-chat-write:active,
+.v5-write-send:active,
+.v5-player-close:active {
+  transform: scale(0.97);
+}
+
+/* Work cards: the picture leans in a little on hover. */
+.v5-card-image :is(img, video, .v5-card-waves, .v5-card-playing) {
+  transition: transform 600ms var(--ease-out);
+}
+.v5-card-image video {
+  transition:
+    transform 600ms var(--ease-out),
+    opacity 200ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .v5-card > :is(a, div):hover .v5-card-image :is(img, video, .v5-card-waves, .v5-card-playing) {
+    transform: scale(1.02);
+  }
+}
+/* Sound waves on the Active Lens card: every bar starts from its drawn height. */
+@keyframes v5-card-play {
+  from { transform: scale(1); }
+  to { transform: scale(1.16); }
+}
+@keyframes v5-wave-a {
+  25% { transform: scaleY(0.45); }
+  60% { transform: scaleY(1.2); }
+}
+@keyframes v5-wave-b {
+  30% { transform: scaleY(1.25); }
+  70% { transform: scaleY(0.4); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .v5-card-waves rect {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: v5-wave-a 1200ms ease-in-out infinite paused;
+  }
+  .v5-card-waves rect:nth-child(2n) {
+    animation-name: v5-wave-b;
+  }
+  .v5-card-playing img {
+    transform-origin: 62% 40%;
+    animation: v5-card-play 7s ease-in-out infinite alternate paused;
+  }
+  .v5-card > :is(a, div):hover :is(.v5-card-waves rect, .v5-card-playing img) {
+    animation-play-state: running;
+  }
+}
+
+
+/* Pages cross-fade into each other (Chrome, Safari 18+). */
+
+@media (prefers-reduced-motion: reduce) {
+  .v5-hero > .v5-arrow-button,
+  .v5-case-head > .v5-arrow-button,
+  .v5-hero .v5-ttl > *,
+  .v5-case-head .v5-ttl > *,
+  .v5-case-hero-image {
+    animation: none;
+  }
+  .v5-exp-more,
+  .v5-exp-details {
+    transition-duration: 0ms !important;
+    transform: none !important;
+  }
+  .v5-reveal-ready [data-reveal]:not([data-revealed]) {
+    transform: none;
+  }
+  .v5-reveal-ready [data-reveal] {
+    transition: opacity 300ms ease;
+  }
+  .v5-card-image :is(img, video, .v5-card-waves, .v5-card-playing),
+  .v5-fun-img img {
+    transition: none;
+  }
+}
+
+/* ---------- Preloader and page transitions ----------
+   One curtain: a white sheet, a grey frame (the card's box-shadow, so it moves with a single
+   transform) and a title in the middle.
+   Intro (first page of a visit): 0–600ms name rises · 850ms frame opens past the edges while
+   the name fades · 1200ms the sheet fades and the rendered page shows through.
+   Page (any later page, or after a click): starts closed with the page title, opens at 150ms.
+   Leaving (click on a V5 link): sheet fades in, frame closes, new title rises, then navigate. */
+.v5 {
+  --preload: 1450ms;
+}
+:root[data-v5-load='page'] .v5 {
+  --preload: 560ms;
+}
+.v5-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  overflow: hidden;
+  background: var(--white);
+  pointer-events: none;
+}
+.v5-curtain-card {
+  position: absolute;
+  inset: 20px;
+  border-radius: 8px;
+  box-shadow: 0 0 0 60px var(--grey-bg);
+}
+.v5-curtain-txt {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(690px, calc(100% - 40px));
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: center;
+}
+.v5-curtain-txt > * {
+  margin: 0;
+}
+
+/* Preloader */
+.v5-preloader {
+  animation: v5-curtain-out 300ms var(--ease-out) calc(var(--preload) - 50ms) both;
+}
+.v5-preloader .v5-curtain-card {
+  animation: v5-curtain-open 500ms var(--ease-in-out) calc(var(--preload) - 400ms) both;
+}
+.v5-preloader .v5-curtain-txt {
+  animation: v5-fade-out 250ms var(--ease-out) calc(var(--preload) - 400ms) both;
+}
+.v5-preloader-intro > * {
+  animation: v5-rise 600ms var(--ease-out) both;
+}
+.v5-preloader-intro > :nth-child(2) {
+  animation-delay: 70ms;
+}
+.v5-preloader-page,
+:root[data-v5-load='page'] .v5-preloader-intro {
+  display: none;
+}
+:root[data-v5-load='page'] .v5-preloader-page {
+  display: flex;
+}
+/* Nothing on the curtain or the first screen moves until the fonts are in. */
+:root:not([data-v5-go]) .v5-ch,
+:root:not([data-v5-go]) .v5-preloader,
+:root:not([data-v5-go]) .v5-preloader *,
+:root:not([data-v5-go]) .v5-hero > .v5-arrow-button,
+:root:not([data-v5-go]) .v5-case-head > .v5-arrow-button,
+:root:not([data-v5-go]) .v5-hero .v5-ttl > *,
+:root:not([data-v5-go]) .v5-case-head .v5-ttl > *,
+:root:not([data-v5-go]) .v5-case-hero-image {
+  animation-play-state: paused;
+}
+
+/* Typing: letters fade in from a light blur, 18ms apart, no movement. */
+.v5-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.v5-word {
+  white-space: nowrap;
+}
+.v5-ch {
+  display: inline-block;
+  /* Safari paints a fading letter only inside its own box and cuts what hangs over it, such as the
+     tail of J. The padding gives it room, the margin keeps the layout as it was. */
+  padding: 0.25em;
+  margin: -0.25em;
+}
+@keyframes v5-type {
+  from {
+    opacity: 0;
+    filter: blur(2px);
+  }
+}
+/* Buttons, tabs, header nav, Contact and its links: on hover a light blur sweeps across the label from left to right. */
+@keyframes v5-blur-sweep {
+  50% {
+    opacity: 0.7;
+    filter: blur(1.2px);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .v5-contact-toggle:hover .v5-ch,
+  .v5-nav-item:not([aria-current]):hover .v5-ch,
+  .v5-ask:not([aria-current]):hover .v5-ch {
+    animation: v5-blur-sweep 520ms ease-in-out calc(var(--i) * 45ms) both;
+  }
+  /* The email and phone are long, so their letters follow each other faster. */
+  .v5-contact-list .v5-text-link:hover .v5-ch {
+    animation: v5-blur-sweep 520ms ease-in-out calc(var(--i) * 25ms) both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v5-contact-toggle:hover .v5-ch,
+  .v5-nav-item:hover .v5-ch,
+  .v5-contact-list .v5-text-link:hover .v5-ch,
+  .v5-ask:hover .v5-ch {
+    animation: none;
+  }
+}
+
+
+/* The page title, lifted to the middle of the curtain, types in (first page of a visit) and
+   slides down into its place as the curtain opens. */
+/* The title keeps its own layer from start to end, so its text is drawn the same way while it
+   moves and after it stops (no flash when the browser hands it back to the page). It sits above
+   the curtain only until the curtain has gone, then drops back under the header. */
+:root[data-v5-lift] .v5-hero .v5-ttl,
+:root[data-v5-lift] .v5-case-head .v5-ttl {
+  position: relative;
+  will-change: transform;
+  animation:
+    v5-land 700ms var(--ease-in-out) calc(var(--preload) - 400ms) both,
+    v5-above 1ms linear calc(var(--preload) + 300ms) backwards;
+}
+@keyframes v5-above {
+  from,
+  to {
+    z-index: 201;
+  }
+}
+:root[data-v5-lift] .v5-hero .v5-ttl > *,
+:root[data-v5-lift] .v5-case-head .v5-ttl > * {
+  animation: none;
+}
+:root[data-v5-lift][data-v5-load='intro'] .v5-hero .v5-ch,
+:root[data-v5-lift][data-v5-load='intro'] .v5-case-head .v5-ch {
+  animation: v5-type 320ms var(--ease-out) calc(120ms + var(--i) * 18ms) both;
+}
+:root[data-v5-lift] .v5-preloader .v5-curtain-txt {
+  display: none;
+}
+:root:not([data-v5-go]) .v5-hero .v5-ttl,
+:root:not([data-v5-go]) .v5-case-head .v5-ttl {
+  animation-play-state: paused;
+}
+@keyframes v5-land {
+  from {
+    transform: translateY(var(--lift-y, 0px));
+  }
+}
+
+/* Headings type in when their block scrolls into view (same letters as the page title). A block
+   that is only a title (Short note) types without rising; other blocks rise while their
+   heading types. */
+.v5-reveal-ready .v5-about > [data-reveal]:not([data-revealed]) {
+  opacity: 1;
+  transform: none;
+}
+.v5-reveal-ready [data-reveal]:not([data-revealed]) .v5-ch {
+  opacity: 0;
+}
+.v5-reveal-ready [data-revealed] .v5-ch {
+  animation: v5-type 320ms var(--ease-out) calc(var(--reveal-delay, 0ms) + 80ms + var(--type-after, 0ms) + var(--i) * var(--type-step, 18ms)) both;
+}
+/* Labels on buttons, tabs and links don't type when they appear, only on hover (below). */
+.v5-reveal-ready [data-revealed] :where(a, button, [role='tab']) .v5-ch,
+.v5-reveal-ready [data-revealed]:where(a, button, [role='tab']) .v5-ch {
+  animation: none;
+}
+
+/* Long texts have hundreds of letters: on phones they only fade, a blur on each one is heavy there. */
+@keyframes v5-type-plain {
+  from {
+    opacity: 0;
+  }
+}
+@media (pointer: coarse) {
+  .v5-reveal-ready [data-revealed] .v5-about-text .v5-ch,
+  .v5-reveal-ready .v5-about-text[data-revealed] .v5-ch {
+    animation-name: v5-type-plain;
+  }
+}
+.v5-about-text {
+  --type-step: 4ms;
+  --type-after: 350ms; /* starts as the title finishes */
+}
+
+/* Header and the case bar come in with the page title, after the curtain. */
+.v5-header > *,
+.v5-case-bar {
+  animation: v5-rise 700ms var(--ease-out) both;
+  animation-delay: calc(var(--preload) + var(--rise-step, 0ms));
+}
+.v5-header > :nth-child(2) {
+  --rise-step: 50ms;
+}
+.v5-header > :nth-child(3) {
+  --rise-step: 100ms;
+}
+:root:not([data-v5-go]) .v5-header > *,
+:root:not([data-v5-go]) .v5-case-bar {
+  animation-play-state: paused;
+}
+
+/* Leaving */
+.v5-leave {
+  z-index: 202; /* over the lifted title of the page being left */
+  visibility: hidden;
+  opacity: 0;
+}
+.v5-leave .v5-curtain-card {
+  transform: scale(1.12);
+}
+/* Leaving: the page simply fades out (like ponder.dk), then the curtain closes over the blank page.
+   --v5-leave-fade matches LEAVE_FADE_MS in v5-home.tsx. */
+:root {
+  --v5-leave-fade: 260ms;
+}
+:root[data-v5-leaving] .v5 > main,
+:root[data-v5-leaving] .v5 > .v5-footer,
+:root[data-v5-leaving] .v5-robot {
+  animation: v5-fade-out var(--v5-leave-fade) ease both;
+  pointer-events: none;
+}
+.v5-leave[data-on] {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  animation: v5-fade-in 220ms var(--ease-out) var(--v5-leave-fade) both;
+}
+.v5-leave[data-on] .v5-curtain-card {
+  animation: v5-curtain-close 520ms var(--ease-in-out) var(--v5-leave-fade) both;
+}
+.v5-leave[data-on] .v5-ch {
+  animation: v5-type 320ms var(--ease-out) calc(var(--v5-leave-fade) + 180ms + var(--i) * 18ms) both;
+}
+
+@keyframes v5-curtain-open {
+  to {
+    transform: scale(1.12);
+  }
+}
+@keyframes v5-curtain-close {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes v5-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes v5-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes v5-curtain-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* The page's own entrance waits for the preloader. */
+.v5-hero > .v5-arrow-button,
+.v5-case-head > .v5-arrow-button,
+.v5-hero .v5-ttl > *,
+.v5-case-head .v5-ttl > *,
+.v5-case-hero-image {
+  animation-delay: calc(var(--preload) + var(--rise-step, 0ms));
+}
+.v5-hero .v5-ttl > :nth-child(2),
+.v5-case-head .v5-ttl > :nth-child(2) {
+  --rise-step: 70ms;
+}
+.v5-hero > .v5-arrow-button,
+.v5-case-head > .v5-arrow-button {
+  --rise-step: 140ms;
+}
+.v5-case-hero-image {
+  --rise-step: 120ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v5 {
+    --preload: 500ms;
+  }
+  .v5-preloader .v5-curtain-card,
+  .v5-preloader .v5-curtain-txt,
+  .v5-preloader-intro > *,
+  .v5-header > *,
+  .v5-case-bar,
+  .v5-ch {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+  :root[data-v5-lift] .v5-hero .v5-ttl,
+  :root[data-v5-lift] .v5-case-head .v5-ttl {
+    animation: none;
+  }
+}
+
+/* Buttons and tabs: the blur sweep (see v5-blur-sweep). */
+@media (hover: hover) and (pointer: fine) {
+  :is(.v5-tab:not([aria-selected='true']), .v5-button-grey, .v5-small-button, .v5-fun-tile):hover .v5-ch {
+    animation: v5-blur-sweep 520ms ease-in-out calc(var(--i) * 45ms) both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.v5-tab:not([aria-selected='true']), .v5-button-grey, .v5-small-button, .v5-fun-tile):hover .v5-ch {
+    animation: none;
+  }
+}
+
+/* Work cards: the same blur sweep on the card title and on the glass button when the card is
+   hovered (also the showreel button). */
+@media (hover: hover) and (pointer: fine) {
+  .v5-card > :is(a, div):hover .v5-card-name .v5-ch,
+  .v5 [data-cta] > .v5-card-cta .v5-ch {
+    animation: v5-blur-sweep 520ms ease-in-out calc(var(--i) * 45ms) both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v5-card > :is(a, div):hover .v5-card-name .v5-ch,
+  .v5 [data-cta] > .v5-card-cta .v5-ch {
+    animation: none;
+  }
+}
+
+/* Header: nav and Ask AI sit together in the middle (Figma 945:19171). */
+.v5-header-mid {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.v5-ask {
+  height: 36px;
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 8px;
+  background: var(--grey-bg);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--grey-600);
+  transition:
+    transform 160ms var(--ease-out),
+    color 0.2s,
+    box-shadow 260ms var(--ease-out);
+}
+.v5-ask:hover,
+.v5-ask[aria-current] {
+  color: var(--grey-700);
+}
+.v5-ask[aria-current] {
+  cursor: default;
+}
+@media (max-width: 460px) {
+  .v5-ask {
+    padding: 8px 10px;
+  }
+  .v5-ask-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* Chat page (Figma 945:19157, 952:19774). One screen, no footer: the title on top, the dialog
+   in the middle, the composer 40px from the bottom. */
+.v5-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.v5-no-footer {
+  min-height: 0;
+}
+.v5 .v5-chat {
+  width: min(590px, calc(100% - 40px));
+  height: 100dvh;
+  padding: 140px 0 40px;
+  gap: 0;
+  align-items: stretch;
+}
+.v5-chat > .v5-ttl {
+  /* Margin, not padding: the preloader centres the title by its box, and padding would put it
+     16px off the curtain's title, so it jumped before moving up. */
+  margin-bottom: 32px;
+  text-align: center;
+}
+/* The keyboard is open on a phone (useKeyboardFit): the title gives its place to the dialog. */
+.v5 .v5-chat[data-keyboard] {
+  padding: 72px 0 12px;
+  touch-action: pinch-zoom;
+}
+.v5-chat[data-keyboard] > .v5-ttl {
+  /* Not display: none, or the title would type itself in again when the keyboard closes.
+     !important: the page entrance ([data-v5-lift]) keeps the title relative. */
+  position: absolute !important;
+  visibility: hidden;
+}
+.v5-chat[data-keyboard] :is(.v5-chat-list, textarea) {
+  touch-action: pan-y pinch-zoom;
+}
+/* iOS zooms the page in when a field with text under 16px gets focus. */
+@media (pointer: coarse) {
+  .v5-chat-composer textarea,
+  .v5-write-fields :is(input, textarea) {
+    font-size: 16px !important;
+  }
+}
+.v5-chat-body {
+  position: relative;
+  border-top: 1px solid var(--grey-200);
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.v5-chat-list {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 40px 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 32px, #000 calc(100% - 24px), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 32px, #000 calc(100% - 24px), transparent 100%);
+}
+.v5-chat-list::-webkit-scrollbar {
+  display: none;
+}
+/* Short dialogs sit at the bottom, next to the composer. */
+.v5-chat-list > :first-child {
+  margin-top: auto;
+}
+.v5-chat-turn {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.v5-chat-q {
+  align-self: flex-end;
+  max-width: 440px;
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--grey-bg);
+  color: var(--grey-700);
+  animation: v5-chat-in 360ms var(--ease-out) both;
+}
+.v5-chat-a {
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: v5-chat-in 480ms var(--ease-out) both;
+}
+.v5-chat-a p {
+  margin: 0;
+  color: var(--grey-700);
+}
+.v5-chat-a .v5-chat-source {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--grey-600);
+}
+@keyframes v5-chat-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(2px);
+  }
+}
+.v5-chat-wait {
+  height: 24px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: v5-chat-in 200ms var(--ease-out) both;
+}
+.v5-chat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 4px);
+  gap: 1.5px;
+  flex-shrink: 0;
+}
+.v5-chat-grid span {
+  width: 4px;
+  height: 4px;
+  border-radius: 1px;
+  background: var(--grey-700);
+  opacity: 0.15;
+  animation: v5-pixel-on 650ms ease-in-out infinite;
+}
+@keyframes v5-pixel-on {
+  0%,
+  55%,
+  100% {
+    opacity: 0.15;
+  }
+  20% {
+    opacity: 1;
+  }
+}
+.v5-chat-wait-label {
+  font-size: 15px;
+  line-height: 24px;
+  color: transparent;
+  background: linear-gradient(90deg, var(--grey-400) 35%, var(--grey-700) 50%, var(--grey-400) 65%) 0 0 / 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: v5-shimmer-text 1.4s linear infinite;
+}
+@keyframes v5-shimmer-text {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+.v5-chat-wait-time {
+  font-size: 13px;
+  line-height: 24px;
+  color: var(--grey-600);
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: reduce) {
+  .v5-chat-grid span,
+  .v5-chat-wait-label {
+    animation: none;
+  }
+  .v5-chat-wait-label {
+    color: var(--grey-600);
+  }
+}
+.v5-chat-write {
+  height: 28px;
+  padding: 4px 6px;
+  border: 1px solid var(--grey-300);
+  border-radius: 4px;
+  background: var(--white);
+  color: var(--grey-600);
+  line-height: 18px; /* the inner height, so the frame sits evenly around the text */
+  cursor: pointer;
+  vertical-align: baseline;
+  transition:
+    color 0.2s,
+    transform 160ms var(--ease-out);
+}
+.v5-chat-write:hover {
+  color: var(--grey-700);
+}
+.v5-chat-tips {
+  position: absolute;
+  inset: 40px 0 0;
+  align-content: flex-start;
+  overflow-y: auto; /* low windows: the ideas scroll instead of covering the field */
+  scrollbar-width: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.v5-chat-tip {
+  padding: 9px 16px;
+  border: 1px solid var(--grey-300);
+  border-radius: 8px;
+  background: var(--white);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--grey-600);
+  cursor: pointer;
+  animation: v5-chat-in 480ms var(--ease-out) both;
+  animation-delay: calc(var(--preload, 0ms) + 500ms);
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    transform 160ms var(--ease-out);
+}
+.v5-chat-tips li:nth-child(2) .v5-chat-tip { animation-delay: calc(var(--preload, 0ms) + 550ms); }
+.v5-chat-tips li:nth-child(3) .v5-chat-tip { animation-delay: calc(var(--preload, 0ms) + 600ms); }
+.v5-chat-tips li:nth-child(4) .v5-chat-tip { animation-delay: calc(var(--preload, 0ms) + 650ms); }
+:root:not([data-v5-go]) .v5-chat-tip {
+  animation-play-state: paused;
+}
+.v5-chat-tip:hover {
+  color: var(--grey-700);
+  border-color: var(--grey-400);
+}
+/* Little room over the keyboard: the ideas become one row right above the field and scroll sideways,
+   from one edge of the screen to the other. */
+.v5-chat[data-keyboard] .v5-chat-tips {
+  inset: auto -20px 12px;
+  padding: 0 20px;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  overflow: auto hidden;
+  overscroll-behavior: contain;
+  touch-action: pan-x pinch-zoom;
+}
+.v5-chat[data-keyboard] .v5-chat-tip {
+  white-space: nowrap;
+}
+.v5-chat-composer {
+  flex: none;
+  min-height: 50px;
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: var(--grey-100);
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    padding 200ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .v5-chat-composer:hover {
+    background: var(--grey-bg);
+    border-color: var(--grey-100);
+  }
+}
+/* Activated: the visitor is typing. Text turns dark, the dot becomes the send button. */
+.v5-chat-composer[data-active='true'] {
+  padding-right: 8px;
+  align-items: flex-start;
+  background: var(--grey-bg);
+  border-color: var(--grey-200);
+}
+.v5-chat-composer textarea {
+  flex: 1;
+  min-width: 0;
+  height: 24px;
+  max-height: 96px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  resize: none;
+  overflow-y: auto;
+  scrollbar-width: none;
+  font: inherit;
+  color: var(--grey-700);
+  caret-color: var(--grey-700);
+}
+.v5-chat-composer[data-active='true'] textarea {
+  margin-block: 4px; /* centred on the 32px button for one line, top-aligned for more */
+}
+.v5-chat-composer textarea::placeholder {
+  color: var(--grey-600);
+}
+.v5-chat-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--grey-400);
+}
+.v5-chat-send {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--grey-700);
+  color: var(--white);
+  cursor: pointer;
+  animation: v5-send-in 200ms var(--ease-out) both;
+  transition: transform 160ms var(--ease-out);
+}
+.v5-chat-send:active {
+  transform: scale(0.94);
+}
+.v5-chat-send:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+@keyframes v5-send-in {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+/* Robot with tea, bottom left. */
+.v5-robot {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  z-index: 5;
+  width: clamp(120px, calc((100vw - 630px) / 2), 240px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  cursor: pointer;
+  transform-origin: 50% 100%;
+  transition: transform 300ms var(--ease-out);
+  background: var(--white);
+  /* Soft edges: a blurred video picks up a grey rim at its box edge (Safari especially);
+     the mask fades the box edge out so no outline shows while the robots swap. */
+  -webkit-mask-image: radial-gradient(closest-side, #000 78%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 78%, transparent 100%);
+}
+.v5-robot video {
+  will-change: transform, opacity, filter;
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.06);
+  filter: blur(6px);
+  transition:
+    opacity 420ms ease,
+    transform 560ms var(--ease-out),
+    filter 420ms ease;
+}
+/* The robot that comes in zooms down from slightly larger and sharpens; the one leaving
+   zooms out the same way and blurs away, so the two never show as a hard cut. */
+.v5-robot video[data-on='true'] {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition:
+    opacity 420ms ease 120ms,
+    transform 640ms var(--ease-out) 80ms,
+    filter 480ms ease 120ms;
+}
+@media (hover: hover) and (pointer: fine) {
+  .v5-robot:hover {
+    transform: scale(0.95);
+  }
+}
+.v5-robot:active {
+  transform: scale(0.93);
+}
+@media (max-width: 900px) {
+  .v5-robot {
+    display: none;
+  }
+}
+
+/* "Write your message" popup (Figma 952:20201). */
+.v5-write {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 20px;
+  border: 0;
+  background: transparent;
+  place-items: center;
+}
+.v5-write[open] {
+  display: grid;
+}
+.v5-write::backdrop {
+  background: #0000000a;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.v5-write-card {
+  position: relative;
+  width: min(400px, 100%);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--grey-700);
+  font-family: 'Geist', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 24px;
+  animation: v5-write-in 260ms var(--ease-out) both;
+}
+@keyframes v5-write-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+.v5-write-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+.v5-write-head {
+  text-align: center;
+}
+.v5-write-head h2 {
+  margin: 0;
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+}
+.v5-write-head p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--grey-600);
+}
+.v5-write-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.v5-write-fields input,
+.v5-write-fields textarea {
+  width: 100%;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--grey-bg);
+  font: inherit;
+  color: var(--grey-700);
+  outline: 0;
+  resize: none;
+}
+.v5-write-fields textarea {
+  height: 92px;
+}
+.v5-write-fields :is(input, textarea)::placeholder {
+  color: var(--grey-600);
+}
+.v5-write-fields :is(input, textarea):focus-visible {
+  box-shadow: 0 0 0 1px var(--grey-300);
+}
+.v5-write-send {
+  align-self: center;
+  height: 36px;
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 8px;
+  background: var(--grey-bg);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--grey-700);
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  .v5-chat-q,
+  .v5-chat-a,
+  .v5-chat-tip,
+  .v5-write-card {
+    animation: none;
+  }
+  .v5-robot,
+  .v5-robot:hover,
+  .v5-robot video {
+    transform: none;
+  }
+}
+
+
+/* ══ Signature pad (Contact panel, Figma 973:1135) ════════════
+   From Bencho (bencho.dev/blocks/signature), MIT; see app/signature-pad.tsx. */
+.sig-frame {
+  display: grid;
+  place-items: center;
+  margin: 0 -10px; /* wider than the text column by 10 on each side */
+}
+.sig {
+  position: relative;
+  flex: none;
+  /* folding into the pill, and opening back out: one long
+     quint-out glide, no overshoot — a card this size bouncing
+     read as a jolt, not a landing */
+  transition:
+    width 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: var(--r);
+  overflow: hidden;
+  background: var(--white);
+  color: var(--grey-700);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  /* Gentleface "pencil" (solid, MIT) with a white outline for dark ink; the hot spot is its tip. */
+  cursor:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 24 24'%3E%3Cpath fill='%231f1f1f' stroke='%23fff' stroke-width='2' stroke-linejoin='round' paint-order='stroke' d='M14.97 4.47C15.228 4.211 15.524 4.01 15.86 3.865C16.223 3.707 16.604 3.629 17 3.629C17.396 3.629 17.777 3.707 18.14 3.865C18.476 4.01 18.772 4.211 19.03 4.47C19.289 4.728 19.49 5.024 19.635 5.36C19.793 5.723 19.871 6.104 19.871 6.5C19.871 6.896 19.793 7.277 19.635 7.64C19.49 7.976 19.289 8.272 19.03 8.53L11.061 16.5L7 12.439L14.97 4.47ZM9.852 17.413L4.335 20.171C4.15 20.263 3.959 20.277 3.763 20.212C3.566 20.146 3.422 20.021 3.329 19.835C3.276 19.729 3.25 19.617 3.25 19.5C3.25 19.383 3.276 19.271 3.329 19.165L6.087 13.648L9.852 17.413Z'/%3E%3C/svg%3E") 4 23,
+    crosshair;
+}
+.sig-ink {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+  color: var(--grey-700);
+  transition: color 260ms ease;
+}
+/* on its way: the ink settles to a soft tint of itself before
+   the pad folds it away */
+.sig[data-settled] .sig-ink {
+  color: color-mix(in srgb, var(--grey-700) 30%, var(--white));
+}
+.sig-hint {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-size: 14px;
+  line-height: 22px;
+  letter-spacing: -0.02em;
+  color: var(--grey-600);
+  text-align: center;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
+/* The hint only invites; the first touch clears the paper. */
+.sig[data-started] .sig-hint {
+  opacity: 0;
+}
+/* sent: the drawing shrinks WITH the card, on the same
+   curve, into the middle of the pill — and fades as it goes, so
+   by the time it would be too small to read it is gone */
+.sig[data-settled] {
+  cursor: default;
+}
+.sig-face {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  transition:
+    scale 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 420ms ease 220ms;
+}
+.sig[data-sent] .sig-face {
+  scale: 0.35;
+  opacity: 0;
+  transition:
+    scale 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 420ms ease 160ms;
+}
+.sig-said {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.sig-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  width: 100%;
+  justify-content: center;
+  font-size: 14px;
+  line-height: 20px;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+  /* in once the pill has nearly arrived */
+  animation: sig-said 320ms ease 420ms both;
+}
+.sig-check:not([data-ready]) {
+  visibility: hidden;
+}
+.sig-button {
+  position: absolute;
+  right: 10px;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: var(--inner);
+  background: var(--grey-bg);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--grey-600);
+  cursor: pointer;
+  opacity: 0;
+  scale: 0.95;
+  pointer-events: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    opacity 160ms ease,
+    scale 200ms var(--ease-out),
+    color 200ms ease;
+}
+.sig-clear {
+  top: 10px;
+}
+.sig-send {
+  bottom: 10px;
+}
+.sig[data-inked] .sig-button {
+  opacity: 1;
+  scale: 1;
+  pointer-events: auto;
+}
+/* "Sending..." stays readable while the ink softens. */
+.sig[data-settled]:not([data-sent]) .sig-send {
+  opacity: 1;
+  scale: 1;
+}
+.sig-button:hover {
+  color: var(--grey-700);
+}
+.sig[data-inked] .sig-button:active {
+  scale: 0.97;
+}
+:is(.sig-button, .sig-pill):focus-visible {
+  outline: 2px solid var(--grey-700);
+  outline-offset: -2px;
+}
+@keyframes sig-said {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sig,
+  .sig-face,
+  .sig[data-sent] .sig-face {
+    transition: none;
+  }
+}
+
+/* The page behind the emailed link. */
+.v5-drawing {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: var(--grey-bg);
+}
+.v5-drawing-card {
+  position: relative;
+  width: min(900px, 100%);
+  aspect-ratio: 300 / 179;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--white);
+  overflow: hidden;
+  color: var(--grey-600);
+}
+
+/* ══ Sizes of the header, buttons and tabs (Denys, 2026-12-28, Figma 932:8458) ════
+   Their text is Body L (15/24) and the header's plates are 40px high, on computers and phones. */
+.v5-header {
+  height: 64px;
+}
+.v5-header-mid {
+  gap: 8px;
+}
+.v5-nav {
+  height: 40px;
+  padding: 0 4px;
+}
+.v5-nav-item,
+.v5-ask,
+.v5-contact-toggle,
+.v5-contact-list,
+.v5-tab,
+.v5-card-cta > span,
+.v5-button-grey,
+.v5-small-button,
+.v5-write-send,
+.v5-write-head p,
+.v5-chat-tip {
+  font-size: 15px;
+  line-height: 24px;
+}
+.v5-exp-years {
+  font-size: 14px;
+  line-height: 20px;
+}
+.v5-tab {
+  height: 36px;
+}
+.v5-ask,
+.v5-button-grey,
+.v5-write-send {
+  height: 40px;
+  padding: 0 16px;
+}
+.v5-ask {
+  flex-direction: row-reverse; /* the icon follows the text */
+}
+.v5-header-end {
+  height: 40px;
+}
+.v5-contact,
+.v5-contact-toggle {
+  width: 111px;
+  height: 40px;
+}
+.v5-contact-toggle {
+  padding: 8px 16px;
+}
+.v5-contact[data-open='true'] {
+  width: min(340px, calc(100vw - 40px));
+  height: min(497px, calc(100dvh - 24px));
+}
+.v5-contact-panel {
+  width: min(340px, calc(100vw - 40px));
+}
+.sig-frame {
+  margin: 0;
+}
+/* What sticks under the header keeps its 8px from it. */
+.v5-fun-tabs {
+  top: 60px;
+}
+/* Narrow phones: the header's plates give up side padding, never the text size. */
+@media (max-width: 460px) {
+  .v5-ask {
+    padding: 0 12px;
+  }
+}
+@media (max-width: 384px) {
+  .v5-nav {
+    padding: 0 2px;
+  }
+  .v5-nav-item {
+    padding-inline: 6px;
+  }
+  /* The drawing card is 300px wide in code; the pen reads its real size, so it can be scaled. */
+  .sig-frame {
+    transform: scale(0.93);
+    transform-origin: 0 0;
+    margin: 0 -21px -13px 0;
+  }
+}
+@media (max-width: 359px) {
+  .v5-contact:not([data-open='true']),
+  .v5-contact-toggle,
+  .v5-header-end {
+    width: 71px;
+  }
+  .v5-contact-toggle {
+    padding: 8px;
+  }
+  .v5-contact-toggle .v5-icon {
+    display: none;
+  }
+  .sig-frame {
+    transform: scale(0.8);
+    margin: 0 -60px -36px 0;
+  }
+}
+
+/* Case page: "Up" button (Figma 994:36930). */
+.v5-up {
+  position: fixed;
+  right: 21px;
+  bottom: calc(21px + env(safe-area-inset-bottom, 0px));
+  z-index: 34; /* over the page, under the header */
+  /* 40px with its 1px white rim. The rim is a shadow, so on hover it moves out with the plate. */
+  height: 38px;
+  padding: 0 15px;
+  gap: 8px;
+  box-shadow: 0 0 0 0 var(--grey-bg), 0 0 0 1px var(--white);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition:
+    transform 200ms var(--ease-out),
+    opacity 200ms var(--ease-out),
+    visibility 0s 200ms,
+    color 200ms,
+    box-shadow 260ms var(--ease-out);
+}
+.v5-up[data-on] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .v5-up:hover {
+    box-shadow: 0 0 0 2px var(--grey-bg), 0 0 0 3px var(--white);
+  }
+}
+.v5-up[data-on]:active {
+  transform: scale(0.97);
+}
+@media (prefers-reduced-motion: reduce) {
+  .v5-up {
+    transform: none;
+  }
+}
