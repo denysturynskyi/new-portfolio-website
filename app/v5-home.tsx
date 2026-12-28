@@ -1,5 +1,5 @@
 'use client';
-import { CardCover } from './v5-card-cover';
+import { CardCover, CardParallax } from './v5-card-cover';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { HoverIcon } from './hover-icon';
 import { FunField, fieldNeighbours, openWith } from './v5-fun-field';
@@ -370,7 +370,7 @@ export function WorkGrid() {
           </button>
         ))}
       </div>
-      <div className="v5-grid" key={filter}>
+      <div className="v5-grid" id="work-grid" key={filter}>
         {shown.map((w) => {
           const inner = (
             <>
@@ -403,6 +403,7 @@ export function WorkGrid() {
         })}
         {shown.length === 0 && <p className="v5-empty">Nothing here yet.</p>}
       </div>
+      <CardParallax target="work-grid" layout={filter} />
     </>
   );
 }

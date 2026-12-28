@@ -678,9 +678,20 @@ a.v5-nav-item:hover {
   object-fit: cover;
 }
 /* Layered cover (v5-card-cover.tsx): the video and the app screen lie over the still background. */
-.v5-card-image > :is(video, img + video + img, .v5-card-waves, .v5-card-playing) {
+.v5-card-shift {
+  position: relative;
+  height: 100%;
+}
+.v5-card-image :is(video, video + img, .v5-card-shift + img, .v5-card-waves, .v5-card-playing) {
   position: absolute;
   inset: 0;
+}
+/* Room for the scroll parallax (CardParallax): 3% of the height each way, plus a hair. */
+@media (min-width: 761px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .v5-card-shift {
+    scale: 1.065;
+    will-change: translate;
+  }
 }
 .v5-card-waves {
   width: 100%;

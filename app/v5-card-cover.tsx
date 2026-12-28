@@ -45,16 +45,80 @@ function Picture({ base }: { base: string }) {
    video starts without a jump. It loads on the first hover and plays with a mouse only; when the
    pointer leaves, it slows to a stop and goes on from that frame next time. */
 export function CardCover({ work }: { work: Work }) {
-  if (!work.layered) return <Picture base={work.image} />;
-  return (
+  if (!work.layered) {
+    return (
+      <div className="v5-card-shift">
+        <Picture base={work.image} />
+      </div>
+    );
+  }
+  const background = (
     <>
       <img src={`${work.image}-bg.webp`} alt="" loading="lazy" />
       <CoverVideo src={`${work.image}-bg.mp4`} />
+    </>
+  );
+  const screen = (
+    <>
       <Picture base={`${work.image}-screen`} />
       {work.soundWaves && <SoundWaves />}
       {work.playing && <Playing {...work.playing} />}
     </>
   );
+  // On a photo the device is part of the background, so the screen has to move with it.
+  return work.photo ? (
+    <div className="v5-card-shift">
+      {background}
+      {screen}
+    </div>
+  ) : (
+    <>
+      <div className="v5-card-shift">{background}</div>
+      {screen}
+    </>
+  );
+}
+
+/* Light scroll parallax of the cards: the background lags behind the page by a few pixels while the
+   card crosses the window. v5.css zooms it just enough to hide the edges, on the same screens. */
+const SHIFT = 0.03; // of the card height, each way
+
+export function CardParallax({ target, layout }: { target: string; layout: string }) {
+  useEffect(() => {
+    const grid = document.getElementById(target);
+    if (!grid) return;
+    const layers = Array.from(grid.querySelectorAll<HTMLElement>('.v5-card-shift'));
+    const on = matchMedia('(min-width: 761px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      if (!on.matches) {
+        for (const layer of layers) layer.style.translate = '';
+        return;
+      }
+      // Read everything first, then write.
+      const boxes = layers.map((layer) => layer.parentElement!.getBoundingClientRect());
+      boxes.forEach(({ top, height }, i) => {
+        // -1 when the card is just below the window, 1 when it is just above.
+        const at = Math.max(-1, Math.min(1, (innerHeight - height - 2 * top) / (innerHeight + height)));
+        layers[i].style.translate = `0 ${(at * SHIFT * height).toFixed(2)}px`;
+      });
+    };
+    const queue = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    on.addEventListener('change', queue);
+    return () => {
+      cancelAnimationFrame(raf);
+      removeEventListener('scroll', queue);
+      removeEventListener('resize', queue);
+      on.removeEventListener('change', queue);
+    };
+  }, [target, layout]);
+  return null;
 }
 
 /* Lies exactly over the same picture on the screen layer, so nothing changes until it moves. */
