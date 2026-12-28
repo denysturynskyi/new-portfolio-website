@@ -17,21 +17,23 @@ export type Work = {
   logo: string;
   /** Grey logo shown by default (Figma 941:17615, variant New). */
   logoMono: string;
+  /** Cover without its size ending: the files are `-1080.webp` and `-1800.webp`. */
   image: string;
   categories: WorkCategory[];
   /** Two industry tags opposite the title, shown on hover (Figma 975:1039). */
   tags: [string, string];
-  /** Case page link. Leave empty while the card is a placeholder. */
+  /** Case page link. Without it the card says "Coming soon". */
   href?: string;
 };
 
-// The cases from the previous site (main), in the same order. Active Lens keeps its V5 image.
+// Order and covers by Denys, 2026-12-28. The case logo bar (CASE_LINKS in v5-case.tsx) has the same order.
 export const works: Work[] = [
-  { id: 'active-lens', title: 'Active Lens AI', logo: '/assets/v5/case-logo-active-lens.svg', logoMono: '/assets/v5/mono/active-lens.svg', image: '/assets/v5/work-active-lens.webp', categories: ['web-apps'], tags: ['AI', 'Productivity'], href: '/work/active-lens' },
-  { id: 'retireus', title: 'RetireUS', logo: '/assets/v5/case-logo-retireus.svg', logoMono: '/assets/v5/mono/retireus.svg', image: '/assets/v5/work-retireus.webp', categories: ['web-apps'], tags: ['Fintech', 'Retirement'], href: '/work/retireus' },
-  { id: 'genfeed', title: 'genFEED', logo: '/assets/v5/case-logo-genfeed.png', logoMono: '/assets/v5/mono/genfeed.svg', image: '/assets/v5/work-genfeed.webp', categories: ['web-apps', 'mobile-apps'], tags: ['AI', 'Media'], href: '/work/genfeed' },
-  { id: 'fairo', title: 'Fairo', logo: '/assets/v5/case-logo-raiffeisen.svg', logoMono: '/assets/v5/mono/fairo.svg', image: '/assets/v5/work-fairo.webp', categories: ['mobile-apps'], tags: ['Fintech', 'Accounting'], href: '/work/fairo' },
-  { id: 'cryptobiz', title: 'CryptoBiz', logo: '/assets/v5/logo-cryptobiz.svg', logoMono: '/assets/v5/mono/cryptobiz.svg', image: '/assets/v5/work-cryptobiz.webp', categories: ['web-apps', 'mobile-apps'], tags: ['Crypto', 'Media'], href: '/work/cryptobiz' },
+  { id: 'active-lens', title: 'Active Lens AI', logo: '/assets/v5/case-logo-active-lens.svg', logoMono: '/assets/v5/mono/active-lens.svg', image: '/assets/v5/cover-active-lens', categories: ['web-apps'], tags: ['AI', 'Productivity'], href: '/work/active-lens' },
+  { id: 'fairo', title: 'Fairo', logo: '/assets/v5/case-logo-raiffeisen.svg', logoMono: '/assets/v5/mono/fairo.svg', image: '/assets/v5/cover-fairo', categories: ['mobile-apps'], tags: ['Fintech', 'Accounting'], href: '/work/fairo' },
+  { id: 'retireus', title: 'RetireUS', logo: '/assets/v5/case-logo-retireus.svg', logoMono: '/assets/v5/mono/retireus.svg', image: '/assets/v5/cover-retireus', categories: ['web-apps'], tags: ['Fintech', 'Retirement'], href: '/work/retireus' },
+  { id: 'genfeed', title: 'genFEED', logo: '/assets/v5/case-logo-genfeed.png', logoMono: '/assets/v5/mono/genfeed.svg', image: '/assets/v5/cover-genfeed', categories: ['web-apps', 'mobile-apps'], tags: ['AI', 'Media'], href: '/work/genfeed' },
+  { id: 'cryptobiz', title: 'CryptoBiz', logo: '/assets/v5/logo-cryptobiz.svg', logoMono: '/assets/v5/mono/cryptobiz.svg', image: '/assets/v5/cover-cryptobiz', categories: ['web-apps', 'mobile-apps'], tags: ['Crypto', 'Media'], href: '/work/cryptobiz' },
+  { id: 'viber', title: 'Viber', logo: '/assets/v5/case-logo-viber.svg', logoMono: '/assets/v5/mono/viber.svg', image: '/assets/v5/cover-viber', categories: ['websites'], tags: ['Messaging', 'B2B'] },
 ];
 
 export const home = {

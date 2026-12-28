@@ -370,6 +370,7 @@ export function WorkGrid() {
                 <h3>
                   <TypeText text={w.title} />
                 </h3>
+                {w.href ? null : <span className="v5-card-soon">Coming soon</span>}
                 <span className="v5-card-tags">
                   {w.tags.map((tag) => (
                     <span key={tag}>{tag}</span>
@@ -377,14 +378,20 @@ export function WorkGrid() {
                 </span>
               </div>
               <div className="v5-card-image">
-                <img src={w.image} alt="" loading="lazy" />
-                {w.href ? <CardCta /> : null}
+                <img
+                  src={`${w.image}-1080.webp`}
+                  srcSet={`${w.image}-1080.webp 1080w, ${w.image}-1800.webp 1800w`}
+                  sizes="(max-width: 760px) 100vw, 50vw"
+                  alt=""
+                  loading="lazy"
+                />
+                <CardCta label={w.href ? undefined : 'Coming soon'} />
               </div>
             </>
           );
           return (
             <article className="v5-card" key={w.id}>
-              {w.href ? <a href={w.href}>{inner}</a> : inner}
+              {w.href ? <a href={w.href}>{inner}</a> : <div>{inner}</div>}
             </article>
           );
         })}
