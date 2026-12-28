@@ -2979,3 +2979,65 @@ a:hover > .v5-arrow-xs {
   overflow: hidden;
   color: var(--grey-600);
 }
+
+/* ══ Computer sizes of the header, buttons and tabs (Denys, 2026-12-28, Figma 932:8458) ════
+   Their text is Body L (15/24) and the header's plates are 40px high. Phones keep the smaller
+   sizes above, where the header has no room for more. */
+@media (min-width: 761px) {
+  .v5-header {
+    height: 64px;
+  }
+  .v5-header-mid {
+    gap: 8px;
+  }
+  .v5-nav {
+    height: 40px;
+    padding: 0 4px;
+  }
+  .v5-nav-item,
+  .v5-ask,
+  .v5-contact-toggle,
+  .v5-contact-list,
+  .v5-tab,
+  .v5-card-cta > span,
+  .v5-button-grey,
+  .v5-small-button,
+  .v5-write-send {
+    font-size: 15px;
+    line-height: 24px;
+  }
+  .v5-ask,
+  .v5-button-grey,
+  .v5-write-send {
+    height: 40px;
+    padding: 0 16px;
+  }
+  .v5-ask {
+    flex-direction: row-reverse; /* the icon follows the text */
+  }
+  .v5-header-end {
+    height: 40px;
+  }
+  .v5-contact,
+  .v5-contact-toggle {
+    width: 111px;
+    height: 40px;
+  }
+  .v5-contact-toggle {
+    padding: 8px 16px;
+  }
+  .v5-contact[data-open='true'] {
+    width: 340px;
+    height: min(497px, calc(100dvh - 24px));
+  }
+  .v5-contact-panel {
+    width: 340px;
+  }
+  .sig-frame {
+    margin: 0;
+  }
+  /* What sticks under the header keeps its 8px from it. */
+  .v5-fun-tabs {
+    top: 60px;
+  }
+}
