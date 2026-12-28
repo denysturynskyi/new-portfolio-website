@@ -248,8 +248,8 @@ export const chat = {
   limit: 5,
   tips: [
     'What has Denys worked on in AI?',
-    'How many years of experience does he have?',
     'What roles is he looking for?',
+    'How many years of experience does he have?',
     'What did he do at Fairo?',
   ],
 };
