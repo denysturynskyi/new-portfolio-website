@@ -39,7 +39,7 @@ function Images({ names, alt }: { names: string[]; alt: string }) {
 
 export default function GenFeedCase() {
   return (
-    <V5Shell current="work" path="/work/genfeed">
+    <V5Shell current="case" path="/work/genfeed">
       <CaseHero
         title="genFEED"
         subtitle="Platform for AI video creators"

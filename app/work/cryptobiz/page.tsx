@@ -37,7 +37,7 @@ function Images({ names, alt }: { names: string[]; alt: string }) {
 
 export default function CryptobizCase() {
   return (
-    <V5Shell current="work" path="/work/cryptobiz">
+    <V5Shell current="case" path="/work/cryptobiz">
       <CaseHero
         title="CryptoBiz"
         subtitle="Crypto news app"

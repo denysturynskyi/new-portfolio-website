@@ -51,7 +51,7 @@ function Decision({ lead, children, image }: { lead: string; children: React.Rea
 
 export default function RetireUsCase() {
   return (
-    <V5Shell current="work" path="/work/retireus">
+    <V5Shell current="case" path="/work/retireus">
       <CaseHero
         title="RetireUS"
         subtitle="Retirement planning platform"

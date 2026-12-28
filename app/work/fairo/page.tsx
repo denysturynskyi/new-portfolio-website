@@ -39,7 +39,7 @@ function Images({ names, alt }: { names: string[]; alt: string }) {
 
 export default function FairoCase() {
   return (
-    <V5Shell current="work" path="/work/fairo">
+    <V5Shell current="case" path="/work/fairo">
       <CaseHero
         title="Fairo"
         subtitle="Finance app for freelancers"

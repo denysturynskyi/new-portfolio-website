@@ -119,7 +119,8 @@ const NAV = [
   { id: 'fun', label: 'Fun', href: '/fun' },
 ] as const;
 
-export type NavId = (typeof NAV)[number]['id'] | 'chat';
+/** 'case' is a case page: it sits inside Work, so no item is active and Work leads back home. */
+export type NavId = (typeof NAV)[number]['id'] | 'chat' | 'case';
 
 export function HeaderNav({ current }: { current: NavId }) {
   return (
