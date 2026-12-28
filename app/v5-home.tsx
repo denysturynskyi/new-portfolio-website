@@ -72,10 +72,20 @@ export function LogoTone() {
       let n = 0;
       for (const f of [0.1, 0.5, 0.9]) {
         const x = box.left + box.width * f;
-        const hit = document.elementsFromPoint(x, y).find((e) => !e.closest(TONE_SKIP));
-        if (!hit) continue;
-        const l =
-          hit instanceof HTMLImageElement || hit instanceof HTMLVideoElement ? pixelLuma(hit, x, y, ctx) ?? colorLuma(hit) : colorLuma(hit);
+        const hits = document.elementsFromPoint(x, y).filter((e) => !e.closest(TONE_SKIP));
+        if (!hits.length) continue;
+        // Covers have layers: the first one that is not see-through at this point counts.
+        let l: number | null = null;
+        for (const hit of hits) {
+          if (!(hit instanceof HTMLImageElement || hit instanceof HTMLVideoElement)) {
+            // Boxes without a colour of their own around the layers.
+            if (hit.closest('.v5-case-hero-image, .v5-card-image')) continue;
+            break;
+          }
+          l = pixelLuma(hit, x, y, ctx);
+          if (l !== null) break;
+        }
+        l ??= colorLuma(hits[0]);
         sum += l;
         n += 1;
       }

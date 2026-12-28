@@ -41,7 +41,7 @@ export default function CryptobizCase() {
       <CaseHero
         title="CryptoBiz"
         subtitle="Crypto news app"
-        image={img('overview')}
+        work="cryptobiz"
         nav={<CaseNav cases={CASE_LINKS} current="cryptobiz" />}
       />
 

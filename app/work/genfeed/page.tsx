@@ -44,7 +44,7 @@ export default function GenFeedCase() {
         title="genFEED"
         subtitle="Platform for AI video creators"
         liveUrl={LIVE}
-        image={img('overview')}
+        work="genfeed"
         nav={<CaseNav cases={CASE_LINKS} current="genfeed" />}
       />
 

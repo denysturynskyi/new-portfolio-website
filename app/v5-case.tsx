@@ -1,6 +1,7 @@
 import { TypeText, typeLength } from './v5-type';
 import type { ReactNode } from 'react';
 import { HoverIcon } from './hover-icon';
+import { works } from './v5-content';
 import { CaseHeroImage } from './v5-hero-image';
 import { CaseNavLabel } from './v5-home';
 
@@ -56,15 +57,14 @@ export function CaseHero({
   title,
   subtitle,
   liveUrl,
-  image,
-  imagePosition,
+  work,
   nav,
 }: {
   title: string;
   subtitle: string;
   liveUrl?: string;
-  image: string;
-  imagePosition?: string;
+  /** Id of the case in `works` (v5-content.ts): the first visual is made of its cover. */
+  work: string;
   nav: ReactNode;
 }) {
   return (
@@ -101,7 +101,7 @@ export function CaseHero({
           <HoverIcon name="arrow-down" trigger=".v5-arrow-button" className="v5-arrow-icon" />
         </a>
       </div>
-      <CaseHeroImage src={image} position={imagePosition} />
+      <CaseHeroImage work={works.find((w) => w.id === work)!} />
     </section>
   );
 }

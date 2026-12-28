@@ -6,6 +6,28 @@ import type { Work } from './v5-content';
 const SIZES = '(max-width: 760px) 100vw, 50vw';
 const STOP = 450; // ms the background takes to slow down after the pointer leaves
 
+/* Slows a playing video to a stop. Returns a function that cancels it. */
+export function slowStop(video: HTMLVideoElement) {
+  let raf = 0;
+  if (video.paused) return () => {};
+  if (video.readyState < HTMLMediaElement.HAVE_FUTURE_DATA) {
+    video.pause();
+    return () => {};
+  }
+  const from = performance.now();
+  const slow = (now: number) => {
+    const rate = 1 - (now - from) / STOP;
+    if (rate <= 0.1) {
+      video.pause();
+      return;
+    }
+    video.playbackRate = Math.min(1, rate);
+    raf = requestAnimationFrame(slow);
+  };
+  raf = requestAnimationFrame(slow);
+  return () => cancelAnimationFrame(raf);
+}
+
 function Picture({ base }: { base: string }) {
   return (
     <img
@@ -66,7 +88,7 @@ const BARS: Array<[height: number, color: string]> = [
   [12.5, '#3ab4db'],
 ];
 
-function SoundWaves() {
+export function SoundWaves() {
   return (
     <svg className="v5-card-waves" viewBox="0 0 2070 1500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       {WAVES_X.map((x, wave) =>
@@ -97,33 +119,18 @@ function CoverVideo({ src }: { src: string }) {
     if (!video || !card) return;
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let raf = 0;
+    let cancel = () => {};
 
     const enter = (e: PointerEvent) => {
       if (!fine.matches || reduce.matches || e.pointerType !== 'mouse') return;
-      cancelAnimationFrame(raf);
+      cancel();
       video.playbackRate = 1;
       // Rejected when the pointer leaves before the video has loaded.
       video.play().catch(() => {});
     };
     const leave = () => {
-      cancelAnimationFrame(raf);
-      if (video.paused) return;
-      if (video.readyState < HTMLMediaElement.HAVE_FUTURE_DATA) {
-        video.pause();
-        return;
-      }
-      const from = performance.now();
-      const slow = (now: number) => {
-        const rate = 1 - (now - from) / STOP;
-        if (rate <= 0.1) {
-          video.pause();
-          return;
-        }
-        video.playbackRate = Math.min(1, rate);
-        raf = requestAnimationFrame(slow);
-      };
-      raf = requestAnimationFrame(slow);
+      cancel();
+      cancel = slowStop(video);
     };
     const show = () => {
       video.dataset.on = '';
@@ -133,7 +140,7 @@ function CoverVideo({ src }: { src: string }) {
     card.addEventListener('pointerleave', leave);
     video.addEventListener('playing', show);
     return () => {
-      cancelAnimationFrame(raf);
+      cancel();
       card.removeEventListener('pointerenter', enter);
       card.removeEventListener('pointerleave', leave);
       video.removeEventListener('playing', show);

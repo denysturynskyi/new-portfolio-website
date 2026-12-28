@@ -35,8 +35,7 @@ export default function ActiveLensCase() {
         title="Active Lens AI"
         subtitle="AI call assistant"
         liveUrl={LIVE}
-        image="/assets/v5/active-lens-hero.webp"
-        imagePosition="50% 4.8%"
+        work="active-lens"
         nav={<CaseNav cases={CASE_LINKS} current="active-lens" />}
       />
 

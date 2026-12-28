@@ -43,7 +43,7 @@ export default function FairoCase() {
       <CaseHero
         title="Fairo"
         subtitle="Finance app for freelancers"
-        image={img('overview')}
+        work="fairo"
         nav={<CaseNav cases={CASE_LINKS} current="fairo" />}
       />
 

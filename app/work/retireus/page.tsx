@@ -56,7 +56,7 @@ export default function RetireUsCase() {
         title="RetireUS"
         subtitle="Retirement planning platform"
         liveUrl={LIVE}
-        image={img('overview')}
+        work="retireus"
         nav={<CaseNav cases={CASE_LINKS} current="retireus" />}
       />
 

@@ -1401,12 +1401,46 @@ a:hover > .v5-arrow-xs {
   overflow: hidden;
   border-radius: 4px;
 }
-.v5-case-hero-image img {
+.v5-case-hero-layers {
+  position: relative;
+  height: 100%;
+  will-change: transform; /* parallax, v5-hero-image.tsx */
+}
+.v5-case-hero-layers :is(img, video) {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  will-change: transform; /* parallax, v5-hero-image.tsx */
+}
+.v5-case-hero-layers video:not([data-on]) {
+  opacity: 0;
+}
+/* The cover's 2070x1500 canvas, centred. At this width the app window is 930 of 1360 px, as in Figma. */
+.v5-case-hero-screen {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 80.88%;
+  aspect-ratio: 2070 / 1500;
+  transform: translate(-50%, -50%);
+}
+.v5-case-hero-image[data-photo] .v5-case-hero-screen {
+  width: 100%;
+}
+.v5-case-hero-screen .v5-card-waves {
+  position: absolute;
+  inset: 0;
+}
+/* Phones: the whole cover, as on the homepage card, so the screen is not tiny. */
+@media (max-width: 760px) {
+  .v5-case-hero-image {
+    aspect-ratio: 2070 / 1500;
+  }
+  .v5-case-hero-image .v5-case-hero-screen {
+    width: 100%;
+  }
 }
 .v5-case {
   width: min(926px, calc(100% - 40px));
