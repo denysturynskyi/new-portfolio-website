@@ -214,7 +214,7 @@ export default function ActiveLensCase() {
                   ]}
                 />
               </CaseText>
-              <CaseImage src={img('live-ai')} alt="Live AI during a call" />
+              <CaseImage src={img('live-ai-light')} alt="Live AI during a call" />
             </div>
             <div className="v5-case-decision">
               <CaseText>
@@ -266,9 +266,9 @@ export default function ActiveLensCase() {
             </p>
           </CaseText>
           <div className="v5-case-images">
-            <CaseImage src={img('final-1')} alt="Final design, screen 1" />
-            <CaseImage src={img('final-2')} alt="Final design, screen 2" />
-            <CaseImage src={img('final-3')} alt="Final design, screen 3" />
+            <CaseImage src={img('final-1-light')} alt="Final design, screen 1" />
+            <CaseImage src={img('final-2-light')} alt="Final design, screen 2" />
+            <CaseImage src={img('final-3-light')} alt="Final design, screen 3" />
           </div>
         </section>
 
