@@ -1005,9 +1005,10 @@ export function CardCta({ label = 'Read the story' }: { label?: string }) {
 /* Asks FunParallax to place everything at once instead of on the next frame. */
 const FUN_PLACE = 'v5-fun-place';
 
-/* Fun page scroll motion (after codrops "On-Scroll Columns & Rows"): while the grid crosses
-   the screen, column i drifts up by i * 10% of its own height, so the columns fall out of
-   step; each picture slides from up to +30px to -30px inside its frame while its card crosses the
+/* Fun page scroll motion (after codrops "On-Scroll Columns & Rows"): the columns fall out of
+   step while the grid crosses the screen and end on one line. Each one drifts up by as much as it
+   is taller than the shortest, and is there by the time the end of the grid comes into view.
+   Each picture slides from up to +30px to -30px inside its frame while its card crosses the
    screen. Linear and tied to scroll. Columns only when they sit side by side; nothing at all
    for reduced motion. */
 export function FunParallax({ target, layout = '' }: { target: string; layout?: string }) {
@@ -1023,10 +1024,16 @@ export function FunParallax({ target, layout = '' }: { target: string; layout?: 
       raf = 0;
       const vh = innerHeight;
       const g = grid.getBoundingClientRect();
-      const gp = clamp((vh - g.top) / (vh + g.height));
+      const heights = cols.map((col) => col.offsetHeight);
+      const low = Math.min(...heights);
+      const gp = clamp((vh - g.top) / low);
       cols.forEach((col, i) => {
-        col.style.transform = wide.matches && i ? `translate3d(0, ${-gp * i * 10}%, 0)` : '';
+        const drift = wide.matches ? (heights[i] - low) * gp : 0;
+        col.style.transform = drift ? `translate3d(0, ${-drift.toFixed(1)}px, 0)` : '';
       });
+      // The next section follows the columns where they end, not where the tallest one began.
+      const spare = wide.matches ? `${low - Math.max(...heights)}px` : '';
+      if (grid.style.marginBottom !== spare) grid.style.marginBottom = spare;
       for (const img of imgs) {
         const r = img.parentElement!.getBoundingClientRect();
         if (r.bottom < -100 || r.top > vh + 100) continue;
@@ -1051,6 +1058,7 @@ export function FunParallax({ target, layout = '' }: { target: string; layout?: 
       removeEventListener(FUN_PLACE, update);
       wide.removeEventListener('change', queue);
       cols.forEach((c) => (c.style.transform = ''));
+      grid.style.marginBottom = '';
       imgs.forEach((i) => i.style.removeProperty('--v5-py'));
     };
   }, [target, layout]);
@@ -1058,8 +1066,8 @@ export function FunParallax({ target, layout = '' }: { target: string; layout?: 
 }
 
 /* Fun page views (Figma 973:989): three columns (apps icon), four smaller columns (Denys's
-   4-column dot icon) and the infinite gallery (panorama icon, FunField). Four columns take
-   the three-column order read row by row, so the photos stay mid-page. */
+   4-column dot icon) and the infinite gallery (panorama icon, FunField). Both
+   run the same list down the columns, so the shots of a project stay together. */
 type FunView = 'three' | 'four' | 'gallery';
 
 const FUN_VIEWS: Array<{ id: FunView; icon: 'apps' | 'columns' | 'panorama'; label: string }> = [
@@ -1068,26 +1076,9 @@ const FUN_VIEWS: Array<{ id: FunView; icon: 'apps' | 'columns' | 'panorama'; lab
   { id: 'gallery', icon: 'panorama', label: 'Infinite gallery' },
 ];
 
-function rowByRow(columns: FunTile[][]) {
-  const rows = Math.max(...columns.map((c) => c.length));
-  const flat: FunTile[] = [];
-  for (let r = 0; r < rows; r++) for (const c of columns) if (c[r]) flat.push(c[r]);
-  return flat;
-}
-
-function regroup(columns: FunTile[][], n: number) {
-  const out: FunTile[][] = Array.from({ length: n }, () => []);
-  const flat = rowByRow(columns);
-  // Row by row, then the last third goes wherever the column ends highest once it has drifted up
-  // (FunParallax: 10% per column), so all columns end together.
-  const inRows = Math.floor((flat.length * 2) / 3 / n) * n;
-  const end = (c: FunTile[], i: number) =>
-    c.reduce((h, t) => h + (t.size === 'vertical' ? 4 / 3 : 3 / 4) + 0.2, 0) * (1 - i * 0.1);
-  flat.forEach((t, i) => {
-    const ends = out.map(end);
-    out[i < inRows ? i % n : ends.indexOf(Math.min(...ends))].push(t);
-  });
-  return out;
+function inColumns(tiles: FunTile[], starts: string[]) {
+  const at = [0, ...starts.map((id) => tiles.findIndex((t) => t.id === id)), tiles.length];
+  return at.slice(1).map((end, i) => tiles.slice(at[i], end));
 }
 
 /* Order for the infinite gallery: picks tiles one by one so that shots of the same project
@@ -1107,10 +1098,16 @@ function spread(tiles: FunTile[]) {
   return out;
 }
 
-export function FunGallery({ columns }: { columns: FunTile[][] }) {
+export function FunGallery({
+  tiles,
+  columnStarts,
+}: {
+  tiles: FunTile[];
+  columnStarts: { three: string[]; four: string[] };
+}) {
   const [view, setView] = useState<FunView>('three');
   const root = useRef<HTMLDivElement>(null);
-  const cols = view === 'four' ? regroup(columns, 4) : columns;
+  const cols = inColumns(tiles, view === 'four' ? columnStarts.four : columnStarts.three);
 
   const tabs = useRef<HTMLDivElement>(null);
   // Where the tabs and the cards were when the switch was pressed.
@@ -1137,7 +1134,7 @@ export function FunGallery({ columns }: { columns: FunTile[][] }) {
         const c = cards.get(tile.id);
         return c ? { x: (c.left + c.width / 2) / innerWidth, y: (c.top + c.height / 2) / innerHeight } : null;
       };
-      setFieldTiles(openWith(spread(rowByRow(columns)), at, innerWidth <= 760));
+      setFieldTiles(openWith(spread(tiles), at, innerWidth <= 760));
     }
     before.current = {
       tabsTop: tabs.current.getBoundingClientRect().top,
@@ -1155,7 +1152,7 @@ export function FunGallery({ columns }: { columns: FunTile[][] }) {
   const preload = () => {
     if (warm.current) return;
     warm.current = true;
-    for (const tile of columns.flat()) new Image().src = tile.image;
+    for (const tile of tiles) new Image().src = tile.image;
   };
 
   useLayoutEffect(() => {

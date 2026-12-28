@@ -14,7 +14,7 @@ export default function FunPage() {
         <SectionTitle title={fun.title} subtitle={fun.subtitle} as="h1" id="v5-fun-h" />
         <ScrollDownButton target="fun-grid" label="Scroll to pictures" />
       </section>
-      <FunGallery columns={fun.columns} />
+      <FunGallery tiles={fun.tiles} columnStarts={fun.columnStarts} />
       <NoteSection id="note" {...fun.note} />
     </V5Shell>
   );
