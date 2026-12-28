@@ -3114,6 +3114,9 @@ a:hover > .v5-arrow-xs {
     font-size: 14px;
     line-height: 20px;
   }
+  .v5-tab {
+    height: 36px;
+  }
   .v5-ask,
   .v5-button-grey,
   .v5-write-send {
