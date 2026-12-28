@@ -30,7 +30,20 @@ export function CardCover({ work }: { work: Work }) {
       <CoverVideo src={`${work.image}-bg.mp4`} />
       <Picture base={`${work.image}-screen`} />
       {work.soundWaves && <SoundWaves />}
+      {work.playing && <Playing {...work.playing} />}
     </>
+  );
+}
+
+/* Lies exactly over the same picture on the screen layer, so nothing changes until it moves. */
+function Playing({ src, box: [x, y, w, h] }: NonNullable<Work['playing']>) {
+  const pct = (part: number, whole: number) => `${((part / whole) * 100).toFixed(3)}%`;
+  return (
+    <div className="v5-card-playing" aria-hidden="true">
+      <div style={{ left: pct(x, 2070), top: pct(y, 1500), width: pct(w, 2070), height: pct(h, 1500) }}>
+        <img src={src} alt="" loading="lazy" />
+      </div>
+    </div>
   );
 }
 

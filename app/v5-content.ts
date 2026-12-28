@@ -24,6 +24,9 @@ export type Work = {
   layered?: boolean;
   /** Sound waves drawn over the screen layer, moving on hover (Active Lens records a live call). */
   soundWaves?: boolean;
+  /** A picture on the app screen that slowly zooms on hover, like a playing video (genFEED).
+      `box` is x, y, width, height in the cover's 2070x1500 canvas. */
+  playing?: { src: string; box: [number, number, number, number] };
   categories: WorkCategory[];
   /** Two industry tags opposite the title, shown on hover (Figma 975:1039). */
   tags: [string, string];
@@ -36,7 +39,7 @@ export const works: Work[] = [
   { id: 'active-lens', title: 'Active Lens AI', logo: '/assets/v5/case-logo-active-lens.svg', logoMono: '/assets/v5/mono/active-lens.svg', image: '/assets/v5/cover-active-lens', layered: true, soundWaves: true, categories: ['web-apps'], tags: ['AI', 'Productivity'], href: '/work/active-lens' },
   { id: 'fairo', title: 'Fairo', logo: '/assets/v5/case-logo-raiffeisen.svg', logoMono: '/assets/v5/mono/fairo.svg', image: '/assets/v5/cover-fairo', categories: ['mobile-apps'], tags: ['Fintech', 'Accounting'], href: '/work/fairo' },
   { id: 'retireus', title: 'RetireUS', logo: '/assets/v5/case-logo-retireus.svg', logoMono: '/assets/v5/mono/retireus.svg', image: '/assets/v5/cover-retireus', categories: ['web-apps'], tags: ['Fintech', 'Retirement'], href: '/work/retireus' },
-  { id: 'genfeed', title: 'genFEED', logo: '/assets/v5/case-logo-genfeed.png', logoMono: '/assets/v5/mono/genfeed.svg', image: '/assets/v5/cover-genfeed', categories: ['web-apps', 'mobile-apps'], tags: ['AI', 'Media'], href: '/work/genfeed' },
+  { id: 'genfeed', title: 'genFEED', logo: '/assets/v5/case-logo-genfeed.png', logoMono: '/assets/v5/mono/genfeed.svg', image: '/assets/v5/cover-genfeed', layered: true, playing: { src: '/assets/v5/cover-genfeed-featured.webp', box: [767.35, 405.26, 533.24, 298.53] }, categories: ['web-apps', 'mobile-apps'], tags: ['AI', 'Media'], href: '/work/genfeed' },
   { id: 'cryptobiz', title: 'CryptoBiz', logo: '/assets/v5/logo-cryptobiz.svg', logoMono: '/assets/v5/mono/cryptobiz.svg', image: '/assets/v5/cover-cryptobiz', layered: true, categories: ['web-apps', 'mobile-apps'], tags: ['Crypto', 'Media'], href: '/work/cryptobiz' },
   { id: 'viber', title: 'Viber', logo: '/assets/v5/case-logo-viber.svg', logoMono: '/assets/v5/mono/viber.svg', image: '/assets/v5/cover-viber', categories: ['websites'], tags: ['Messaging', 'B2B'] },
 ];

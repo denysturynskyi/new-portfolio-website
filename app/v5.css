@@ -678,13 +678,27 @@ a.v5-nav-item:hover {
   object-fit: cover;
 }
 /* Layered cover (v5-card-cover.tsx): the video and the app screen lie over the still background. */
-.v5-card-image > :is(video, img + video + img, .v5-card-waves) {
+.v5-card-image > :is(video, img + video + img, .v5-card-waves, .v5-card-playing) {
   position: absolute;
   inset: 0;
 }
 .v5-card-waves {
   width: 100%;
   height: 100%;
+}
+/* Mouse only: without hover the picture would never move, so phones don't load it. */
+.v5-card-playing {
+  display: none;
+}
+.v5-card-playing > div {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 1.2% / 2.1%;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .v5-card-playing {
+    display: block;
+  }
 }
 .v5-card-image video {
   opacity: 0;
@@ -1734,7 +1748,7 @@ a:hover > .v5-arrow-xs {
 }
 
 /* Work cards: the picture leans in a little on hover. */
-.v5-card-image :is(img, video, .v5-card-waves) {
+.v5-card-image :is(img, video, .v5-card-waves, .v5-card-playing) {
   transition: transform 600ms var(--ease-out);
 }
 .v5-card-image video {
@@ -1743,11 +1757,15 @@ a:hover > .v5-arrow-xs {
     opacity 200ms ease;
 }
 @media (hover: hover) and (pointer: fine) {
-  .v5-card > :is(a, div):hover .v5-card-image :is(img, video, .v5-card-waves) {
+  .v5-card > :is(a, div):hover .v5-card-image :is(img, video, .v5-card-waves, .v5-card-playing) {
     transform: scale(1.02);
   }
 }
 /* Sound waves on the Active Lens card: every bar starts from its drawn height. */
+@keyframes v5-card-play {
+  from { transform: scale(1); }
+  to { transform: scale(1.16); }
+}
 @keyframes v5-wave-a {
   25% { transform: scaleY(0.45); }
   60% { transform: scaleY(1.2); }
@@ -1765,7 +1783,11 @@ a:hover > .v5-arrow-xs {
   .v5-card-waves rect:nth-child(2n) {
     animation-name: v5-wave-b;
   }
-  .v5-card > :is(a, div):hover .v5-card-waves rect {
+  .v5-card-playing img {
+    transform-origin: 62% 40%;
+    animation: v5-card-play 7s ease-in-out infinite alternate paused;
+  }
+  .v5-card > :is(a, div):hover :is(.v5-card-waves rect, .v5-card-playing img) {
     animation-play-state: running;
   }
 }
@@ -1792,7 +1814,7 @@ a:hover > .v5-arrow-xs {
   .v5-reveal-ready [data-reveal] {
     transition: opacity 300ms ease;
   }
-  .v5-card-image :is(img, video, .v5-card-waves),
+  .v5-card-image :is(img, video, .v5-card-waves, .v5-card-playing),
   .v5-fun-img img {
     transition: none;
   }
