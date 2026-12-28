@@ -1367,6 +1367,7 @@ a:hover > .v5-arrow-xs {
   height: 100%;
   object-fit: cover;
   display: block;
+  will-change: transform; /* parallax, v5-hero-image.tsx */
 }
 .v5-case {
   width: min(926px, calc(100% - 40px));

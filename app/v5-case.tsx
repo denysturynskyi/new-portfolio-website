@@ -1,6 +1,7 @@
 import { TypeText, typeLength } from './v5-type';
 import type { ReactNode } from 'react';
 import { HoverIcon } from './hover-icon';
+import { CaseHeroImage } from './v5-hero-image';
 import { CaseNavLabel } from './v5-home';
 
 /* Building blocks for V5 case pages (Figma "Case Active Lens AI" 936:689). */
@@ -100,9 +101,7 @@ export function CaseHero({
           <HoverIcon name="arrow-down" trigger=".v5-arrow-button" className="v5-arrow-icon" />
         </a>
       </div>
-      <div className="v5-case-hero-image">
-        <img src={image} alt="" style={imagePosition ? { objectPosition: imagePosition } : undefined} />
-      </div>
+      <CaseHeroImage src={image} position={imagePosition} />
     </section>
   );
 }
