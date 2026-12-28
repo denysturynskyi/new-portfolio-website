@@ -383,13 +383,13 @@ a.v5-nav-item:hover {
   height: 12px;
 }
 
-/* Showreel: 1400 × 700 frame, 4:3 video moves up while the frame passes the viewport. */
+/* Showreel: 1400 × 800 frame (1440 screen), 4:3 video moves up while the frame passes the viewport. */
 .v5-showreel-wrap {
   padding: 200px 20px 0;
 }
 .v5-showreel {
   position: relative;
-  aspect-ratio: 1400 / 700;
+  aspect-ratio: 1400 / 800;
   border-radius: 8px;
   overflow: hidden;
   background: #000;
