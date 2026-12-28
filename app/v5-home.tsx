@@ -1077,7 +1077,16 @@ function rowByRow(columns: FunTile[][]) {
 
 function regroup(columns: FunTile[][], n: number) {
   const out: FunTile[][] = Array.from({ length: n }, () => []);
-  rowByRow(columns).forEach((t, i) => out[i % n].push(t));
+  const flat = rowByRow(columns);
+  // Row by row, then the last third goes wherever the column ends highest once it has drifted up
+  // (FunParallax: 10% per column), so all columns end together.
+  const inRows = Math.floor((flat.length * 2) / 3 / n) * n;
+  const end = (c: FunTile[], i: number) =>
+    c.reduce((h, t) => h + (t.size === 'vertical' ? 4 / 3 : 3 / 4) + 0.2, 0) * (1 - i * 0.1);
+  flat.forEach((t, i) => {
+    const ends = out.map(end);
+    out[i < inRows ? i % n : ends.indexOf(Math.min(...ends))].push(t);
+  });
   return out;
 }
 
