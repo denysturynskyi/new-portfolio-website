@@ -15,6 +15,11 @@ const DRAG_SCALE = 0.94;
 /* A press that moves less than this is still a click on the card. */
 const DRAG_START = 6;
 const KEY_STEP = 160;
+/* The map at the bottom (Figma 990:36538) stands for one full set of cards. */
+const MAP_W = 160;
+const MAP_H = 100;
+const VIEW_W = 60;
+const VIEW_H = 40;
 /* Small fixed shifts, so the field doesn't read as a strict grid. */
 const SHIFT_X = [0, 34, -30, 18, -36, 26, -12];
 const SHIFT_Y = [0, -18, 22, 10, -24];
@@ -75,6 +80,8 @@ export function openWith<T>(cards: T[], at: (card: T) => { x: number; y: number 
 export function FunField({ children }: { children: ReactNode }) {
   const root = useRef<HTMLElement>(null);
   const layer = useRef<HTMLDivElement>(null);
+  const map = useRef<HTMLDivElement>(null);
+  const view = useRef<HTMLDivElement>(null);
   const cards = Children.toArray(children);
 
   // Both in the layout phase: FunGallery then measures the tabs and the cards in their places.
@@ -97,6 +104,7 @@ export function FunField({ children }: { children: ReactNode }) {
     let vh = 0;
     const pos = { x: 0, y: 0 };
     const goal = { x: 0, y: 0 };
+    const start = { x: 0, y: 0 }; // where the field opens: the middle of the map
     let scale = 1;
     let scaleGoal = 1;
     let raf = 0;
@@ -124,6 +132,12 @@ export function FunField({ children }: { children: ReactNode }) {
         item.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
       });
       field.style.transform = scale === 1 ? '' : `scale(${scale.toFixed(4)})`;
+      // The frame leaves the map on one side and comes back on the other, like the cards.
+      if (view.current) {
+        const x = mod((MAP_W - VIEW_W) / 2 - ((pos.x - start.x) / w) * MAP_W, MAP_W);
+        const y = mod((MAP_H - VIEW_H) / 2 - ((pos.y - start.y) / h) * MAP_H, MAP_H);
+        view.current.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
+      }
     };
 
     const tick = (now: number) => {
@@ -160,7 +174,7 @@ export function FunField({ children }: { children: ReactNode }) {
       vh = el.clientHeight;
       unit = Math.max(vw <= 760 ? 0.75 : 1, vw / 1500, vh / 1500);
       el.style.setProperty('--field-unit', String(unit));
-      for (const p of [pos, goal]) {
+      for (const p of [pos, goal, start]) {
         p.x *= unit / before;
         p.y *= unit / before;
       }
@@ -170,8 +184,8 @@ export function FunField({ children }: { children: ReactNode }) {
     // Open with the second card of the second row near the middle of the screen, a little
     // high so the caption above it stays clear of the tabs.
     const first = home(COLS + 1);
-    pos.x = goal.x = (vw - CARD_W * unit) / 2 - first.x;
-    pos.y = goal.y = (vh - 250 * unit) / 2 - 50 * unit - first.y;
+    pos.x = goal.x = start.x = (vw - CARD_W * unit) / 2 - first.x;
+    pos.y = goal.y = start.y = (vh - 250 * unit) / 2 - 50 * unit - first.y;
     draw();
 
     let pointer = -1;
@@ -248,6 +262,46 @@ export function FunField({ children }: { children: ReactNode }) {
       goal.y = pos.y;
       move(vw / 2 - (r.left + r.width / 2), vh / 2 - (r.top + r.height / 2));
     };
+    // The map: drag it to move the view, or press a spot to go there.
+    const chart = map.current;
+    let mapPointer = -1;
+    let mapMoved = false;
+    let mapFrom = { x: 0, y: 0 };
+    const moveByMap = (dx: number, dy: number) =>
+      move((-dx / MAP_W) * COLS * CELL_W * unit, (-dy / MAP_H) * rows * CELL_H * unit);
+    const mapDown = (e: PointerEvent) => {
+      e.stopPropagation(); // not a drag of the field
+      if (mapPointer !== -1 || e.button !== 0 || !chart) return;
+      mapPointer = e.pointerId;
+      mapMoved = false;
+      mapFrom = { x: e.clientX, y: e.clientY };
+      chart.setPointerCapture(mapPointer);
+      goal.x = pos.x;
+      goal.y = pos.y;
+    };
+    const mapDrag = (e: PointerEvent) => {
+      if (e.pointerId !== mapPointer) return;
+      const dx = e.clientX - mapFrom.x;
+      const dy = e.clientY - mapFrom.y;
+      if (!mapMoved && Math.hypot(dx, dy) < 3) return;
+      mapMoved = true;
+      mapFrom = { x: e.clientX, y: e.clientY };
+      moveByMap(dx, dy);
+    };
+    const mapUp = (e: PointerEvent) => {
+      if (e.pointerId !== mapPointer) return;
+      mapPointer = -1;
+      if (mapMoved || e.type !== 'pointerup' || !chart) return;
+      const r = chart.getBoundingClientRect();
+      const w = COLS * CELL_W * unit;
+      const h = rows * CELL_H * unit;
+      // From the frame's middle to the pressed spot, the shorter way round.
+      const short = (d: number, size: number) => mod(d + size / 2, size) - size / 2;
+      moveByMap(
+        short(e.clientX - r.left - MAP_W / 2 + ((pos.x - start.x) / w) * MAP_W, MAP_W),
+        short(e.clientY - r.top - MAP_H / 2 + ((pos.y - start.y) / h) * MAP_H, MAP_H),
+      );
+    };
     const noNativeDrag = (e: DragEvent) => e.preventDefault();
 
     el.addEventListener('pointerdown', down);
@@ -258,6 +312,10 @@ export function FunField({ children }: { children: ReactNode }) {
     el.addEventListener('dragstart', noNativeDrag);
     el.addEventListener('wheel', wheel, { passive: false });
     el.addEventListener('focusin', focus);
+    chart?.addEventListener('pointerdown', mapDown);
+    chart?.addEventListener('pointermove', mapDrag);
+    chart?.addEventListener('pointerup', mapUp);
+    chart?.addEventListener('pointercancel', mapUp);
     addEventListener('keydown', key);
     addEventListener('resize', measure);
     return () => {
@@ -270,6 +328,10 @@ export function FunField({ children }: { children: ReactNode }) {
       el.removeEventListener('dragstart', noNativeDrag);
       el.removeEventListener('wheel', wheel);
       el.removeEventListener('focusin', focus);
+      chart?.removeEventListener('pointerdown', mapDown);
+      chart?.removeEventListener('pointermove', mapDrag);
+      chart?.removeEventListener('pointerup', mapUp);
+      chart?.removeEventListener('pointercancel', mapUp);
       removeEventListener('keydown', key);
       removeEventListener('resize', measure);
     };
@@ -283,6 +345,21 @@ export function FunField({ children }: { children: ReactNode }) {
             {card}
           </div>
         ))}
+      </div>
+      {/* Where the screen is in the set. The arrow keys do the same job, so it stays out of the reading order. */}
+      <div ref={map} className="v5-field-map" aria-hidden="true">
+        <span className="v5-field-map-corners">
+          <i />
+          <i />
+          <i />
+          <i />
+        </span>
+        <div ref={view} className="v5-field-map-view">
+          <i />
+          <i />
+          <i />
+          <i />
+        </div>
       </div>
     </section>
   );

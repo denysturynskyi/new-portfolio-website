@@ -211,13 +211,13 @@ export function ContactButton() {
           <div>
             <dt>Email:</dt>
             <dd>
-              <a className="v5-text-link" href={`mailto:${home.email}`}>{home.email}</a>
+              <a className="v5-text-link" href={`mailto:${home.email}`}><TypeText text={home.email} /></a>
             </dd>
           </div>
           <div>
             <dt>Phone:</dt>
             <dd>
-              <a className="v5-text-link" href={`tel:${home.phone.replace(/[^+\d]/g, '')}`}>{home.phone}</a>
+              <a className="v5-text-link" href={`tel:${home.phone.replace(/[^+\d]/g, '')}`}><TypeText text={home.phone} /></a>
             </dd>
           </div>
         </dl>
@@ -226,8 +226,8 @@ export function ContactButton() {
           <div>
             <dt>SM:</dt>
             <dd className="v5-contact-sm">
-              <a className="v5-text-link" href={portfolio.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-              <a className="v5-text-link" href={portfolio.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+              <a className="v5-text-link" href={portfolio.linkedin} target="_blank" rel="noopener noreferrer"><TypeText text="LinkedIn" /></a>
+              <a className="v5-text-link" href={portfolio.instagram} target="_blank" rel="noopener noreferrer"><TypeText text="Instagram" /></a>
             </dd>
           </div>
         </dl>

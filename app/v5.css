@@ -1271,6 +1271,100 @@ a:hover > .v5-arrow-xs {
 .v5-field[data-dragging] .v5-fun-tile {
   pointer-events: none;
 }
+/* Map of the gallery (Figma 990:36538), computers only: the frame is the screen, the box is one
+   full set of cards. */
+.v5-field-map {
+  position: absolute;
+  bottom: 20px;
+  left: calc(50% - 80px);
+  box-sizing: border-box;
+  width: 160px;
+  height: 100px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: rgb(247 247 247 / 10%);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  cursor: grab;
+  touch-action: none;
+  animation: v5-field-map-in 360ms ease-out;
+}
+.v5-field-map:active {
+  cursor: grabbing;
+}
+@keyframes v5-field-map-in {
+  from {
+    opacity: 0;
+  }
+}
+/* The border sits on top, so the frame passes under it. */
+.v5-field-map::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid #e6e6e6;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.v5-field-map-corners i {
+  position: absolute;
+  box-sizing: border-box;
+  width: 8px;
+  height: 8px;
+  border: 0 solid #e6e6e6;
+}
+.v5-field-map-corners i:nth-child(1) {
+  top: 6px;
+  left: 6px;
+  border-width: 1px 0 0 1px;
+  border-top-left-radius: 2px;
+}
+.v5-field-map-corners i:nth-child(2) {
+  top: 6px;
+  right: 6px;
+  border-width: 1px 1px 0 0;
+  border-top-right-radius: 2px;
+}
+.v5-field-map-corners i:nth-child(3) {
+  bottom: 6px;
+  left: 6px;
+  border-width: 0 0 1px 1px;
+  border-bottom-left-radius: 2px;
+}
+.v5-field-map-corners i:nth-child(4) {
+  right: 6px;
+  bottom: 6px;
+  border-width: 0 1px 1px 0;
+  border-bottom-right-radius: 2px;
+}
+/* Four copies one map apart, so a frame that crosses an edge shows on both sides. */
+.v5-field-map-view {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.v5-field-map-view i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: 60px;
+  height: 40px;
+  border: 1px solid #e6e6e6;
+  border-radius: 2px;
+  background: var(--white);
+}
+.v5-field-map-view i:nth-child(2n) {
+  left: -160px;
+}
+.v5-field-map-view i:nth-child(n + 3) {
+  top: -100px;
+}
+@media (max-width: 760px) {
+  .v5-field-map {
+    display: none;
+  }
+}
 /* The page behind stays put and out of reach. */
 :root.v5-field-open {
   overflow: hidden;
@@ -1702,7 +1796,7 @@ a:hover > .v5-arrow-xs {
   display: block;
   font-size: 12px;
   line-height: 16px;
-  color: var(--grey-600);
+  color: var(--grey-500); /* Denys's one exception to the Grey 600 rule */
   transition: color 0.2s;
 }
 .v5-case-side a:hover,
@@ -1996,7 +2090,7 @@ a:hover > .v5-arrow-xs {
     filter: blur(2px);
   }
 }
-/* Buttons, tabs and Contact: on hover a light blur sweeps across the label from left to right. */
+/* Buttons, tabs, header nav, Contact and its links: on hover a light blur sweeps across the label from left to right. */
 @keyframes v5-blur-sweep {
   50% {
     opacity: 0.7;
@@ -2005,12 +2099,19 @@ a:hover > .v5-arrow-xs {
 }
 @media (hover: hover) and (pointer: fine) {
   .v5-contact-toggle:hover .v5-ch,
+  .v5-nav-item:not([aria-current]):hover .v5-ch,
   .v5-ask:not([aria-current]):hover .v5-ch {
     animation: v5-blur-sweep 520ms ease-in-out calc(var(--i) * 45ms) both;
+  }
+  /* The email and phone are long, so their letters follow each other faster. */
+  .v5-contact-list .v5-text-link:hover .v5-ch {
+    animation: v5-blur-sweep 520ms ease-in-out calc(var(--i) * 25ms) both;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .v5-contact-toggle:hover .v5-ch,
+  .v5-nav-item:hover .v5-ch,
+  .v5-contact-list .v5-text-link:hover .v5-ch,
   .v5-ask:hover .v5-ch {
     animation: none;
   }
@@ -2465,6 +2566,7 @@ a:hover > .v5-arrow-xs {
   border-radius: 4px;
   background: var(--white);
   color: var(--grey-600);
+  line-height: 18px; /* the inner height, so the frame sits evenly around the text */
   cursor: pointer;
   vertical-align: baseline;
   transition:
@@ -3002,9 +3104,15 @@ a:hover > .v5-arrow-xs {
   .v5-card-cta > span,
   .v5-button-grey,
   .v5-small-button,
-  .v5-write-send {
+  .v5-write-send,
+  .v5-write-head p,
+  .v5-chat-tip {
     font-size: 15px;
     line-height: 24px;
+  }
+  .v5-exp-years {
+    font-size: 14px;
+    line-height: 20px;
   }
   .v5-ask,
   .v5-button-grey,
