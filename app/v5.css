@@ -1668,6 +1668,10 @@ a:hover > .v5-arrow-xs {
     margin-top: 60px;
     gap: 72px;
   }
+  /* Narrow cards wrap to different lengths; neighbours keep one height. */
+  .v5-case-cards {
+    align-items: stretch;
+  }
   .v5-case-cards[data-columns='3'] {
     grid-template-columns: 1fr;
   }
