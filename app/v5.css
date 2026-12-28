@@ -2272,15 +2272,13 @@ a:hover > .v5-arrow-xs {
   touch-action: pinch-zoom;
 }
 .v5-chat[data-keyboard] > .v5-ttl {
-  /* Not display: none, or the title would type itself in again when the keyboard closes. */
-  position: absolute;
+  /* Not display: none, or the title would type itself in again when the keyboard closes.
+     !important: the page entrance ([data-v5-lift]) keeps the title relative. */
+  position: absolute !important;
   visibility: hidden;
 }
 .v5-chat[data-keyboard] :is(.v5-chat-list, textarea) {
   touch-action: pan-y pinch-zoom;
-}
-.v5-chat[data-keyboard] .v5-chat-tips {
-  top: 20px;
 }
 /* iOS zooms the page in when a field with text under 16px gets focus. */
 @media (pointer: coarse) {
@@ -2437,7 +2435,10 @@ a:hover > .v5-arrow-xs {
 }
 .v5-chat-tips {
   position: absolute;
-  inset: 40px 0 auto;
+  inset: 40px 0 0;
+  align-content: flex-start;
+  overflow-y: auto; /* low windows: the ideas scroll instead of covering the field */
+  scrollbar-width: none;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -2471,6 +2472,20 @@ a:hover > .v5-arrow-xs {
 .v5-chat-tip:hover {
   color: var(--grey-700);
   border-color: var(--grey-400);
+}
+/* Little room over the keyboard: the ideas become one row right above the field and scroll sideways,
+   from one edge of the screen to the other. */
+.v5-chat[data-keyboard] .v5-chat-tips {
+  inset: auto -20px 12px;
+  padding: 0 20px;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  overflow: auto hidden;
+  overscroll-behavior: contain;
+  touch-action: pan-x pinch-zoom;
+}
+.v5-chat[data-keyboard] .v5-chat-tip {
+  white-space: nowrap;
 }
 .v5-chat-composer {
   flex: none;
