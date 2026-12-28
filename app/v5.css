@@ -1628,7 +1628,7 @@ a:hover > .v5-arrow-xs {
   display: block;
   font-size: 12px;
   line-height: 16px;
-  color: var(--grey-400);
+  color: var(--grey-600);
   transition: color 0.2s;
 }
 .v5-case-side a:hover,
@@ -2334,7 +2334,7 @@ a:hover > .v5-arrow-xs {
 .v5-chat-wait-time {
   font-size: 13px;
   line-height: 24px;
-  color: var(--grey-400);
+  color: var(--grey-600);
   font-variant-numeric: tabular-nums;
 }
 @media (prefers-reduced-motion: reduce) {
