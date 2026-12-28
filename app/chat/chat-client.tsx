@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type FormEvent, type RefObject, type SyntheticEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type SyntheticEvent } from 'react';
 import { HoverIcon } from '../hover-icon';
 import { WEB3FORMS_KEY } from '../header-email-button';
 import { chat } from '../v5-content';
@@ -34,54 +34,6 @@ function saveLeft(left: number) {
   }
 }
 
-/* Phones: the on-screen keyboard covers the page instead of making it shorter, so the browser pushes
-   the whole page up to show the field, and again while typing. Here the chat takes exactly the space
-   above the keyboard (styles: .v5-chat[data-keyboard]), so nothing has to be pushed. */
-const KEYBOARD_MIN = 150; // px; less than this is only the browser's own bars
-
-function useKeyboardFit(input: RefObject<HTMLTextAreaElement | null>) {
-  useEffect(() => {
-    const vv = window.visualViewport;
-    const page = input.current?.closest<HTMLElement>('.v5-chat');
-    if (!vv || !page) return;
-    let settle = 0;
-    const fit = () => {
-      const covered = document.documentElement.clientHeight - vv.height;
-      // Not while zoomed in, and not for the fields of the popup over the page.
-      const on = vv.scale < 1.01 && covered > KEYBOARD_MIN && !document.querySelector('dialog[open]');
-      page.toggleAttribute('data-keyboard', on);
-      page.style.height = on ? `${vv.height}px` : '';
-      // How far the browser has already pushed the page.
-      page.style.transform = on && vv.pageTop > 0 ? `translateY(${vv.pageTop}px)` : '';
-      window.clearTimeout(settle);
-      if (on && vv.pageTop > 0) settle = window.setTimeout(() => window.scrollTo({ top: 0, behavior: 'instant' }), 80);
-    };
-    vv.addEventListener('resize', fit);
-    vv.addEventListener('scroll', fit);
-    return () => {
-      window.clearTimeout(settle);
-      vv.removeEventListener('resize', fit);
-      vv.removeEventListener('scroll', fit);
-    };
-  }, [input]);
-}
-
-/* A dialog scrolled to its end stays there when the keyboard opens and the list gets shorter. */
-function useStayAtEnd(list: RefObject<HTMLDivElement | null>) {
-  useEffect(() => {
-    const el = list.current;
-    if (!el) return;
-    let height = el.clientHeight;
-    const watch = new ResizeObserver(() => {
-      const wasAtEnd = el.scrollHeight - height - el.scrollTop <= 2;
-      height = el.clientHeight;
-      if (wasAtEnd) el.scrollTop = el.scrollHeight;
-    });
-    watch.observe(el);
-    return () => watch.disconnect();
-  }, [list]);
-}
-
 export function ChatClient() {
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [left, setLeft] = useState(chat.limit);
@@ -90,8 +42,6 @@ export function ChatClient() {
   const list = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
   const busy = msgs.some((m) => m.pending);
-  useKeyboardFit(input);
-  useStayAtEnd(list);
 
   // Keep the dialog of this visit when the visitor comes back from another page.
   useEffect(() => {
@@ -111,24 +61,8 @@ export function ChatClient() {
       /* ignore */
     }
     const el = list.current;
-    const last = el?.lastElementChild as HTMLElement | null | undefined;
-    // To the end, but a turn taller than the list starts from its question (32px: the faded edge).
-    if (el && last) {
-      const start = last.getBoundingClientRect().top - el.getBoundingClientRect().top + el.scrollTop - 32;
-      el.scrollTo({ top: start, behavior: msgs.length > 1 ? 'smooth' : 'auto' });
-    }
+    if (el) el.scrollTo({ top: el.scrollHeight, behavior: msgs.length > 1 ? 'smooth' : 'auto' });
   }, [msgs]);
-
-  /* The field grows with the text. Measuring makes it one line for a moment, which also moves the
-     list above, so the list is put back where it was. */
-  function grow(field: HTMLTextAreaElement) {
-    const el = list.current;
-    const top = el?.scrollTop ?? 0;
-    const atEnd = !!el && el.scrollHeight - el.clientHeight - top <= 2;
-    field.style.height = 'auto';
-    field.style.height = `${Math.min(field.scrollHeight, 96)}px`;
-    if (el) el.scrollTop = atEnd ? el.scrollHeight : top;
-  }
 
   async function ask(question: string) {
     const q = question.trim().slice(0, 300);
@@ -223,7 +157,9 @@ export function ChatClient() {
           value={text}
           onChange={(e) => {
             setText(e.target.value.replace(/\n/g, ' '));
-            grow(e.target);
+            const el = e.target;
+            el.style.height = 'auto';
+            el.style.height = `${Math.min(el.scrollHeight, 96)}px`;
           }}
           onKeyDown={(e) => {
             if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
