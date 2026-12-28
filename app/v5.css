@@ -1200,6 +1200,10 @@ a:hover > .v5-arrow-xs {
   .v5-fun-tabs {
     margin-top: 60px;
   }
+  /* One column on phones: cards or the infinite gallery. */
+  .v5-fun-tabs .v5-tab[data-view='four'] {
+    display: none;
+  }
   .v5-fun,
   .v5-fun[data-view='four'] {
     margin-top: 40px;

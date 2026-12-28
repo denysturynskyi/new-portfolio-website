@@ -1063,8 +1063,8 @@ export function FunParallax({ target, layout = '' }: { target: string; layout?: 
 type FunView = 'three' | 'four' | 'gallery';
 
 const FUN_VIEWS: Array<{ id: FunView; icon: 'apps' | 'columns' | 'panorama'; label: string }> = [
-  { id: 'three', icon: 'apps', label: 'Three columns' },
-  { id: 'four', icon: 'columns', label: 'Four columns' },
+  { id: 'three', icon: 'apps', label: 'Cards' },
+  { id: 'four', icon: 'columns', label: 'Cards in four columns' },
   { id: 'gallery', icon: 'panorama', label: 'Infinite gallery' },
 ];
 
@@ -1108,6 +1108,16 @@ export function FunGallery({ columns }: { columns: FunTile[][] }) {
   const before = useRef<{ tabsTop: number; cards: FunSnapshot; gallery: boolean } | null>(null);
   const [switched, setSwitched] = useState(false);
   const [fieldTiles, setFieldTiles] = useState<FunTile[]>([]);
+
+  // Phones show all cards in one layout, so there is no "4 columns" tab (v5.css hides it).
+  useEffect(() => {
+    const phone = matchMedia('(max-width: 760px)');
+    const leaveFour = () => {
+      if (phone.matches) setView((v) => (v === 'four' ? 'three' : v));
+    };
+    phone.addEventListener('change', leaveFour);
+    return () => phone.removeEventListener('change', leaveFour);
+  }, []);
 
   const change = (next: FunView) => {
     const el = root.current;
@@ -1180,6 +1190,7 @@ export function FunGallery({ columns }: { columns: FunTile[][] }) {
             role="tab"
             aria-selected={view === v.id}
             aria-label={v.label}
+            data-view={v.id}
             className="v5-tab v5-tab-icon"
             onClick={() => change(v.id)}
           >
