@@ -1,6 +1,6 @@
 import { TypeText } from '../../v5-type';
 import type { Metadata } from 'next';
-import { CaseCards, CaseHero, CaseImage, CaseImageCards, CaseList, CaseNav, CaseText, CASE_LINKS } from '../../v5-case';
+import { CaseCards, CaseFlow, CaseHero, CaseImage, CaseImageCards, CaseList, CaseNav, CaseText, CASE_LINKS } from '../../v5-case';
 import { CaseSidebar } from '../../v5-home';
 import { NoteSection, V5Shell } from '../../v5-shell';
 
@@ -145,7 +145,15 @@ export default function RetireUsCase() {
                 research to define the initial structure and core experience.
               </p>
             </CaseText>
-            <CaseImage src={img('discovery')} alt="RetireUS product discovery research" />
+            <CaseFlow
+              steps={[
+                ['Founder conversations'],
+                ['Market research'],
+                ['Competitive research'],
+                ['Product requirements'],
+                ['Core user experience'],
+              ]}
+            />
           </section>
 
           <section id="audience-user-jobs" className="v5-case-section">
@@ -174,7 +182,15 @@ export default function RetireUsCase() {
               </p>
             </CaseText>
             <div className="v5-case-images">
-              <CaseImage src={img('architecture-1')} alt="RetireUS experience architecture" />
+              <CaseFlow
+                steps={[
+                  ['Assess', 'Complete the retirement assessment'],
+                  ['Identify', 'Understand risks and financial gaps'],
+                  ['Plan', 'Build a personalized retirement path'],
+                  ['Implement', 'Work through recommendations and financial tasks'],
+                  ['Manage', 'Track progress, accounts, documents, and support'],
+                ]}
+              />
               <CaseImage src={img('architecture-2')} alt="RetireUS retirement planning journey" />
             </div>
           </section>

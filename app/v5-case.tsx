@@ -151,6 +151,34 @@ export function CaseImageCards({ items }: { items: Array<{ title: string; text: 
   );
 }
 
+function FlowArrow({ className }: { className: string }) {
+  return (
+    <svg className={className} viewBox="0 0 16 16" width={16} height={16} fill="none" stroke="currentColor" aria-hidden="true">
+      <path d="M2 8h12M9.5 3.5 14 8l-4.5 4.5" />
+    </svg>
+  );
+}
+
+/* Steps joined by arrows: rows of three, one under another on phones. As wide as the text. */
+export function CaseFlow({ steps }: { steps: Array<[title: string, text?: string]> }) {
+  return (
+    <ol className="v5-case-flow">
+      {steps.map(([title, text], i) => (
+        <li key={title}>
+          <p className="v5-case-card-title">{title}</p>
+          {text && <p>{text}</p>}
+          {i < steps.length - 1 && <FlowArrow className="v5-case-flow-arrow" />}
+          {i % 3 === 2 && i < steps.length - 1 && (
+            <span className="v5-case-flow-turn" aria-hidden="true">
+              <FlowArrow className="v5-case-flow-turn-arrow" />
+            </span>
+          )}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 export function CaseList({ items }: { items: string[] }) {
   return (
     <ul className="v5-case-list">

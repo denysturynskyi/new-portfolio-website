@@ -1671,10 +1671,91 @@ a:hover > .v5-arrow-xs {
   margin-bottom: 12px;
   border-radius: 4px;
 }
+.v5-case-flow {
+  --gap: 28px;
+  --line: var(--grey-400);
+  box-sizing: border-box;
+  width: min(580px, 100%);
+  margin: 0;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 64px var(--gap);
+  border-radius: 8px;
+  background: var(--grey-bg);
+  list-style: none;
+}
+.v5-case-flow li {
+  position: relative;
+  min-height: 96px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-radius: 4px;
+  background: var(--white);
+  color: var(--grey-600);
+}
+.v5-case-flow p {
+  margin: 0;
+}
+.v5-case-flow .v5-case-card-title {
+  color: var(--grey-700);
+}
+.v5-case-flow p:not(.v5-case-card-title) {
+  font-size: 14px;
+  line-height: 20px;
+}
+.v5-case-flow-arrow {
+  position: absolute;
+  top: calc(50% - 8px);
+  left: calc(100% + var(--gap) / 2 - 8px);
+  color: var(--line);
+}
+.v5-case-flow li:nth-child(3n) .v5-case-flow-arrow {
+  display: none;
+}
+/* From the middle of the third card, back under the row, to the middle of the next one. */
+.v5-case-flow-turn {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 50%;
+  width: calc(200% + 2 * var(--gap));
+  height: 44px;
+  color: var(--line);
+}
+.v5-case-flow-turn::before,
+.v5-case-flow-turn::after {
+  content: '';
+  position: absolute;
+  box-sizing: border-box;
+  border: 0 solid currentColor;
+}
+.v5-case-flow-turn::before {
+  inset: 0 0 50% 8px;
+  border-width: 0 1px 1px 0;
+  border-bottom-right-radius: 8px;
+}
+.v5-case-flow-turn::after {
+  top: calc(50% - 1px);
+  bottom: 2px;
+  left: 0;
+  width: 8px;
+  border-width: 1px 0 0 1px;
+  border-top-left-radius: 8px;
+}
+.v5-case-flow-turn-arrow {
+  position: absolute;
+  bottom: 0;
+  left: -7.5px;
+  transform: rotate(90deg);
+  clip-path: inset(0 0 0 55%); /* only the head: the line is drawn above */
+}
 .v5-case-images {
   width: 100%;
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 20px;
 }
 .v5-case-intro {
@@ -1740,6 +1821,7 @@ a:hover > .v5-arrow-xs {
   .v5-case-nav,
   .v5-case-nav-item,
   .v5-case-card,
+  .v5-case-flow,
   .v5-case-image {
     corner-shape: squircle;
     border-radius: 13px;
@@ -1782,6 +1864,23 @@ a:hover > .v5-arrow-xs {
   .v5-case-image-cards,
   .v5-case-cards[data-columns='3'] {
     grid-template-columns: 1fr;
+  }
+  .v5-case-flow {
+    padding: 16px;
+    grid-template-columns: 1fr;
+    row-gap: 32px;
+  }
+  .v5-case-flow li {
+    min-height: 0;
+  }
+  .v5-case-flow li:nth-child(n) .v5-case-flow-arrow {
+    display: block;
+    top: calc(100% + 8px);
+    left: calc(50% - 8px);
+    transform: rotate(90deg);
+  }
+  .v5-case-flow-turn {
+    display: none;
   }
 }
 
