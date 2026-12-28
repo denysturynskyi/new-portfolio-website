@@ -1981,6 +1981,10 @@ a:hover > .v5-arrow-xs {
 }
 .v5-ch {
   display: inline-block;
+  /* Safari paints a fading letter only inside its own box and cuts what hangs over it, such as the
+     tail of J. The padding gives it room, the margin keeps the layout as it was. */
+  padding: 0.25em;
+  margin: -0.25em;
 }
 @keyframes v5-type {
   from {
@@ -2068,6 +2072,18 @@ a:hover > .v5-arrow-xs {
   animation: none;
 }
 
+/* Long texts have hundreds of letters: on phones they only fade, a blur on each one is heavy there. */
+@keyframes v5-type-plain {
+  from {
+    opacity: 0;
+  }
+}
+@media (pointer: coarse) {
+  .v5-reveal-ready [data-revealed] .v5-about-text .v5-ch,
+  .v5-reveal-ready .v5-about-text[data-revealed] .v5-ch {
+    animation-name: v5-type-plain;
+  }
+}
 .v5-about-text {
   --type-step: 4ms;
   --type-after: 350ms; /* starts as the title finishes */
@@ -2287,6 +2303,27 @@ a:hover > .v5-arrow-xs {
   margin-bottom: 32px;
   text-align: center;
 }
+/* The keyboard is open on a phone (useKeyboardFit): the title gives its place to the dialog. */
+.v5 .v5-chat[data-keyboard] {
+  padding: 72px 0 12px;
+  touch-action: pinch-zoom;
+}
+.v5-chat[data-keyboard] > .v5-ttl {
+  /* Not display: none, or the title would type itself in again when the keyboard closes.
+     !important: the page entrance ([data-v5-lift]) keeps the title relative. */
+  position: absolute !important;
+  visibility: hidden;
+}
+.v5-chat[data-keyboard] :is(.v5-chat-list, textarea) {
+  touch-action: pan-y pinch-zoom;
+}
+/* iOS zooms the page in when a field with text under 16px gets focus. */
+@media (pointer: coarse) {
+  .v5-chat-composer textarea,
+  .v5-write-fields :is(input, textarea) {
+    font-size: 16px !important;
+  }
+}
 .v5-chat-body {
   position: relative;
   border-top: 1px solid var(--grey-200);
@@ -2303,6 +2340,7 @@ a:hover > .v5-arrow-xs {
   gap: 20px;
   padding: 40px 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
   scrollbar-width: none;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 32px, #000 calc(100% - 24px), transparent 100%);
   mask-image: linear-gradient(to bottom, transparent 0, #000 32px, #000 calc(100% - 24px), transparent 100%);
@@ -2434,7 +2472,10 @@ a:hover > .v5-arrow-xs {
 }
 .v5-chat-tips {
   position: absolute;
-  inset: 40px 0 auto;
+  inset: 40px 0 0;
+  align-content: flex-start;
+  overflow-y: auto; /* low windows: the ideas scroll instead of covering the field */
+  scrollbar-width: none;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -2468,6 +2509,20 @@ a:hover > .v5-arrow-xs {
 .v5-chat-tip:hover {
   color: var(--grey-700);
   border-color: var(--grey-400);
+}
+/* Little room over the keyboard: the ideas become one row right above the field and scroll sideways,
+   from one edge of the screen to the other. */
+.v5-chat[data-keyboard] .v5-chat-tips {
+  inset: auto -20px 12px;
+  padding: 0 20px;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  overflow: auto hidden;
+  overscroll-behavior: contain;
+  touch-action: pan-x pinch-zoom;
+}
+.v5-chat[data-keyboard] .v5-chat-tip {
+  white-space: nowrap;
 }
 .v5-chat-composer {
   flex: none;
