@@ -692,6 +692,10 @@ a.v5-nav-item:hover {
     scale: 1.065;
     will-change: translate;
   }
+  /* The Viber laptop almost touches the right edge, so the zoom grows to the left. */
+  .v5-card-shift[data-plain] {
+    transform-origin: 90% 50%;
+  }
 }
 .v5-card-waves {
   width: 100%;

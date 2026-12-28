@@ -47,7 +47,7 @@ function Picture({ base }: { base: string }) {
 export function CardCover({ work }: { work: Work }) {
   if (!work.layered) {
     return (
-      <div className="v5-card-shift">
+      <div className="v5-card-shift" data-plain="">
         <Picture base={work.image} />
       </div>
     );
