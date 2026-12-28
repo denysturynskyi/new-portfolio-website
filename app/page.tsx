@@ -7,7 +7,7 @@ export default function Home() {
     <V5Shell current="work" path="/">
       <section className="v5-hero" aria-labelledby="v5-name">
         <SectionTitle title={home.name} subtitle={home.role} as="h1" id="v5-name" />
-        <ScrollDownButton />
+        <ScrollDownButton target="work" label="Scroll to cases" />
       </section>
       <Showreel />
       <section id="work" className="v5-work" aria-labelledby="v5-work-title">

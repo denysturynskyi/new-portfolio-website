@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import './v5.css';
 import { home, pageTitles } from './v5-content';
 import { TypeText, typeLength } from './v5-type';
-import { ContactButton, Grain, HeaderNav, LogoTone, PageTransitions, PencilTrail, RevealObserver, ScrollEdge, type NavId } from './v5-home';
+import { ContactButton, Grain, HeaderNav, LogoTone, PageTransitions, PencilTrail, RevealObserver, ScrollEdge, UpButton, type NavId } from './v5-home';
 
 export function SectionTitle({
   title,
@@ -114,6 +114,7 @@ export function V5Shell({
       </header>
       <main id="top">{children}</main>
       <script dangerouslySetInnerHTML={{ __html: LIFT_SCRIPT }} />
+      {current === 'case' ? <UpButton /> : null}
       {footer ? (
       <footer className="v5-footer">
         <div className="v5-social">

@@ -236,7 +236,7 @@ export function ContactButton() {
   );
 }
 
-export function ScrollDownButton({ target = 'showreel', label = 'Scroll to showreel' }: { target?: string; label?: string }) {
+export function ScrollDownButton({ target, label }: { target: string; label: string }) {
   return (
     <a className="v5-arrow-button" href={`#${target}`} aria-label={label}>
       <HoverIcon name="arrow-down" trigger=".v5-arrow-button" className="v5-arrow-icon" />
@@ -635,6 +635,33 @@ export function FunTileCard({ tile, eager = false }: { tile: FunTile; eager?: bo
     </a>
   ) : (
     <div className="v5-fun-tile" data-tile={tile.id}>{body}</div>
+  );
+}
+
+/* Case page: back to the top, bottom right (Figma 994:36930). Shows after the first screen. */
+export function UpButton() {
+  const [shown, setShown] = useState(false);
+  useEffect(() => {
+    const update = () => setShown(window.scrollY > window.innerHeight);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, []);
+  return (
+    <button
+      type="button"
+      className="v5-button-grey v5-up"
+      data-on={shown || undefined}
+      aria-label="Up to the start of the page"
+      onClick={() => window.scrollTo({ top: 0 })}
+    >
+      <TypeText text="Up" />
+      <HoverIcon name="arrow-up" trigger=".v5-up" className="v5-icon" />
+    </button>
   );
 }
 
