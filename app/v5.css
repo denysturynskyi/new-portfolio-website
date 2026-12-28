@@ -457,6 +457,23 @@ a.v5-nav-item:hover {
   right: 20px;
   cursor: pointer;
 }
+/* On a computer the video takes the whole height but 10px at the top and the bottom;
+   Close lies over it. */
+@media (min-width: 761px) {
+  .v5-player {
+    padding: 10px 20px;
+  }
+  .v5-player-video {
+    /* the showreel is 4:3; a window narrower than that keeps 20px at the sides instead */
+    height: min(100dvh - 20px, (100vw - 40px) * 0.75);
+    max-height: none;
+    aspect-ratio: 4 / 3;
+  }
+  .v5-player-close {
+    top: 22px;
+    right: 32px;
+  }
+}
 @keyframes v5-fade {
   from {
     opacity: 0;

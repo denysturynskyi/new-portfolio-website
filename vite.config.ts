@@ -60,7 +60,14 @@ export default defineConfig(async () => {
     plugins: [
       vinext(),
       sites(),
-      useNitro ? nitro() : cloudflarePlugin,
+      useNitro
+        ? nitro({
+            // Vercel tells browsers to keep /_next/static files for a year. Without this entry it says so
+            // for missing files too, and a phone that met one during a release keeps the 404. With it,
+            // a missing file answers 404 "no-store".
+            publicAssets: [{ baseURL: '/_next/static', dir: 'public/_next/static', maxAge: 31536000, fallthrough: false }],
+          })
+        : cloudflarePlugin,
     ],
   };
 });
