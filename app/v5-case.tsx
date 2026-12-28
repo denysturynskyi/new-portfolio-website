@@ -136,6 +136,21 @@ export function CaseImage({ src, alt = '' }: { src: string; alt?: string }) {
   );
 }
 
+/* Small cards with a picture on top, two in a row (one on phones). */
+export function CaseImageCards({ items }: { items: Array<{ title: string; text: string; src: string; alt: string }> }) {
+  return (
+    <div className="v5-case-cards v5-case-image-cards">
+      {items.map((c) => (
+        <div key={c.title} className="v5-case-card">
+          <CaseImage src={c.src} alt={c.alt} />
+          <p className="v5-case-card-title">{c.title}</p>
+          <p>{c.text}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function CaseList({ items }: { items: string[] }) {
   return (
     <ul className="v5-case-list">

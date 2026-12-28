@@ -1658,6 +1658,19 @@ a:hover > .v5-arrow-xs {
   object-fit: cover;
   display: block;
 }
+.v5-case-image-cards {
+  align-items: stretch;
+}
+.v5-case-image-cards .v5-case-card {
+  padding: 8px 8px 16px;
+}
+.v5-case-image-cards .v5-case-card > p {
+  padding: 0 8px;
+}
+.v5-case-image-cards .v5-case-image {
+  margin-bottom: 12px;
+  border-radius: 4px;
+}
 .v5-case-images {
   width: 100%;
   display: flex;
@@ -1766,6 +1779,7 @@ a:hover > .v5-arrow-xs {
   .v5-case-cards {
     align-items: stretch;
   }
+  .v5-case-image-cards,
   .v5-case-cards[data-columns='3'] {
     grid-template-columns: 1fr;
   }

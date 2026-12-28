@@ -689,7 +689,7 @@ const REVEAL = [
   '.v5-case-intro > *',
   '.v5-case-text',
   '.v5-case-card',
-  '.v5-case-image',
+  '.v5-case-image:not(.v5-case-card *)',
   '.v5-case-side',
   '.v5-footer > *',
 ].join(',');

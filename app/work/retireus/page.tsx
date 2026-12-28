@@ -1,6 +1,6 @@
 import { TypeText } from '../../v5-type';
 import type { Metadata } from 'next';
-import { CaseCards, CaseHero, CaseImage, CaseList, CaseNav, CaseText, CASE_LINKS } from '../../v5-case';
+import { CaseCards, CaseHero, CaseImage, CaseImageCards, CaseList, CaseNav, CaseText, CASE_LINKS } from '../../v5-case';
 import { CaseSidebar } from '../../v5-home';
 import { NoteSection, V5Shell } from '../../v5-shell';
 
@@ -272,17 +272,13 @@ export default function RetireUsCase() {
                 regularly reworked existing flows as the business and product requirements changed.
               </p>
             </CaseText>
-            <div className="v5-case-decisions">
-              <Decision lead="Web App" image={<CaseImage src={img('web-app')} alt="RetireUS web app" />}>
-                <p>Desktop product experience</p>
-              </Decision>
-              <Decision lead="Mobile" image={<CaseImage src={img('mobile')} alt="RetireUS mobile" />}>
-                <p>Responsive / mobile product experience</p>
-              </Decision>
-              <Decision lead="Website" image={<CaseImage src={img('website')} alt="RetireUS website" />}>
-                <p>Public RetireUS website</p>
-              </Decision>
-            </div>
+            <CaseImageCards
+              items={[
+                { title: 'Web App', text: 'Desktop product experience', src: img('web-app'), alt: 'RetireUS web app' },
+                { title: 'Mobile', text: 'Responsive / mobile product experience', src: img('mobile'), alt: 'RetireUS mobile' },
+                { title: 'Website', text: 'Public RetireUS website', src: img('website'), alt: 'RetireUS website' },
+              ]}
+            />
           </section>
 
           <section id="validation-iteration" className="v5-case-section">
