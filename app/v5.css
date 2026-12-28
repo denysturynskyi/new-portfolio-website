@@ -3307,12 +3307,14 @@ a:hover > .v5-arrow-xs {
 /* Case page: "Up" button (Figma 994:36930). */
 .v5-up {
   position: fixed;
-  right: 20px;
-  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  right: 21px;
+  bottom: calc(21px + env(safe-area-inset-bottom, 0px));
   z-index: 34; /* over the page, under the header */
-  box-sizing: border-box;
+  /* 40px with its 1px white rim. The rim is a shadow, so on hover it moves out with the plate. */
+  height: 38px;
+  padding: 0 15px;
   gap: 8px;
-  border: 1px solid var(--white);
+  box-shadow: 0 0 0 0 var(--grey-bg), 0 0 0 1px var(--white);
   cursor: pointer;
   opacity: 0;
   visibility: hidden;
@@ -3329,6 +3331,11 @@ a:hover > .v5-arrow-xs {
   visibility: visible;
   transform: none;
   transition-delay: 0s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .v5-up:hover {
+    box-shadow: 0 0 0 2px var(--grey-bg), 0 0 0 3px var(--white);
+  }
 }
 .v5-up[data-on]:active {
   transform: scale(0.97);
