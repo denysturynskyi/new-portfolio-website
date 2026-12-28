@@ -29,7 +29,49 @@ export function CardCover({ work }: { work: Work }) {
       <img src={`${work.image}-bg.webp`} alt="" loading="lazy" />
       <CoverVideo src={`${work.image}-bg.mp4`} />
       <Picture base={`${work.image}-screen`} />
+      {work.soundWaves && <SoundWaves />}
     </>
+  );
+}
+
+/* The two sound waves of the Active Lens call bar (Figma 983:34302). The screen picture has their
+   boxes empty, so that the bars can move. Positions are in the cover's 2070x1500 canvas. */
+const WAVES_X = [716.25, 1276.25];
+const BARS: Array<[height: number, color: string]> = [
+  [12.5, '#cb1ba4'],
+  [17.5, '#b5289c'],
+  [30, '#9e36a7'],
+  [35, '#8045b4'],
+  [25, '#6856c2'],
+  [30, '#4b65cf'],
+  [40, '#3174da'],
+  [25, '#1583e7'],
+  [25, '#0292f1'],
+  [35, '#109aec'],
+  [25, '#1ea2e7'],
+  [17.5, '#2aaae1'],
+  [12.5, '#3ab4db'],
+];
+
+function SoundWaves() {
+  return (
+    <svg className="v5-card-waves" viewBox="0 0 2070 1500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      {WAVES_X.map((x, wave) =>
+        BARS.map(([height, color], i) => (
+          <rect
+            key={`${wave}-${i}`}
+            x={x + i * 6.25}
+            y={1250 - height / 2}
+            width="2.5"
+            height={height}
+            rx="1.25"
+            fill={color}
+            // Uneven lengths keep neighbours out of step, so it looks like speech.
+            style={{ animationDuration: `${900 + ((i * 5 + wave * 3) % 7) * 130}ms` }}
+          />
+        )),
+      )}
+    </svg>
   );
 }
 

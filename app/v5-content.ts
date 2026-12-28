@@ -22,6 +22,8 @@ export type Work = {
   /** The cover is separate layers: `-bg.webp` (first frame of the video), `-bg.mp4` (plays on hover)
       and `-screen-1080/-1800.webp` (app screen on a transparent 2070x1500 canvas). */
   layered?: boolean;
+  /** Sound waves drawn over the screen layer, moving on hover (Active Lens records a live call). */
+  soundWaves?: boolean;
   categories: WorkCategory[];
   /** Two industry tags opposite the title, shown on hover (Figma 975:1039). */
   tags: [string, string];
@@ -31,7 +33,7 @@ export type Work = {
 
 // Order and covers by Denys, 2026-12-28. The case logo bar (CASE_LINKS in v5-case.tsx) has the same order.
 export const works: Work[] = [
-  { id: 'active-lens', title: 'Active Lens AI', logo: '/assets/v5/case-logo-active-lens.svg', logoMono: '/assets/v5/mono/active-lens.svg', image: '/assets/v5/cover-active-lens', categories: ['web-apps'], tags: ['AI', 'Productivity'], href: '/work/active-lens' },
+  { id: 'active-lens', title: 'Active Lens AI', logo: '/assets/v5/case-logo-active-lens.svg', logoMono: '/assets/v5/mono/active-lens.svg', image: '/assets/v5/cover-active-lens', layered: true, soundWaves: true, categories: ['web-apps'], tags: ['AI', 'Productivity'], href: '/work/active-lens' },
   { id: 'fairo', title: 'Fairo', logo: '/assets/v5/case-logo-raiffeisen.svg', logoMono: '/assets/v5/mono/fairo.svg', image: '/assets/v5/cover-fairo', categories: ['mobile-apps'], tags: ['Fintech', 'Accounting'], href: '/work/fairo' },
   { id: 'retireus', title: 'RetireUS', logo: '/assets/v5/case-logo-retireus.svg', logoMono: '/assets/v5/mono/retireus.svg', image: '/assets/v5/cover-retireus', categories: ['web-apps'], tags: ['Fintech', 'Retirement'], href: '/work/retireus' },
   { id: 'genfeed', title: 'genFEED', logo: '/assets/v5/case-logo-genfeed.png', logoMono: '/assets/v5/mono/genfeed.svg', image: '/assets/v5/cover-genfeed', categories: ['web-apps', 'mobile-apps'], tags: ['AI', 'Media'], href: '/work/genfeed' },
