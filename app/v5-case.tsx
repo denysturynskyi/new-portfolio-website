@@ -190,30 +190,47 @@ export function CaseList({ items }: { items: string[] }) {
   );
 }
 
-/* ---------- Chapters (Active Lens): a centred title like on the homepage, then the content. ---------- */
+/* ---------- Chapters (Active Lens): the title and a short text stay on the left while the screens pass. ---------- */
 
-export function CaseChapter({ id, title, subtitle, children }: { id: string; title: string; subtitle: string; children: ReactNode }) {
-  return (
-    <section id={id} className="v5-chapter" aria-labelledby={`${id}-title`}>
-      <SectionTitle title={title} subtitle={subtitle} id={`${id}-title`} />
-      {children}
-    </section>
-  );
-}
-
-/* Short text that stays on the left while the screens pass. */
-export function CaseSplit({ text, children }: { text: ReactNode; children: ReactNode }) {
+export function CaseSplit({ head, text, children }: { head?: ReactNode; text?: ReactNode; children: ReactNode }) {
   return (
     <div className="v5-split">
       <div className="v5-split-text">
-        <div className="v5-case-body">{text}</div>
+        {head}
+        {text ? <div className="v5-case-body">{text}</div> : null}
       </div>
       <div className="v5-split-media">{children}</div>
     </div>
   );
 }
 
-/* Label and value in four columns. */
+export function CaseChapter({
+  id,
+  title,
+  subtitle,
+  text,
+  children,
+  more,
+}: {
+  id: string;
+  title: string;
+  subtitle: string;
+  text?: ReactNode;
+  children: ReactNode;
+  /** More CaseSplit rows under the first one. */
+  more?: ReactNode;
+}) {
+  return (
+    <section id={id} className="v5-chapter" aria-labelledby={`${id}-title`}>
+      <CaseSplit head={<SectionTitle title={title} subtitle={subtitle} id={`${id}-title`} />} text={text}>
+        {children}
+      </CaseSplit>
+      {more}
+    </section>
+  );
+}
+
+/* Label and value in columns. */
 export function CaseFacts({ items }: { items: Array<[string, string]> }) {
   return (
     <dl className="v5-facts">
@@ -239,8 +256,8 @@ export function CaseShot({
   alt: string;
   width: number;
   height: number;
-  /** screen: app window on a plate; plate: the picture already has its plate; detail: a close-up. */
-  kind?: 'screen' | 'plate' | 'detail';
+  /** screen: app window on a plate; plate: the picture already has its plate; doc: the same with small text, larger on phones; detail: a close-up. */
+  kind?: 'screen' | 'plate' | 'doc' | 'detail';
 }) {
   return (
     <div className="v5-shot" data-kind={kind}>

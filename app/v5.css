@@ -3348,8 +3348,9 @@ a:hover > .v5-arrow-xs {
 
 /* ---------- Case, chapters (Active Lens, 2027-01-02) ----------
    Only values the homepage and About already use. Type: section titles 28/28 (.v5-ttl), body and card
-   titles 15/24, labels 14/20 and 15/22. Space: 240 before a title, 80 after it (40 before plain
-   text), 20 between columns and screens. The four columns line up with the homepage grid. */
+   titles 15/24, labels 14/20 and 15/22. Space: 240 between sections, 40 from a title to its text,
+   20 between columns and screens. Overview is centred; later sections have one third for the title
+   and text, two thirds for the screens. */
 .v5-chapters {
   width: calc(100% - 40px);
   max-width: 2000px;
@@ -3362,8 +3363,11 @@ a:hover > .v5-arrow-xs {
 .v5-chapter {
   display: flex;
   flex-direction: column;
-  gap: 80px;
+  gap: 20px;
   scroll-margin-top: 100px;
+}
+.v5-chapter-intro {
+  gap: 80px;
 }
 .v5-chapter p,
 .v5-chapter dl,
@@ -3382,21 +3386,34 @@ a:hover > .v5-arrow-xs {
   text-align: center;
   color: var(--grey-600);
 }
-.v5-split,
 .v5-facts {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
 }
-/* The text takes one column and stays while the screens pass in the other three. */
+.v5-split-media .v5-facts {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  row-gap: 40px;
+}
+.v5-split {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
 .v5-split-text {
   position: sticky;
   top: 100px;
   align-self: start;
-  padding-right: 20px;
+  padding-right: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.v5-split-text .v5-ttl {
+  text-align: left;
 }
 .v5-split-media {
-  grid-column: span 3;
+  grid-column: span 2;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -3445,19 +3462,13 @@ a:hover > .v5-arrow-xs {
 .v5-facts dd {
   color: var(--grey-700);
 }
-.v5-steps {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-}
 .v5-step-text {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  color: var(--grey-600);
+  gap: 8px;
+}
+.v5-step-text + .v5-step-text {
+  margin-top: 28px; /* 40 with the gap of the text block */
 }
 .v5-step-text h3 {
   margin: 0;
@@ -3474,17 +3485,16 @@ a:hover > .v5-arrow-xs {
   }
 }
 @media (max-width: 999px) {
-  .v5-split,
-  .v5-steps {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .v5-split {
+    grid-template-columns: minmax(0, 1fr);
     gap: 40px;
+  }
+  .v5-split + .v5-split {
+    margin-top: 20px;
   }
   .v5-split-text {
     position: static;
-    width: min(580px, 100%);
-    margin: 0 auto;
+    max-width: 580px;
     padding-right: 0;
   }
   .v5-split-media {
@@ -3500,7 +3510,7 @@ a:hover > .v5-arrow-xs {
     padding-top: 120px;
     gap: 120px;
   }
-  .v5-chapter {
+  .v5-chapter-intro {
     gap: 40px;
   }
   /* A whole desktop screen is unreadable at 350px, so it keeps its size and is swiped sideways.
@@ -3520,6 +3530,9 @@ a:hover > .v5-arrow-xs {
     width: 660px;
     max-width: none;
   }
+  .v5-shot[data-kind='doc'] img {
+    width: 1000px;
+  }
   .v5-shot[data-kind='screen'] {
     padding: 20px 0 20px 20px;
   }
@@ -3533,7 +3546,8 @@ a:hover > .v5-arrow-xs {
   .v5-shot[data-kind='detail'] {
     padding: 20px;
   }
-  .v5-facts {
+  .v5-facts,
+  .v5-split-media .v5-facts {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 20px;
   }

@@ -18,23 +18,29 @@ const META: Array<[string, string]> = [
   ['Scope', 'Product redesign, UX architecture, AI features, Interaction design, Design system'],
 ];
 
-const STEPS = [
-  {
-    label: 'Discovery & Audit',
+const STEPS = {
+  discovery: {
     title: 'I looked for the UX problems before changing the interface',
-    text: 'I started with stakeholder interviews, an audit of the existing desktop app, and a review of the main product flows.',
+    text: 'I started with stakeholder interviews, an audit of the existing desktop app, and a review of the main product flows. Then I mapped what users need before, during and after a meeting.',
   },
-  {
-    label: 'Competitive Research',
+  research: {
     title: 'Other tools had gaps in the live-meeting experience',
     text: 'I reviewed Otter, Fireflies, Fathom, Granola and Avoma: live transcription, meeting intelligence, AI assistance, and post-call workflows.',
   },
-  {
-    label: 'Validation & Iteration',
+  validation: {
     title: 'The founder and Design Lead reviewed the main flows',
     text: 'Their feedback helped refine product logic and interaction details. I also checked with development that the interactions were feasible before final handoff.',
   },
-];
+};
+
+function Step({ title, text }: { title: string; text: string }) {
+  return (
+    <div className="v5-step-text">
+      <h3>{title}</h3>
+      <p>{text}</p>
+    </div>
+  );
+}
 
 const OUTCOME: Array<[string, string]> = [
   ['Clearer structure', 'More predictable navigation and screen behavior'],
@@ -55,7 +61,7 @@ export default function ActiveLensCase() {
       />
 
       <div className="v5-chapters" id="case-content">
-        <section id="overview" className="v5-chapter" aria-labelledby="overview-title">
+        <section id="overview" className="v5-chapter v5-chapter-intro" aria-labelledby="overview-title">
           <div className="v5-chapter-lead">
             <SectionTitle title="Overview" subtitle="From passive summaries to real-time intelligence" id="overview-title" />
             <p>
@@ -71,118 +77,110 @@ export default function ActiveLensCase() {
           id="starting-point"
           title="Starting point"
           subtitle="The existing app was hard to navigate"
+          text={
+            <CaseList
+              items={[
+                'Key areas were hard to discover',
+                'Popups and full windows were mixed without a predictable pattern',
+                'Naming and structure made orientation harder',
+                'Key actions required avoidable steps',
+              ]}
+            />
+          }
         >
-          <CaseSplit
-            text={
-              <CaseList
-                items={[
-                  'Key areas were hard to discover',
-                  'Popups and full windows were mixed without a predictable pattern',
-                  'Naming and structure made orientation harder',
-                  'Key actions required avoidable steps',
-                ]}
-              />
-            }
-          >
-            <CaseShot kind="plate" src={img('audit')} width={1800} height={1020} alt="Screens of the old app with notes: inconsistency, overlayers, errors, no clear hierarchy, no design system" />
-          </CaseSplit>
+          <CaseShot kind="plate" src={img('audit')} width={1800} height={1020} alt="Screens of the old app with notes: inconsistency, overlayers, errors, no clear hierarchy, no design system" />
         </CaseChapter>
 
         <CaseChapter
           id="navigation"
           title="Navigation"
           subtitle="Key destinations became directly accessible"
+          text={
+            <p>
+              I rebuilt the navigation around a clearer hierarchy, removed hidden paths, and standardized how users
+              moved between screens.
+            </p>
+          }
         >
-          <CaseSplit
-            text={
-              <p>
-                I rebuilt the navigation around a clearer hierarchy, removed hidden paths, and standardized how users
-                moved between screens.
-              </p>
-            }
-          >
-            <CaseShot src={img('navigation')} width={1417} height={888} alt="New navigation: the Active Board with steps for summary, task and email" />
-          </CaseSplit>
+          <CaseShot src={img('navigation')} width={1417} height={888} alt="New navigation: the Active Board with steps for summary, task and email" />
         </CaseChapter>
 
         <CaseChapter
           id="live-call"
           title="Live call"
           subtitle="AI became useful during the call, not only after it"
+          text={
+            <>
+              <p>
+                Active Lens was already useful after meetings. The bigger opportunity was making that intelligence
+                available while the conversation was happening.
+              </p>
+              <CaseList
+                items={[
+                  'Voice-controlled AI assistance',
+                  'Participant recognition using CRM and web context',
+                  'Entity detection for companies, events, and dates',
+                  'Real-time action suggestions',
+                ]}
+              />
+            </>
+          }
         >
-          <CaseSplit
-            text={
-              <>
-                <p>
-                  Active Lens was already useful after meetings. The bigger opportunity was making that intelligence
-                  available while the conversation was happening.
-                </p>
-                <CaseList
-                  items={[
-                    'Voice-controlled AI assistance',
-                    'Participant recognition using CRM and web context',
-                    'Entity detection for companies, events, and dates',
-                    'Real-time action suggestions',
-                  ]}
-                />
-              </>
-            }
-          >
-            <CaseShot src={img('live-start')} width={1417} height={888} alt="Start of a live call: the app searches the web for the participants" />
-            <CaseShot src={img('live-found')} width={1417} height={888} alt="Later in the call: participants, a company and an event are recognized" />
-          </CaseSplit>
+          <CaseShot src={img('live-start')} width={1417} height={888} alt="Start of a live call: the app searches the web for the participants" />
+          <CaseShot src={img('live-found')} width={1417} height={888} alt="Later in the call: participants, a company and an event are recognized" />
         </CaseChapter>
 
         <CaseChapter
           id="actions"
           title="Actions"
           subtitle="Important moments turn into actions users review"
+          text={
+            <p>
+              From updating CRM information and creating tasks to scheduling follow-ups or working with AI-generated
+              content.
+            </p>
+          }
         >
-          <CaseSplit
-            text={
-              <p>
-                From updating CRM information and creating tasks to scheduling follow-ups or working with AI-generated
-                content.
-              </p>
-            }
-          >
-            <CaseShot src={img('actions')} width={1417} height={918} alt="A hint during the call: action detected, go to Active Board" />
-            <div className="v5-shot-pair">
-              <CaseShot kind="detail" src={img('crm')} width={776} height={370} alt="Suggested CRM updates with previous and new values" />
-              <CaseShot kind="detail" src={img('ask')} width={471} height={840} alt="Ask Anything chat: the user changes the steps and sends a summary to Slack" />
-            </div>
-          </CaseSplit>
+          <CaseShot src={img('actions')} width={1417} height={918} alt="A hint during the call: action detected, go to Active Board" />
+          <div className="v5-shot-pair">
+            <CaseShot kind="detail" src={img('crm')} width={776} height={370} alt="Suggested CRM updates with previous and new values" />
+            <CaseShot kind="detail" src={img('ask')} width={471} height={840} alt="Ask Anything chat: the user changes the steps and sends a summary to Slack" />
+          </div>
         </CaseChapter>
 
         <CaseChapter
           id="design-system"
           title="Design system"
           subtitle="One system for light and dark interfaces"
+          text={
+            <p>
+              Alongside the redesign, I created a new design system to bring consistency to the existing product and
+              provide a scalable foundation for new AI functionality.
+            </p>
+          }
         >
-          <CaseSplit
-            text={
-              <p>
-                Alongside the redesign, I created a new design system to bring consistency to the existing product and
-                provide a scalable foundation for new AI functionality.
-              </p>
-            }
-          >
-            <CaseShot kind="plate" src={img('design-system')} width={1800} height={1020} alt="Design system: colors, typography and components in light and dark mode" />
-          </CaseSplit>
+          <CaseShot kind="plate" src={img('design-system')} width={1800} height={1020} alt="Design system: colors, typography and components in light and dark mode" />
         </CaseChapter>
 
-        <CaseChapter id="process" title="Process" subtitle="How I got to these decisions">
-          <ol className="v5-steps">
-            {STEPS.map((s) => (
-              <li key={s.label} className="v5-stack-card">
-                <p className="v5-stack-label">{s.label}</p>
-                <div className="v5-step-text">
-                  <h3>{s.title}</h3>
-                  <p>{s.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+        <CaseChapter
+          id="process"
+          title="Process"
+          subtitle="How I got to these decisions"
+          text={<Step {...STEPS.discovery} />}
+          more={
+            <CaseSplit
+              text={
+                <>
+                  <Step {...STEPS.research} />
+                  <Step {...STEPS.validation} />
+                </>
+              }
+            >
+              <CaseShot kind="doc" src={img('research')} width={1632} height={904} alt="Comparison of Otter, Fireflies, Fathom, Granola and Avoma: primary focus, key strengths and takeaways" />
+            </CaseSplit>
+          }
+        >
+          <CaseShot kind="doc" src={img('jobs')} width={1739} height={695} alt="User needs and opportunities before, during and after the meeting" />
         </CaseChapter>
 
         <CaseChapter id="outcome" title="Outcome" subtitle="The redesign and new AI capabilities were released">
