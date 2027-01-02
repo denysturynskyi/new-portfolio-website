@@ -720,9 +720,11 @@ const REVEAL = [
   '.v5-case-image:not(.v5-case-card *)',
   '.v5-case-side',
   '.v5-shot',
-  '.v5-split-meta',
-  '.v5-split-step',
-  '.v5-split-rows > li',
+  '.v5-chapter > .v5-ttl',
+  '.v5-chapter-lead > *',
+  '.v5-split-text > *',
+  '.v5-facts > div',
+  '.v5-steps > li',
   '.v5-footer > *',
 ].join(',');
 

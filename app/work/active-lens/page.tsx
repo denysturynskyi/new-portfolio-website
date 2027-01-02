@@ -1,9 +1,8 @@
-import { TypeText } from '../../v5-type';
 import type { Metadata } from 'next';
-import { CaseHero, CaseList, CaseNav, CaseShot, CaseSplit, CASE_LINKS } from '../../v5-case';
-import { NoteSection, V5Shell } from '../../v5-shell';
+import { CaseChapter, CaseFacts, CaseHero, CaseList, CaseNav, CaseShot, CaseSplit, CASE_LINKS } from '../../v5-case';
+import { NoteSection, SectionTitle, V5Shell } from '../../v5-shell';
 
-// V5 case page in the split layout Denys picked on 2027-01-02. Facts: docs/cases/active-lens.md.
+// V5 case page with the sticky text Denys picked on 2027-01-02. Facts: docs/cases/active-lens.md.
 export const metadata: Metadata = {
   title: 'Active Lens AI — Denys Turynskyi',
 };
@@ -55,153 +54,140 @@ export default function ActiveLensCase() {
         nav={<CaseNav cases={CASE_LINKS} current="active-lens" />}
       />
 
-      <div className="v5-splits" id="case-content">
-        <section id="overview" className="v5-split-lead">
-          <div className="v5-case-text">
-            <h2 className="v5-split-h1">
-              <TypeText text="Redesigning an AI meeting assistant from passive summaries to real-time intelligence" />
-            </h2>
-            <div className="v5-case-body">
-              <p>
-                Active Lens is a desktop AI meeting assistant that records and transcribes calls, generates notes, and
-                turns conversations into actionable next steps. I redesigned the existing product experience and
-                explored how AI could become useful during the conversation, and not only after it.
-              </p>
-            </div>
+      <div className="v5-chapters" id="case-content">
+        <section id="overview" className="v5-chapter" aria-labelledby="overview-title">
+          <div className="v5-chapter-lead">
+            <SectionTitle title="Overview" subtitle="From passive summaries to real-time intelligence" id="overview-title" />
+            <p>
+              Active Lens is a desktop AI meeting assistant that records and transcribes calls, generates notes, and
+              turns conversations into actionable next steps. I redesigned the existing product experience and
+              explored how AI could become useful during the conversation, and not only after it.
+            </p>
           </div>
-          <dl className="v5-split-meta">
-            {META.map(([term, value]) => (
-              <div key={term}>
-                <dt>{term}</dt>
-                <dd>{value}</dd>
-              </div>
-            ))}
-            <div>
-              <dt>Live</dt>
-              <dd>
-                <a href={LIVE} target="_blank" rel="noopener noreferrer">View Live</a>
-              </dd>
-            </div>
-          </dl>
+          <CaseFacts items={META} />
         </section>
 
-        <CaseSplit
+        <CaseChapter
           id="starting-point"
-          label="Starting point"
-          title="The existing app was hard to navigate"
-          text={
-            <CaseList
-              items={[
-                'Key areas were hard to discover',
-                'Popups and full windows were mixed without a predictable pattern',
-                'Naming and structure made orientation harder',
-                'Key actions required avoidable steps',
-              ]}
-            />
-          }
+          title="Starting point"
+          subtitle="The existing app was hard to navigate"
         >
-          <CaseShot kind="plate" src={img('audit')} width={1800} height={1020} alt="Screens of the old app with notes: inconsistency, overlayers, errors, no clear hierarchy, no design system" />
-        </CaseSplit>
-
-        <CaseSplit
-          id="navigation"
-          label="Navigation"
-          title="Key destinations became directly accessible"
-          text={
-            <p>
-              I rebuilt the navigation around a clearer hierarchy, removed hidden paths, and standardized how users
-              moved between screens.
-            </p>
-          }
-        >
-          <CaseShot src={img('navigation')} width={1417} height={888} alt="New navigation: the Active Board with steps for summary, task and email" />
-        </CaseSplit>
-
-        <CaseSplit
-          id="live-call"
-          label="Live call"
-          title="AI became useful during the call, not only after it"
-          text={
-            <>
-              <p>
-                Active Lens was already useful after meetings. The bigger opportunity was making that intelligence
-                available while the conversation was happening.
-              </p>
+          <CaseSplit
+            text={
               <CaseList
                 items={[
-                  'Voice-controlled AI assistance',
-                  'Participant recognition using CRM and web context',
-                  'Entity detection for companies, events, and dates',
-                  'Real-time action suggestions',
+                  'Key areas were hard to discover',
+                  'Popups and full windows were mixed without a predictable pattern',
+                  'Naming and structure made orientation harder',
+                  'Key actions required avoidable steps',
                 ]}
               />
-            </>
-          }
-        >
-          <CaseShot src={img('live-start')} width={1417} height={888} alt="Start of a live call: the app searches the web for the participants" />
-          <CaseShot src={img('live-found')} width={1417} height={888} alt="Later in the call: participants, a company and an event are recognized" />
-        </CaseSplit>
+            }
+          >
+            <CaseShot kind="plate" src={img('audit')} width={1800} height={1020} alt="Screens of the old app with notes: inconsistency, overlayers, errors, no clear hierarchy, no design system" />
+          </CaseSplit>
+        </CaseChapter>
 
-        <CaseSplit
+        <CaseChapter
+          id="navigation"
+          title="Navigation"
+          subtitle="Key destinations became directly accessible"
+        >
+          <CaseSplit
+            text={
+              <p>
+                I rebuilt the navigation around a clearer hierarchy, removed hidden paths, and standardized how users
+                moved between screens.
+              </p>
+            }
+          >
+            <CaseShot src={img('navigation')} width={1417} height={888} alt="New navigation: the Active Board with steps for summary, task and email" />
+          </CaseSplit>
+        </CaseChapter>
+
+        <CaseChapter
+          id="live-call"
+          title="Live call"
+          subtitle="AI became useful during the call, not only after it"
+        >
+          <CaseSplit
+            text={
+              <>
+                <p>
+                  Active Lens was already useful after meetings. The bigger opportunity was making that intelligence
+                  available while the conversation was happening.
+                </p>
+                <CaseList
+                  items={[
+                    'Voice-controlled AI assistance',
+                    'Participant recognition using CRM and web context',
+                    'Entity detection for companies, events, and dates',
+                    'Real-time action suggestions',
+                  ]}
+                />
+              </>
+            }
+          >
+            <CaseShot src={img('live-start')} width={1417} height={888} alt="Start of a live call: the app searches the web for the participants" />
+            <CaseShot src={img('live-found')} width={1417} height={888} alt="Later in the call: participants, a company and an event are recognized" />
+          </CaseSplit>
+        </CaseChapter>
+
+        <CaseChapter
           id="actions"
-          label="Actions"
-          title="Important moments turn into actions users review"
-          text={
-            <p>
-              From updating CRM information and creating tasks to scheduling follow-ups or working with AI-generated
-              content.
-            </p>
-          }
+          title="Actions"
+          subtitle="Important moments turn into actions users review"
         >
-          <CaseShot src={img('actions')} width={1417} height={918} alt="A hint during the call: action detected, go to Active Board" />
-          <div className="v5-shot-pair">
-            <CaseShot kind="detail" src={img('crm')} width={776} height={370} alt="Suggested CRM updates with previous and new values" />
-            <CaseShot kind="detail" src={img('ask')} width={471} height={840} alt="Ask Anything chat: the user changes the steps and sends a summary to Slack" />
-          </div>
-        </CaseSplit>
+          <CaseSplit
+            text={
+              <p>
+                From updating CRM information and creating tasks to scheduling follow-ups or working with AI-generated
+                content.
+              </p>
+            }
+          >
+            <CaseShot src={img('actions')} width={1417} height={918} alt="A hint during the call: action detected, go to Active Board" />
+            <div className="v5-shot-pair">
+              <CaseShot kind="detail" src={img('crm')} width={776} height={370} alt="Suggested CRM updates with previous and new values" />
+              <CaseShot kind="detail" src={img('ask')} width={471} height={840} alt="Ask Anything chat: the user changes the steps and sends a summary to Slack" />
+            </div>
+          </CaseSplit>
+        </CaseChapter>
 
-        <CaseSplit
+        <CaseChapter
           id="design-system"
-          label="Design System"
-          title="One system for light and dark interfaces"
-          text={
-            <p>
-              Alongside the redesign, I created a new design system to bring consistency to the existing product and
-              provide a scalable foundation for new AI functionality.
-            </p>
-          }
+          title="Design system"
+          subtitle="One system for light and dark interfaces"
         >
-          <CaseShot kind="plate" src={img('design-system')} width={1800} height={1020} alt="Design system: colors, typography and components in light and dark mode" />
-        </CaseSplit>
+          <CaseSplit
+            text={
+              <p>
+                Alongside the redesign, I created a new design system to bring consistency to the existing product and
+                provide a scalable foundation for new AI functionality.
+              </p>
+            }
+          >
+            <CaseShot kind="plate" src={img('design-system')} width={1800} height={1020} alt="Design system: colors, typography and components in light and dark mode" />
+          </CaseSplit>
+        </CaseChapter>
 
-        <section id="process" className="v5-split-how">
-          <div className="v5-case-text">
-            <h2 className="v5-split-h2"><TypeText text="How I got to these decisions" /></h2>
-          </div>
-          <ol className="v5-split-steps">
+        <CaseChapter id="process" title="Process" subtitle="How I got to these decisions">
+          <ol className="v5-steps">
             {STEPS.map((s) => (
-              <li key={s.label} className="v5-split-step">
-                <p>{s.label}</p>
-                <h3 className="v5-split-h3">{s.title}</h3>
-                <p>{s.text}</p>
+              <li key={s.label} className="v5-stack-card">
+                <p className="v5-stack-label">{s.label}</p>
+                <div className="v5-step-text">
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </div>
               </li>
             ))}
           </ol>
-        </section>
+        </CaseChapter>
 
-        <section id="outcome" className="v5-split-lead">
-          <div className="v5-case-text">
-            <h2 className="v5-split-h2"><TypeText text="The redesign and new AI capabilities were released" /></h2>
-          </div>
-          <ul className="v5-split-rows">
-            {OUTCOME.map(([title, text]) => (
-              <li key={title}>
-                <h3 className="v5-split-h3">{title}</h3>
-                <p>{text}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <CaseChapter id="outcome" title="Outcome" subtitle="The redesign and new AI capabilities were released">
+          <CaseFacts items={OUTCOME} />
+        </CaseChapter>
       </div>
 
       <NoteSection

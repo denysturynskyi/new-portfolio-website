@@ -3346,75 +3346,60 @@ a:hover > .v5-arrow-xs {
   }
 }
 
-/* ---------- Case, split layout (Active Lens, 2027-01-02) ----------
-   Short text on the left stays while the screens pass on the right. Edges line up with the hero plate. */
-.v5-splits {
-  --split-side: clamp(290px, 25vw, 420px);
-  --split-gap: clamp(40px, 5vw, 88px);
+/* ---------- Case, chapters (Active Lens, 2027-01-02) ----------
+   Only values the homepage and About already use. Type: section titles 28/28 (.v5-ttl), body and card
+   titles 15/24, labels 14/20 and 15/22. Space: 240 before a title, 80 after it (40 before plain
+   text), 20 between columns and screens. The four columns line up with the homepage grid. */
+.v5-chapters {
   width: calc(100% - 40px);
   max-width: 2000px;
   margin: 0 auto;
-  padding-top: 120px;
+  padding-top: 240px;
   display: flex;
   flex-direction: column;
-  gap: 140px;
+  gap: 240px;
 }
-.v5-splits p {
+.v5-chapter {
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+  scroll-margin-top: 100px;
+}
+.v5-chapter p,
+.v5-chapter dl,
+.v5-chapter dd {
   margin: 0;
 }
-.v5-split,
-.v5-split-lead {
-  display: grid;
-  grid-template-columns: var(--split-side) minmax(0, 1fr);
-  column-gap: var(--split-gap);
-  scroll-margin-top: 88px;
-}
-/* The lead and the closing blocks give the text more room. */
-.v5-split-lead {
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-}
-.v5-split-lead > .v5-case-text {
-  width: 100%;
-  max-width: 600px;
-  gap: 24px;
-}
-.v5-split-h1,
-.v5-split-h2,
-.v5-split-h3 {
-  margin: 0;
-  font-family: 'Libre Baskerville', Georgia, serif;
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  color: var(--grey-700);
+.v5-chapter .v5-sub {
   text-wrap: balance;
 }
-.v5-split-h1 {
-  font-size: 32px;
-  line-height: 44px;
-}
-.v5-split-h2 {
-  font-size: 24px;
-  line-height: 34px;
-}
-.v5-split-h3 {
-  font-size: 18px;
-  line-height: 27px;
-}
-.v5-split-side .v5-split-text {
-  position: sticky;
-  top: 88px;
-  width: 100%;
-}
-.v5-split-head {
+.v5-chapter-lead {
+  width: min(580px, 100%);
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 40px;
+  text-align: center;
   color: var(--grey-600);
 }
+.v5-split,
+.v5-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+/* The text takes one column and stays while the screens pass in the other three. */
+.v5-split-text {
+  position: sticky;
+  top: 100px;
+  align-self: start;
+  padding-right: 20px;
+}
 .v5-split-media {
+  grid-column: span 3;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 20px;
 }
 .v5-shot {
   box-sizing: border-box;
@@ -3428,80 +3413,59 @@ a:hover > .v5-arrow-xs {
   height: auto;
 }
 .v5-shot[data-kind='screen'] {
-  padding: clamp(20px, 4%, 56px);
+  padding: 40px;
 }
 .v5-shot-pair {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
 }
 .v5-shot[data-kind='detail'] {
-  padding: 32px;
+  padding: 40px;
   display: grid;
   place-items: center;
 }
 .v5-shot[data-kind='detail'] img {
-  max-width: 620px;
+  max-width: 580px;
 }
 .v5-shot-pair .v5-shot:last-child img {
   max-width: 340px;
 }
-.v5-split-meta {
-  align-self: start;
-  border-bottom: 1px solid var(--grey-300);
-}
-.v5-split-meta > div {
-  display: grid;
-  grid-template-columns: 110px minmax(0, 1fr);
-  gap: 12px;
-  padding: 12px 0;
-  border-top: 1px solid var(--grey-300);
-}
-.v5-split-meta dt {
-  color: var(--grey-600);
-}
-.v5-split-meta a {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.v5-split-how {
+.v5-facts > div {
   display: flex;
   flex-direction: column;
-  gap: 40px;
-  scroll-margin-top: 88px;
+  gap: 8px;
+  padding-right: 20px;
 }
-.v5-split-steps {
+.v5-facts dt {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--grey-600);
+}
+.v5-facts dd {
+  color: var(--grey-700);
+}
+.v5-steps {
   margin: 0;
   padding: 0;
   list-style: none;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 40px;
+  gap: 20px;
 }
-.v5-split-step {
-  padding-top: 16px;
-  border-top: 1px solid var(--grey-300);
+.v5-step-text {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
   color: var(--grey-600);
 }
-.v5-split-step > :last-child {
-  max-width: 420px;
-}
-.v5-split-rows {
+.v5-step-text h3 {
   margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.v5-split-rows > li {
-  padding: 16px 0;
-  border-top: 1px solid var(--grey-300);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-  gap: 4px 24px;
-  align-items: baseline;
-  color: var(--grey-600);
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 500;
+  color: var(--grey-700);
+  text-wrap: balance;
 }
 @supports (corner-shape: squircle) {
   .v5-shot {
@@ -3510,38 +3474,39 @@ a:hover > .v5-arrow-xs {
   }
 }
 @media (max-width: 999px) {
-  .v5-splits {
-    padding-top: 72px;
-    gap: 88px;
-  }
   .v5-split,
-  .v5-split-lead,
-  .v5-split-steps {
+  .v5-steps {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 28px;
   }
-  .v5-split-side .v5-split-text {
+  .v5-split {
+    gap: 40px;
+  }
+  .v5-split-text {
     position: static;
-    max-width: 600px;
+    width: min(580px, 100%);
+    margin: 0 auto;
+    padding-right: 0;
   }
-  .v5-split-step > :last-child {
-    max-width: 600px;
+  .v5-split-media {
+    grid-column: auto;
+  }
+  .v5-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 40px;
   }
 }
 @media (max-width: 760px) {
-  .v5-split-h1 {
-    font-size: 26px;
-    line-height: 37px;
+  .v5-chapters {
+    padding-top: 120px;
+    gap: 120px;
   }
-  .v5-split-h2 {
-    font-size: 22px;
-    line-height: 32px;
+  .v5-chapter {
+    gap: 40px;
   }
   /* A whole desktop screen is unreadable at 350px, so it keeps its size and is swiped sideways.
      The plate runs to the screen's edge, which shows that there is more. */
   .v5-shot:not([data-kind='detail']) {
     margin-right: -20px;
-    padding-right: 0;
     border-top-right-radius: 0;
     border-bottom-right-radius: 0;
     overflow-x: auto;
@@ -3555,6 +3520,9 @@ a:hover > .v5-arrow-xs {
     width: 660px;
     max-width: none;
   }
+  .v5-shot[data-kind='screen'] {
+    padding: 20px 0 20px 20px;
+  }
   .v5-shot[data-kind='screen'] img {
     box-sizing: content-box;
     padding-right: 20px;
@@ -3565,7 +3533,11 @@ a:hover > .v5-arrow-xs {
   .v5-shot[data-kind='detail'] {
     padding: 20px;
   }
-  .v5-split-rows > li {
+  .v5-facts {
     grid-template-columns: minmax(0, 1fr);
+    row-gap: 20px;
+  }
+  .v5-facts > div {
+    padding-right: 0;
   }
 }

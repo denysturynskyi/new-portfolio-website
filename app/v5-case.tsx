@@ -4,6 +4,7 @@ import { HoverIcon } from './hover-icon';
 import { works } from './v5-content';
 import { CaseHeroImage } from './v5-hero-image';
 import { CaseNavLabel } from './v5-home';
+import { SectionTitle } from './v5-shell';
 
 /* Building blocks for V5 case pages (Figma "Case Active Lens AI" 936:689). */
 
@@ -189,34 +190,40 @@ export function CaseList({ items }: { items: string[] }) {
   );
 }
 
-/* ---------- Split layout (Active Lens): short text stays on the left while the screens pass. ---------- */
+/* ---------- Chapters (Active Lens): a centred title like on the homepage, then the content. ---------- */
 
-export function CaseSplit({
-  id,
-  label,
-  title,
-  text,
-  children,
-}: {
-  id: string;
-  label: string;
-  title: string;
-  text: ReactNode;
-  children: ReactNode;
-}) {
+export function CaseChapter({ id, title, subtitle, children }: { id: string; title: string; subtitle: string; children: ReactNode }) {
   return (
-    <section id={id} className="v5-split">
-      <div className="v5-split-side">
-        <div className="v5-case-text v5-split-text">
-          <div className="v5-split-head">
-            <p>{label}</p>
-            <h2 className="v5-split-h2"><TypeText text={title} /></h2>
-          </div>
-          <div className="v5-case-body">{text}</div>
-        </div>
+    <section id={id} className="v5-chapter" aria-labelledby={`${id}-title`}>
+      <SectionTitle title={title} subtitle={subtitle} id={`${id}-title`} />
+      {children}
+    </section>
+  );
+}
+
+/* Short text that stays on the left while the screens pass. */
+export function CaseSplit({ text, children }: { text: ReactNode; children: ReactNode }) {
+  return (
+    <div className="v5-split">
+      <div className="v5-split-text">
+        <div className="v5-case-body">{text}</div>
       </div>
       <div className="v5-split-media">{children}</div>
-    </section>
+    </div>
+  );
+}
+
+/* Label and value in four columns. */
+export function CaseFacts({ items }: { items: Array<[string, string]> }) {
+  return (
+    <dl className="v5-facts">
+      {items.map(([term, value]) => (
+        <div key={term}>
+          <dt>{term}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
