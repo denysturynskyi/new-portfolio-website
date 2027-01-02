@@ -719,6 +719,10 @@ const REVEAL = [
   '.v5-case-flow',
   '.v5-case-image:not(.v5-case-card *)',
   '.v5-case-side',
+  '.v5-shot',
+  '.v5-split-meta',
+  '.v5-split-step',
+  '.v5-split-rows > li',
   '.v5-footer > *',
 ].join(',');
 

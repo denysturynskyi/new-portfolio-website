@@ -3345,3 +3345,227 @@ a:hover > .v5-arrow-xs {
     transform: none;
   }
 }
+
+/* ---------- Case, split layout (Active Lens, 2027-01-02) ----------
+   Short text on the left stays while the screens pass on the right. Edges line up with the hero plate. */
+.v5-splits {
+  --split-side: clamp(290px, 25vw, 420px);
+  --split-gap: clamp(40px, 5vw, 88px);
+  width: calc(100% - 40px);
+  max-width: 2000px;
+  margin: 0 auto;
+  padding-top: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 140px;
+}
+.v5-splits p {
+  margin: 0;
+}
+.v5-split,
+.v5-split-lead {
+  display: grid;
+  grid-template-columns: var(--split-side) minmax(0, 1fr);
+  column-gap: var(--split-gap);
+  scroll-margin-top: 88px;
+}
+/* The lead and the closing blocks give the text more room. */
+.v5-split-lead {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+}
+.v5-split-lead > .v5-case-text {
+  width: 100%;
+  max-width: 600px;
+  gap: 24px;
+}
+.v5-split-h1,
+.v5-split-h2,
+.v5-split-h3 {
+  margin: 0;
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--grey-700);
+  text-wrap: balance;
+}
+.v5-split-h1 {
+  font-size: 32px;
+  line-height: 44px;
+}
+.v5-split-h2 {
+  font-size: 24px;
+  line-height: 34px;
+}
+.v5-split-h3 {
+  font-size: 18px;
+  line-height: 27px;
+}
+.v5-split-side .v5-split-text {
+  position: sticky;
+  top: 88px;
+  width: 100%;
+}
+.v5-split-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--grey-600);
+}
+.v5-split-media {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.v5-shot {
+  box-sizing: border-box;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #edecec; /* the plate colour inside Denys's pictures */
+}
+.v5-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.v5-shot[data-kind='screen'] {
+  padding: clamp(20px, 4%, 56px);
+}
+.v5-shot-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 12px;
+}
+.v5-shot[data-kind='detail'] {
+  padding: 32px;
+  display: grid;
+  place-items: center;
+}
+.v5-shot[data-kind='detail'] img {
+  max-width: 620px;
+}
+.v5-shot-pair .v5-shot:last-child img {
+  max-width: 340px;
+}
+.v5-split-meta {
+  align-self: start;
+  border-bottom: 1px solid var(--grey-300);
+}
+.v5-split-meta > div {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--grey-300);
+}
+.v5-split-meta dt {
+  color: var(--grey-600);
+}
+.v5-split-meta a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.v5-split-how {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  scroll-margin-top: 88px;
+}
+.v5-split-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+}
+.v5-split-step {
+  padding-top: 16px;
+  border-top: 1px solid var(--grey-300);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--grey-600);
+}
+.v5-split-step > :last-child {
+  max-width: 420px;
+}
+.v5-split-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.v5-split-rows > li {
+  padding: 16px 0;
+  border-top: 1px solid var(--grey-300);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 4px 24px;
+  align-items: baseline;
+  color: var(--grey-600);
+}
+@supports (corner-shape: squircle) {
+  .v5-shot {
+    corner-shape: squircle;
+    border-radius: 13px;
+  }
+}
+@media (max-width: 999px) {
+  .v5-splits {
+    padding-top: 72px;
+    gap: 88px;
+  }
+  .v5-split,
+  .v5-split-lead,
+  .v5-split-steps {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 28px;
+  }
+  .v5-split-side .v5-split-text {
+    position: static;
+    max-width: 600px;
+  }
+  .v5-split-step > :last-child {
+    max-width: 600px;
+  }
+}
+@media (max-width: 760px) {
+  .v5-split-h1 {
+    font-size: 26px;
+    line-height: 37px;
+  }
+  .v5-split-h2 {
+    font-size: 22px;
+    line-height: 32px;
+  }
+  /* A whole desktop screen is unreadable at 350px, so it keeps its size and is swiped sideways.
+     The plate runs to the screen's edge, which shows that there is more. */
+  .v5-shot:not([data-kind='detail']) {
+    margin-right: -20px;
+    padding-right: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .v5-shot:not([data-kind='detail'])::-webkit-scrollbar {
+    display: none;
+  }
+  .v5-shot:not([data-kind='detail']) img {
+    width: 660px;
+    max-width: none;
+  }
+  .v5-shot[data-kind='screen'] img {
+    box-sizing: content-box;
+    padding-right: 20px;
+  }
+  .v5-shot-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .v5-shot[data-kind='detail'] {
+    padding: 20px;
+  }
+  .v5-split-rows > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

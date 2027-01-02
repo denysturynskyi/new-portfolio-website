@@ -188,3 +188,56 @@ export function CaseList({ items }: { items: string[] }) {
     </ul>
   );
 }
+
+/* ---------- Split layout (Active Lens): short text stays on the left while the screens pass. ---------- */
+
+export function CaseSplit({
+  id,
+  label,
+  title,
+  text,
+  children,
+}: {
+  id: string;
+  label: string;
+  title: string;
+  text: ReactNode;
+  children: ReactNode;
+}) {
+  return (
+    <section id={id} className="v5-split">
+      <div className="v5-split-side">
+        <div className="v5-case-text v5-split-text">
+          <div className="v5-split-head">
+            <p>{label}</p>
+            <h2 className="v5-split-h2"><TypeText text={title} /></h2>
+          </div>
+          <div className="v5-case-body">{text}</div>
+        </div>
+      </div>
+      <div className="v5-split-media">{children}</div>
+    </section>
+  );
+}
+
+/* A screen on a grey plate. Whole screens keep a readable size on phones: the plate scrolls sideways. */
+export function CaseShot({
+  src,
+  alt,
+  width,
+  height,
+  kind = 'screen',
+}: {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  /** screen: app window on a plate; plate: the picture already has its plate; detail: a close-up. */
+  kind?: 'screen' | 'plate' | 'detail';
+}) {
+  return (
+    <div className="v5-shot" data-kind={kind}>
+      <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+    </div>
+  );
+}
