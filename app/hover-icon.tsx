@@ -27,6 +27,16 @@ import {
   SPARKLES_TIMES,
   SparklesSparkIcon,
 } from './animated-icons';
+import {
+  COMPASS_TIMES,
+  CompassSettleIcon,
+  MIC_SPARKLE_TIMES,
+  MicSparkleListenIcon,
+  TOY_BRICK_TIMES,
+  ToyBrickStackIcon,
+  WORKFLOW_TIMES,
+  WorkflowNextIcon,
+} from './outcome-icons';
 
 const ICONS = {
   'arrow-up-right': [ArrowUpRightClimbIcon, ARROW_UP_RIGHT_TIMES],
@@ -41,18 +51,27 @@ const ICONS = {
   apps: [AppsGatherIcon, APPS_TIMES],
   columns: [ColumnsGatherIcon, APPS_TIMES],
   panorama: [PanoramaPanIcon, PANORAMA_TIMES],
+  compass: [CompassSettleIcon, COMPASS_TIMES],
+  workflow: [WorkflowNextIcon, WORKFLOW_TIMES],
+  'mic-sparkle': [MicSparkleListenIcon, MIC_SPARKLE_TIMES],
+  'toy-brick': [ToyBrickStackIcon, TOY_BRICK_TIMES],
 } as const;
 
+export type HoverIconName = keyof typeof ICONS;
+
 /** An animated icon that plays once when its closest `trigger` ancestor is hovered or gets keyboard
-    focus. The active tab and the current page's link stay still. */
+    focus. The active tab and the current page's link stay still. With `onView` it also plays once,
+    that many ms after it scrolls into view (phones have no hover). */
 export function HoverIcon({
   name,
   trigger,
   className,
+  onView,
 }: {
-  name: keyof typeof ICONS;
+  name: HoverIconName;
   trigger: string;
   className?: string;
+  onView?: number;
 }) {
   const ref = useRef<SVGSVGElement>(null);
   const [Icon, times] = ICONS[name];
@@ -69,11 +88,26 @@ export function HoverIcon({
     };
     host.addEventListener('pointerenter', play);
     host.addEventListener('focusin', play);
+    let timer = 0;
+    let seen: IntersectionObserver | undefined;
+    if (svg && onView !== undefined && 'IntersectionObserver' in window) {
+      seen = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) return;
+          seen?.disconnect();
+          timer = window.setTimeout(() => playRange(svg, times, 0), onView);
+        },
+        { rootMargin: '0px 0px -15% 0px' },
+      );
+      seen.observe(svg);
+    }
     return () => {
+      window.clearTimeout(timer);
+      seen?.disconnect();
       host.removeEventListener('pointerenter', play);
       host.removeEventListener('focusin', play);
     };
-  }, [trigger, times]);
+  }, [trigger, times, onView]);
 
   return <Icon ref={ref} className={className} />;
 }

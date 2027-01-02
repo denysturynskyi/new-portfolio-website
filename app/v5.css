@@ -110,7 +110,8 @@ body:has(.v5) {
 }
 .v5-icon:not([data-ready]),
 .v5-arrow-icon:not([data-ready]),
-.v5-xs-icon:not([data-ready]) {
+.v5-xs-icon:not([data-ready]),
+.v5-outcome-icon:not([data-ready]) {
   visibility: hidden;
 }
 
@@ -3391,10 +3392,6 @@ a:hover > .v5-arrow-xs {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
 }
-.v5-split-media .v5-facts {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  row-gap: 40px;
-}
 .v5-split {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -3478,7 +3475,48 @@ a:hover > .v5-arrow-xs {
   color: var(--grey-700);
   text-wrap: balance;
 }
+/* Outcome: the hero's grey plate, centred. */
+.v5-outcome {
+  padding: 100px 20px;
+  border-radius: 8px;
+  background: var(--grey-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+  scroll-margin-top: 100px;
+}
+.v5-outcome .v5-sub {
+  text-wrap: balance;
+}
+.v5-outcome-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px 20px;
+}
+.v5-outcome-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+  color: var(--grey-600);
+}
+.v5-outcome-item p {
+  margin: 0;
+  max-width: 240px;
+  text-wrap: balance;
+}
+.v5-outcome-icon {
+  width: 32px;
+  height: 32px;
+  stroke-width: 0.75;
+  color: var(--grey-700);
+}
 @supports (corner-shape: squircle) {
+  .v5-outcome,
   .v5-shot {
     corner-shape: squircle;
     border-radius: 13px;
@@ -3505,7 +3543,19 @@ a:hover > .v5-arrow-xs {
     row-gap: 40px;
   }
 }
+@media (max-width: 999px) {
+  .v5-outcome-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 @media (max-width: 760px) {
+  .v5-outcome {
+    padding: 80px 20px;
+    gap: 40px;
+  }
+  .v5-outcome-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .v5-chapters {
     padding-top: 120px;
     gap: 120px;
@@ -3546,8 +3596,7 @@ a:hover > .v5-arrow-xs {
   .v5-shot[data-kind='detail'] {
     padding: 20px;
   }
-  .v5-facts,
-  .v5-split-media .v5-facts {
+  .v5-facts {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 20px;
   }

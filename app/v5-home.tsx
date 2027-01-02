@@ -723,6 +723,8 @@ const REVEAL = [
   '.v5-chapter-lead > *',
   '.v5-split-text > *',
   '.v5-facts > div',
+  '.v5-outcome',
+  '.v5-outcome-item',
   '.v5-footer > *',
 ].join(',');
 

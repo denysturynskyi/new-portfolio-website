@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { CaseChapter, CaseFacts, CaseHero, CaseList, CaseNav, CaseShot, CaseSplit, CASE_LINKS } from '../../v5-case';
+import { CaseChapter, CaseFacts, CaseHero, CaseList, CaseNav, CaseOutcome, CaseShot, CaseSplit, CASE_LINKS } from '../../v5-case';
 import { NoteSection, SectionTitle, V5Shell } from '../../v5-shell';
 
 // V5 case page with the sticky text Denys picked on 2027-01-02. Facts: docs/cases/active-lens.md.
@@ -42,12 +42,12 @@ function Step({ title, text }: { title: string; text: string }) {
   );
 }
 
-const OUTCOME: Array<[string, string]> = [
-  ['Clearer structure', 'More predictable navigation and screen behavior'],
-  ['Simpler workflows', '2-3 core flows substantially redesigned'],
-  ['Live assistance', '4 AI capabilities designed for live meetings'],
-  ['Scalable foundation', 'New design system built from scratch'],
-];
+const OUTCOME = [
+  { icon: 'compass', title: 'Clearer structure', text: 'More predictable navigation and screen behavior' },
+  { icon: 'workflow', title: 'Simpler workflows', text: '2-3 core flows substantially redesigned' },
+  { icon: 'mic-sparkle', title: 'Live assistance', text: '4 AI capabilities designed for live meetings' },
+  { icon: 'toy-brick', title: 'Scalable foundation', text: 'New design system built from scratch' },
+] as const;
 
 export default function ActiveLensCase() {
   return (
@@ -183,9 +183,7 @@ export default function ActiveLensCase() {
           <CaseShot kind="doc" src={img('jobs')} width={1739} height={695} alt="User needs and opportunities before, during and after the meeting" />
         </CaseChapter>
 
-        <CaseChapter id="outcome" title="Outcome" subtitle="The redesign and new AI capabilities were released">
-          <CaseFacts items={OUTCOME} />
-        </CaseChapter>
+        <CaseOutcome id="outcome" title="Outcome" subtitle="The redesign and new AI capabilities were released" items={[...OUTCOME]} />
       </div>
 
       <NoteSection

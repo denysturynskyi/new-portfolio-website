@@ -1,6 +1,6 @@
 import { TypeText, typeLength } from './v5-type';
 import type { ReactNode } from 'react';
-import { HoverIcon } from './hover-icon';
+import { HoverIcon, type HoverIconName } from './hover-icon';
 import { works } from './v5-content';
 import { CaseHeroImage } from './v5-hero-image';
 import { CaseNavLabel } from './v5-home';
@@ -241,6 +241,36 @@ export function CaseFacts({ items }: { items: Array<[string, string]> }) {
         </div>
       ))}
     </dl>
+  );
+}
+
+/* Results on a grey plate like the case hero, everything centred. */
+export function CaseOutcome({
+  id,
+  title,
+  subtitle,
+  items,
+}: {
+  id: string;
+  title: string;
+  subtitle: string;
+  items: Array<{ icon: HoverIconName; title: string; text: string }>;
+}) {
+  return (
+    <section id={id} className="v5-outcome" aria-labelledby={`${id}-title`}>
+      <SectionTitle title={title} subtitle={subtitle} id={`${id}-title`} />
+      <ul className="v5-outcome-list">
+        {items.map((item, i) => (
+          <li key={item.title} className="v5-outcome-item">
+            <HoverIcon name={item.icon} trigger=".v5-outcome-item" className="v5-outcome-icon" onView={500 + i * 250} />
+            <div className="v5-step-text">
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
